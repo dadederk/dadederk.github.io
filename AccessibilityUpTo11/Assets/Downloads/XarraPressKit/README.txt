@@ -18,11 +18,11 @@ highlighting, so people can read, listen, or do both. It imports PDF, EPUB,
 Markdown, DAISY, plain text, web pages, and other documents, and includes a
 Project Gutenberg browser.
 
-Xarra is available for iPhone (including iPhone Duo), iPad, Mac, and Apple
-Vision Pro. On iPhone Duo, the library and playback controls adapt as the
-available space changes. On supported systems, Siri can search the Xarra
-library, Spotlight can surface documents, and Shortcuts can resume, play, or
-open a reading.
+Xarra is available for iPhone (including iPhone Duo), iPad, Mac, Apple
+Vision Pro, CarPlay, and Apple HomeView. CarPlay and Apple HomeView are for
+listening with the paired iPhone. Widgets let people see, resume, or start
+documents at a glance. On supported systems, Siri can search the Xarra
+library, Spotlight can surface documents, and Shortcuts can control playback.
 
 The app is free to download. Four Audio Documents are always free; Premium
 unlocks unlimited documents through monthly, yearly, or lifetime options,

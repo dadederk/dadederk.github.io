@@ -15,7 +15,7 @@ extension AppPressKit {
         ],
         facts: [
             AppPressFact("Price", "Free download. Premium: US $1.99/month, $9.99/year, or $29.99 lifetime. Regional pricing aims to reflect local purchasing power."),
-            AppPressFact("Platforms", "iPhone — including iPhone Duo — iPad, Mac, and Apple Vision Pro; OS version 26.0 or later on each platform"),
+            AppPressFact("Platforms", "iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and Apple HomeView. OS version 26.0 or later. CarPlay and Apple HomeView follow the paired iPhone."),
             AppPressFact("Availability", "Available now on the App Store; first released March 2026"),
             AppPressFact("Developer", "Dani Devesa Derksen-Staats, independent developer behind Accessibility up to 11!, from Xàbia and based in London"),
             AppPressFact(
@@ -45,7 +45,7 @@ extension AppPressKit {
         about: AppPressAbout(
             oneSentence: AppPressParagraph("Xarra turns articles, books, and documents into audio while highlighting the text in sync, so people can read, listen, or do both."),
             inBrief: [
-                AppPressParagraph("Import an article, PDF, EPUB, Markdown file, DAISY text publication, URL, or your own writing. Read on screen, listen with Apple voices, or combine both. Xarra highlights the current line as it reads; spoken words can also be underlined or highlighted with a background, or left unmarked. Chapters and iCloud progress sync help you pick up where you left off. Xarra adapts to iPhone Duo and, on supported systems, integrates library discovery and playback with Siri, Spotlight, and Shortcuts.")
+                AppPressParagraph("Import an article, PDF, EPUB, Markdown file, DAISY text publication, URL, or your own writing. Read on screen, listen with Apple voices, or combine both. Xarra highlights the current line as it reads; spoken words can also be underlined or highlighted with a background, or left unmarked. Chapters and iCloud progress sync help you pick up where you left off. Widgets, CarPlay, and Apple HomeView keep playback close, while Siri, Spotlight, and Shortcuts make the library easy to find and control on supported systems.")
             ],
             storyLead: "Dani, in his own words:",
             story: [
@@ -62,8 +62,8 @@ extension AppPressKit {
         features: [
             AppPressFeature(title: "Import content", description: "Import PDF, EPUB, Markdown, DAISY, plain text, and other documents; share from another app, paste text, add a URL, or browse Project Gutenberg."),
             AppPressFeature(title: "Follow the text", description: "Synchronized line highlighting keeps audio and text together. Spoken words can be underlined, highlighted with a background, or left unmarked."),
-            AppPressFeature(title: "Made for Apple devices", description: "A native experience on iPhone — including iPhone Duo — iPad, Mac, and Apple Vision Pro, with an interface designed for each device and available space."),
-            AppPressFeature(title: "Find and start faster", description: "On supported systems, search the Xarra library with Siri, discover documents in Spotlight, or use Shortcuts to resume, play, or open a document."),
+            AppPressFeature(title: "Made for Apple devices", description: "A native experience on iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and Apple HomeView. CarPlay and Apple HomeView are for listening."),
+            AppPressFeature(title: "Widgets and system integration", description: "See, resume, or start documents from widgets. On supported systems, search with Siri, discover documents in Spotlight, or use Shortcuts to control playback."),
             AppPressFeature(title: "Continue across devices", description: "Your library and listening position can sync through your private iCloud account."),
             AppPressFeature(title: "Lightweight and private", description: "A small app download using Apple's on-device voices. No Xarra account, ads, analytics, or trackers; downloaded content works offline."),
             AppPressFeature(title: "Accessible interaction", description: "Supports VoiceOver, Voice Control, Switch Control, Full Keyboard Access, Dynamic Type (including all larger accessibility text sizes), and other system accessibility settings."),
@@ -158,9 +158,9 @@ extension AppPressKit {
             title: "Resumen para medios en español",
             language: "es",
             paragraphs: [
-                AppPressParagraph("Xarra es una app para iPhone, iPad, Mac y Apple Vision Pro creada por Dani Devesa Derksen-Staats, desarrollador independiente de Xàbia afincado en Londres. Su nombre viene de una palabra valenciana/catalana que significa «charlar» o «hablar». Convierte texto en audio, desde artículos y entradas de blog hasta libros y documentos.", language: "es"),
+                AppPressParagraph("Xarra es una app para iPhone, iPad, Mac, Apple Vision Pro, CarPlay y Apple HomeView. CarPlay y Apple HomeView son para escuchar. La ha creado Dani Devesa Derksen-Staats, desarrollador independiente de Xàbia afincado en Londres. Su nombre viene de una palabra valenciana/catalana que significa «charlar» o «hablar». Convierte texto en audio, desde artículos y entradas de blog hasta libros y documentos.", language: "es"),
                 AppPressParagraph("Puedes leer, escuchar o combinar ambas cosas, con resaltado sincronizado de líneas y, si lo prefieres, de palabras para seguir mejor el texto. Permite importar PDF, EPUB, Markdown, publicaciones DAISY, enlaces y texto; navegar por capítulos; y continuar en otros dispositivos mediante iCloud.", language: "es"),
-                AppPressParagraph("En iPhone Duo, la interfaz se adapta al espacio disponible. En sistemas compatibles, también puedes buscar en tu biblioteca con Siri, encontrar documentos con Spotlight y usar Atajos para reanudar, reproducir o abrir una lectura.", language: "es"),
+                AppPressParagraph("Los widgets permiten ver, reanudar o empezar documentos de un vistazo. En iPhone Duo, la interfaz se adapta al espacio disponible. En sistemas compatibles, también puedes buscar en tu biblioteca con Siri, encontrar documentos con Spotlight y usar Atajos para controlar la reproducción.", language: "es"),
                 AppPressParagraph(fragments: [
                     .text("Está disponible en el App Store y se puede descargar gratis, con opciones Premium. El 10% de los ingresos de las suscripciones se dona a "),
                     .link(title: "AMMEC", target: "https://www.ammec.org/"),

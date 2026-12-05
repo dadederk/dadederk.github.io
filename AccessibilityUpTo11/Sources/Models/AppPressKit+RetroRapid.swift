@@ -1,7 +1,7 @@
 extension AppPressKit {
     static let retroRapid = AppPressKit(
         appSlug: "retrorapid",
-        tagline: "A three-lane retro arcade racer built for quick score chases, live SharePlay friend races, and accessible play.",
+        tagline: "A three-lane retro arcade racer with four visual Styles, quick score chases, live SharePlay friend races, and accessible play.",
         productURL: "https://accessibilityupto11.com/apps/retrorapid/",
         storeURL: "https://apps.apple.com/app/id6758641625",
         headerIconPath: "/Images/Site/Apps/RetroRapid/Press/retrorapid-icon-1024.png",
@@ -12,7 +12,7 @@ extension AppPressKit {
         ),
         actions: [],
         facts: [
-            AppPressFact("Price", "Free download. Nine solo plays on the first day, then three per day. Unlimited Plays: US $2.99 one-time purchase; regional pricing varies. No subscription. SharePlay friend races and Apple Watch play are always free."),
+            AppPressFact("Price", "Free download. Nine solo plays on the first day, then three per day. Unlimited Plays: US $2.99 one-time purchase for unlimited solo runs, the other platforms' Styles on iPhone, iPad, and Mac, and alternate App Icons on iPhone and iPad. Regional pricing varies. No subscription. Each platform includes its own Style, and all four Styles stay free on Apple Watch. SharePlay friend races and Apple Watch play are always free."),
             AppPressFact("Platforms", "iPhone — including iPhone Duo — iPad, Mac, and Apple Watch; OS version 26.0 or later on each platform"),
             AppPressFact("Availability", "Available now on the App Store; first released February 2026"),
             AppPressFact("Developer", "Dani Devesa Derksen-Staats, independent developer behind Accessibility up to 11!, from Xàbia and based in London"),
@@ -44,12 +44,13 @@ extension AppPressKit {
             oneSentence: AppPressParagraph("RetroRapid! is a fast three-lane arcade racer where players dodge traffic, chase high scores, and race friends live with SharePlay."),
             inBrief: [
                 AppPressParagraph("Steer left or right, weave through traffic, and keep going as the road gets faster. Every overtake adds to the score, and three lives stand between a new run and a new record."),
-                AppPressParagraph("Play solo on iPhone, iPad, Mac, or Apple Watch, or start a live two-player SharePlay race on iPhone, iPad, or Mac. Both players face the same traffic and can follow each other's score and remaining lives before jumping into a rematch.")
+                AppPressParagraph("Play solo on iPhone, iPad, Mac, or Apple Watch, or start a live two-player SharePlay race on iPhone, iPad, or Mac. Both players face the same traffic and can follow each other's score and remaining lives before jumping into a rematch."),
+                AppPressParagraph("Pocket, LCD, Cartridge, and CRT are the four visual Styles, and each platform includes its own. Unlimited Plays unlocks the other platforms' Styles on iPhone, iPad, and Mac; all four stay free on Apple Watch. On iPhone and iPad, that purchase also unlocks alternate App Icons in a seven-icon gallery, including three Special Editions with custom Dark artwork.")
             ],
             storyLead: nil,
             story: [
                 AppPressParagraph("RetroRapid! spent more than seven years in a drawer. From the beginning, the goals were to build a game that worked on Apple Watch and make it as accessible as possible. It was unexpectedly released from the ARCtic conference in Oulu, Finland, after attendees played it and encouraged Dani to ship it."),
-                AppPressParagraph("Since release, the original left-or-right score chase has added Game Center leaderboards and achievements, live SharePlay races, more control methods, and additional accessibility options.")
+                AppPressParagraph("The original left-or-right score chase has grown to include four visual Styles, a seven-icon gallery on iPhone and iPad, Game Center leaderboards and achievements, live SharePlay races, more control methods, and additional accessibility options.")
             ]
         ),
         demoVideo: nil,
@@ -57,6 +58,7 @@ extension AppPressKit {
             AppPressFeature(title: "Core gameplay", description: "Three-lane endless racing with left-or-right steering, three lives, increasing speed, score tracking, and immediate restarts."),
             AppPressFeature(title: "SharePlay multiplayer", description: "Real-time two-player races on iPhone, iPad, and Mac. Both players receive the same traffic sequence and can see the other player's score, remaining lives, and avatar during the race."),
             AppPressFeature(title: "Game Center", description: "Leaderboards, 22 achievements, and in-road markers showing friends' best scores."),
+            AppPressFeature(title: "Visual Styles and App Icons", description: "Pocket, LCD, Cartridge, and CRT. Each platform includes its own Style. Unlimited Plays unlocks the other platforms' Styles on iPhone, iPad, and Mac; all four stay free on Apple Watch. On iPhone and iPad it also unlocks alternate App Icons, including three Special Editions with custom Dark artwork."),
             AppPressFeature(title: "Platform-specific controls", description: "Tap and swipe controls on iPhone and iPad, keyboard input on Mac, the Digital Crown on Apple Watch, supported game controllers, and an iPhone Duo tabletop layout."),
             AppPressFeature(title: "Accessibility", description: "VoiceOver with Direct Touch, configurable audio cues and haptics, Larger Text, high contrast, Reduce Motion, Big Cars, and adjustable road feedback."),
             AppPressFeature(title: "Local-first design", description: "Solo racing works offline without an account. Game Center and SharePlay are optional system integrations; the app has no ads, analytics, or trackers.")
@@ -73,7 +75,7 @@ extension AppPressKit {
             root: "/Images/Site/Apps/RetroRapid/Press/",
             kind: "screenshot",
             items: [
-                AppPressMedia(filename: "iphone-gameplay-classic.jpeg", title: "Classic racing", details: "iPhone · 1320 × 2868 px", alt: "RetroRapid gameplay on iPhone in the Classic style, with a player car approaching traffic on a cream three-lane road and red controls below."),
+                AppPressMedia(filename: "iphone-gameplay-classic.jpeg", title: "LCD racing", details: "iPhone · 1320 × 2868 px", alt: "RetroRapid gameplay on iPhone in the LCD Style, with a player car approaching traffic on a cream three-lane road and red controls below."),
                 AppPressMedia(filename: "iphone-accessibility-settings.jpeg", title: "Accessibility settings", details: "iPhone · 1320 × 2868 px", alt: "RetroRapid settings on iPhone showing audio feedback, speed warning feedback, Detailed Road, Big Cars, and Direct Touch options."),
                 AppPressMedia(filename: "iphone-shareplay.jpeg", title: "Live friend race", details: "iPhone · 1320 × 2868 px", alt: "RetroRapid gameplay on iPhone during a SharePlay friend race, with the friend's avatar pinned over their car."),
                 AppPressMedia(filename: "iphone-pocket-style.jpeg", title: "Pocket style", details: "iPhone · 1320 × 2868 px", alt: "RetroRapid gameplay on iPhone in the green monochrome Pocket style."),
@@ -87,7 +89,7 @@ extension AppPressKit {
         ),
         icons: AppPressIconSection(
             intro: [
-                AppPressParagraph("The Classic icon pairs RetroRapid's pink brand colour with the game's monochrome pixel racer.")
+                AppPressParagraph("RetroRapid includes a seven-icon gallery on iPhone and iPad, with an icon for each visual Style plus three Special Editions. Unlimited Plays unlocks the alternate icons. The primary Classic icon provided here pairs RetroRapid's pink brand colour with the game's monochrome pixel racer.")
             ],
             downloads: [
                 AppPressDownload(title: "Download 1024 × 1024 PNG", path: "/Images/Site/Apps/RetroRapid/Press/retrorapid-icon-1024.png", filename: "retrorapid-icon-1024.png"),
@@ -112,7 +114,7 @@ extension AppPressKit {
             AppPressMediaSection(
                 title: "RetroRapid! artwork",
                 intro: [
-                    AppPressParagraph("Pixel-art illustrations created for RetroRapid! 2.0's approved App Store in-app event. These are promotional artworks, not gameplay screenshots.")
+                    AppPressParagraph("Pixel-art illustrations created for RetroRapid!'s SharePlay App Store event. These are promotional artworks, not gameplay screenshots.")
                 ],
                 root: "/Images/Site/Apps/RetroRapid/Press/",
                 kind: "artwork",

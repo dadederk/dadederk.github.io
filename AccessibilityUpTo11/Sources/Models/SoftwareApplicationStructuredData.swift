@@ -1,6 +1,9 @@
 import Foundation
 
 enum SoftwareApplicationStructuredData {
+    // Platform badges also include integrations that aren't operating systems.
+    private static let platformIntegrations: Set<String> = ["CarPlay", "Apple HomeView"]
+
     static func json(for app: AppItem) -> String {
         struct Reference: Encodable {
             let id: String
@@ -43,7 +46,9 @@ enum SoftwareApplicationStructuredData {
             description: app.description,
             url: SiteMeta.absolutePageURL(for: "/apps/\(app.slug)"),
             image: SiteMeta.absoluteImageURL(for: app.imagePath),
-            operatingSystem: app.platforms.joined(separator: ", "),
+            operatingSystem: app.platforms
+                .filter { !platformIntegrations.contains($0) }
+                .joined(separator: ", "),
             applicationCategory: category,
             downloadUrl: app.actions.first { $0.target.contains("apps.apple.com") }?.target,
             author: .init(id: SiteMeta.authorID)

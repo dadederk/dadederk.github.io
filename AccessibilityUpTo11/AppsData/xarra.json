@@ -8,7 +8,7 @@
   "nameOrigin": "Xarra (pronounced \"CHA-rra\") comes from a Valencian/Catalan word meaning \"to chat\" or \"to talk\".",
   "imagePath": "/Images/Site/Apps/XarraIcon.png",
   "imageDescription": "Xarra app icon - a stylized icon representing text to audio conversion",
-  "platforms": ["iOS", "iPadOS", "macOS", "visionOS"],
+  "platforms": ["iOS", "iPadOS", "macOS", "visionOS", "CarPlay", "Apple HomeView"],
   "actions": [
     {
       "title": "Download on the App Store",
@@ -74,13 +74,13 @@
       "features": [
         {
           "title": "Tailored to each Apple device",
-          "description": "Xarra is tailored for iPhone — including iPhone Duo — iPad, Mac, and Apple Vision Pro. On iPhone Duo, your library and playback controls adapt as the available space changes. Xarra also supports resizable iPad windows, Mac tabs and drag-and-drop, and Focus Mode on Vision Pro.",
+          "description": "Xarra is tailored for iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and Apple HomeView. CarPlay and Apple HomeView are for listening. It also supports resizable iPad windows, Mac tabs and drag-and-drop, and Focus Mode on Vision Pro.",
           "imagePath": "/Images/Site/Apps/Xarra/FeelsAtHome.png",
             "imageDescription": "Xarra on Apple Vision Pro in a room, with a translucent library-and-reader window, synchronized highlighting, playback controls, and Focus Mode."
         },
         {
-          "title": "Quick system integration",
-          "description": "On supported systems, ask Siri to search your library, find documents in Spotlight, or use Shortcuts to resume, play, or open a document. Share pages and documents from Safari, Notes, and other apps, while Now Playing keeps playback close on the Lock Screen and in Control Center.",
+          "title": "Widgets and system integration",
+          "description": "Use widgets to see, resume, or start documents at a glance. On supported systems, ask Siri to search your library, find documents in Spotlight, or use Shortcuts to control playback. Share from other apps, while Now Playing keeps playback close on the Lock Screen and in Control Center.",
           "imagePath": "/Images/Site/Apps/Xarra/QuickSystemIntegration.png",
           "imageDescription": "Xarra's iPad share extension showing a checkmark and the confirmation Saved to Xarra, indicating that shared content is ready to open in the app."
         },

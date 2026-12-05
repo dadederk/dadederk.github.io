@@ -52,7 +52,7 @@
       "features": [
         {
           "title": "The look you grew up with",
-          "description": "RetroRapid! channels classic LCD handhelds with a clean, native implementation. Unlimited Plays unlocks the additional visual Styles available on iPhone, iPad, and Mac, while every currently available Style is free on Apple Watch.",
+          "description": "RetroRapid! channels classic LCD handhelds with a clean, native implementation. Each platform includes its own Style. Unlimited Plays unlocks the Styles from the other platforms on iPhone, iPad, and Mac. Every Style stays free on Apple Watch.",
           "imagePath": "/Images/Site/Apps/RetroRapid/ClassicLCDaesthetic.png",
           "imageDescription": "RetroRapid! on iPad using the green Pocket visual theme, with pixel cars on a three-lane road and large red controls at each side."
         },
@@ -94,7 +94,7 @@
       ]
     }
   ],
-  "whySection": "RetroRapid! is built around nostalgia, accessibility, and native Apple-platform craft. Solo play includes 9 runs on your first day and 3 each day after that on iPhone, iPad, and Mac. SharePlay friend races and Apple Watch play are always free. Unlimited Plays is one optional purchase for unlimited solo runs and the additional visual Styles available on those platforms. It is eligible for Family Sharing, never a subscription, and priced by region with local purchasing power in mind. There are no developer-operated analytics, ads, or tracking.",
+  "whySection": "RetroRapid! is built around nostalgia, accessibility, and native Apple-platform craft. Solo play includes 9 runs on your first day and 3 each day after that on iPhone, iPad, and Mac. SharePlay friend races and Apple Watch play are always free. Each platform includes its own visual Style. Unlimited Plays is one optional purchase for unlimited solo runs, the other platforms' Styles on iPhone, iPad, and Mac, and alternate App Icons on iPhone and iPad. All four Styles stay free on Apple Watch. It is eligible for Family Sharing, never a subscription, and priced by region with local purchasing power in mind. There are no developer-operated analytics, ads, or tracking.",
   "supportText": "Need help with RetroRapid! or want to share feedback? We're here to help you enjoy the retro racing experience!",
   "contactEmail": "hello@accessibilityUpTo11.com"
 }
