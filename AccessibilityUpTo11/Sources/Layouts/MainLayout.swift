@@ -9,10 +9,12 @@ struct MainLayout: Layout {
     
     @MainActor var body: some Document {
         let pagePath = page.url.path
-        let isPostContentPage = pagePath.hasPrefix("/post/") || pagePath.hasPrefix("/365-days-ios-accessibility/day-")
+        let isPostContentPage = pagePath.hasPrefix("/post/")
+            || pagePath.hasPrefix("/365-days-ios-accessibility/day-")
+            || pagePath.hasPrefix("/off-topic/")
         let horizontalContentPadding = isPostContentPage ? 12 : 20
         let meta = metaContext()
-        let assetVersion = "2026-09-27-16"
+        let assetVersion = "2026-12-24-2"
         let isPaginatedListing = pagePath.contains("/page-")
         let isUtilityPage = pagePath.hasSuffix("/open")
         let shouldNoIndex = isPaginatedListing || isUtilityPage
@@ -49,6 +51,12 @@ struct MainLayout: Layout {
                 if let markdownAlternatePath = Self.markdownAlternatePath(for: pagePath) {
                     MetaLink(href: markdownAlternatePath, rel: "alternate")
                         .customAttribute(name: "type", value: "text/markdown")
+                }
+
+                if pagePath == "/off-topic" || pagePath.hasPrefix("/off-topic/") {
+                    MetaLink(href: "/off-topic-feed.rss", rel: "alternate")
+                        .customAttribute(name: "type", value: "application/rss+xml")
+                        .customAttribute(name: "title", value: "Off Topic RSS Feed")
                 }
 
                 MetaTag(property: "og:site_name", content: HTMLMetadataEscaper.attribute(site.name))
@@ -191,6 +199,20 @@ extension MainLayout {
             }
         }
 
+        if path.hasPrefix("/off-topic/") {
+            let slug = String(path.dropFirst("/off-topic/".count))
+            if let post = OffTopicLoader.post(withSlug: slug) {
+                return MetaBuilder.page(
+                    title: post.title,
+                    description: SiteMeta.metaDescription(post.excerpt),
+                    path: path,
+                    image: post.image,
+                    imageAlt: post.title,
+                    type: .article
+                )
+            }
+        }
+
         // Blog post: truncate descriptions via MetaBuilder; images resolved to absolute URLs.
         if path.hasPrefix("/post/") {
             let imageAlt = articles.all.first { $0.path == path }?.imageDescription
@@ -302,6 +324,12 @@ extension MainLayout {
             let slug = String(pagePath.dropFirst("/365-days-ios-accessibility/".count))
             guard !slug.isEmpty else { return nil }
             return "/365-days-ios-accessibility/\(slug).md"
+        }
+
+        if pagePath.hasPrefix("/off-topic/") {
+            let slug = String(pagePath.dropFirst("/off-topic/".count))
+            guard !slug.isEmpty else { return nil }
+            return "/off-topic/\(slug).md"
         }
 
         return nil

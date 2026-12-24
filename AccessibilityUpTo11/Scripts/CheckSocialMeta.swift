@@ -662,6 +662,30 @@ func pageChecks() -> [PageCheck] {
             maxDescriptionLength: nil
         ),
         PageCheck(
+            label: "Off Topic post has article metadata",
+            relativePath: "off-topic/ai-software-engineering-job-market/index.html",
+            expectsFallbackImage: true,
+            expectedImageSubstring: nil,
+            expectedDescriptionSubstring: "both ways when they talk about AI",
+            expectedTitleSubstring: "Impact of AI",
+            expectedJSONLDHeadlineSubstring: nil,
+            expectedPageHeadingSubstring: "Impact of AI",
+            requiresAbsoluteImageURLs: true,
+            maxDescriptionLength: 160
+        ),
+        PageCheck(
+            label: "New Off Topic post uses fallback lead image",
+            relativePath: "off-topic/being-an-indie-dev-these-days/index.html",
+            expectsFallbackImage: true,
+            expectedImageSubstring: nil,
+            expectedDescriptionSubstring: "overnight success",
+            expectedTitleSubstring: "indie dev",
+            expectedJSONLDHeadlineSubstring: nil,
+            expectedPageHeadingSubstring: "indie dev",
+            requiresAbsoluteImageURLs: true,
+            maxDescriptionLength: 160
+        ),
+        PageCheck(
             label: "About page has curated metadata",
             relativePath: "about/index.html",
             expectsFallbackImage: false,

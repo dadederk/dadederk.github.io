@@ -22,6 +22,12 @@ A year-long series with daily tips, techniques, and practical insights for iOS a
 - **RSS Feed**: /365-days-feed.rss
 - **Tags**: Organized by topic, API, and assistive technology
 
+### Off Topic
+Personal views on iOS development, AI, and the wider technology industry, not always about accessibility. Markdown mirrors at `/off-topic/{slug}.md`.
+
+- **URL**: /off-topic/
+- **RSS Feed**: /off-topic-feed.rss
+
 ### Blog
 Long-form articles and multi-part series diving deeper into accessibility topics.
 
@@ -33,6 +39,7 @@ Long-form articles and multi-part series diving deeper into accessibility topics
 Profile, publications, talks, and podcast appearances.
 
 - **URL**: /about/
+- **Off Topic** (posts): /off-topic/ (previews on /about#off-topic)
 - **Publications**: /about/publications/
 - **Talks**: /about/talks/
 - **Podcasts**: /about/podcasts/
@@ -102,6 +109,7 @@ Posts are tagged by specific topics, APIs, and features. Tag pages follow this U
 
 - **Main RSS**: /feed.rss (all blog content)
 - **365 Days RSS**: /365-days-feed.rss (all daily accessibility tips)
+- **Off Topic RSS**: /off-topic-feed.rss (Off Topic posts)
 - **Sitemap**: /sitemap.xml
 - **Image Sitemap**: /image-sitemap.xml
 - **Full content index**: /llms-full.txt (titles, summaries, and URLs for all posts)

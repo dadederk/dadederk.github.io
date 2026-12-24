@@ -24,6 +24,8 @@ struct AccessibilityUpTo11Website {
             
             // Generate custom RSS feed for 365 Days iOS Accessibility
             await generate365DaysRSSFeed()
+
+            await generateOffTopicRSSFeed()
             
             // Generate enhanced sitemap with lastmod and changefreq
             await generateEnhancedSitemap()
@@ -76,6 +78,100 @@ struct AccessibilityUpTo11Website {
         }
     }
     
+    /// Generate RSS feed for Off Topic personal posts
+    static func generateOffTopicRSSFeed() async {
+        BuildLogger.step(.rss, "loading Off Topic posts")
+
+        let posts = OffTopicLoader.loadPosts()
+        BuildLogger.detail("Loaded \(posts.count) Off Topic posts")
+
+        BuildLogger.step(.rss, "generating Off Topic feed")
+        let rssContent = generateOffTopicRSSFeedContent(for: posts)
+
+        let fileManager = FileManager.default
+        let currentDirectory = URL(fileURLWithPath: fileManager.currentDirectoryPath)
+        let buildDirectory = currentDirectory.appendingPathComponent("Build")
+        let rssFile = buildDirectory.appendingPathComponent("off-topic-feed.rss")
+
+        do {
+            try rssContent.write(to: rssFile, atomically: true, encoding: .utf8)
+            BuildLogger.success(.rss, "generated Off Topic feed with \(posts.count) posts")
+        } catch {
+            BuildLogger.failure(.rss, "could not write Off Topic feed: \(error.localizedDescription)")
+        }
+    }
+
+    static func generateOffTopicRSSFeedContent(for posts: [OffTopicPost]) -> String {
+        let dateFormatter = DateFormatter()
+        dateFormatter.dateFormat = "EEE, dd MMM yyyy HH:mm:ss Z"
+        dateFormatter.locale = Locale(identifier: "en_US_POSIX")
+
+        let buildDate = dateFormatter.string(from: Date())
+        let lastBuildDate = posts.first?.date ?? Date()
+        let lastBuildDateString = dateFormatter.string(from: lastBuildDate)
+
+        var rss = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+        <channel>
+        <title>Off Topic</title>
+        <link>https://accessibilityupto11.com/off-topic/</link>
+        <description>Personal views on iOS development, AI, and the technology industry from Accessibility up to 11!</description>
+        <language>en-us</language>
+        <copyright>Copyright © Daniel Devesa Derksen-Staats. Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</copyright>
+        <managingEditor>hello@accessibilityUpTo11.com (Dani Devesa Derksen-Staats)</managingEditor>
+        <webMaster>hello@accessibilityUpTo11.com (Dani Devesa Derksen-Staats)</webMaster>
+        <pubDate>\(buildDate)</pubDate>
+        <lastBuildDate>\(lastBuildDateString)</lastBuildDate>
+        <generator>Ignite Static Site Generator</generator>
+        <image>
+        <url>https://accessibilityupto11.com/Images/Site/Global/LogoShare.png</url>
+        <title>Off Topic</title>
+        <link>https://accessibilityupto11.com/off-topic/</link>
+        <width>144</width>
+        <height>144</height>
+        </image>
+        <atom:link href="https://accessibilityupto11.com/off-topic-feed.rss" rel="self" type="application/rss+xml" />
+
+        """
+
+        for post in posts {
+            let pubDate = dateFormatter.string(from: post.date)
+            let guid = SiteMeta.absolutePageURL(for: post.path)
+            let cleanTitle = xmlEscape(post.title)
+            let cleanExcerpt = xmlEscape(post.excerpt)
+            let categories = post.tags.map { "<category>\(xmlEscape($0))</category>" }.joined(separator: "\n")
+            let enclosure: String
+            if let imagePath = post.image {
+                let absoluteImage = "https://accessibilityupto11.com\(imagePath)"
+                enclosure = "<enclosure url=\"\(absoluteImage)\" type=\"image/png\" />"
+            } else {
+                enclosure = ""
+            }
+
+            rss += """
+            <item>
+            <title>\(cleanTitle)</title>
+            <link>\(guid)</link>
+            <description>\(cleanExcerpt)</description>
+            <author>hello@accessibilityUpTo11.com (Dani Devesa Derksen-Staats)</author>
+            <pubDate>\(pubDate)</pubDate>
+            <guid isPermaLink="true">\(guid)</guid>
+            \(categories)
+            \(enclosure)
+            </item>
+
+            """
+        }
+
+        rss += """
+        </channel>
+        </rss>
+        """
+
+        return rss
+    }
+
     /// Generate RSS XML content for 365 days posts
     static func generateRSSFeedContent(for posts: [Days365Data]) -> String {
         let dateFormatter = DateFormatter()
@@ -160,9 +256,15 @@ struct AccessibilityUpTo11Website {
 
         let blogPosts = BlogSitemapEntry.loadAll()
         let days365Posts = Days365Loader.loadPosts()
+        let offTopicPosts = OffTopicLoader.loadPosts()
         let latestBlogDate = blogPosts.map(\.lastModifiedDate).max()
         let latestDaysDate = days365Posts.map { $0.modifiedDate ?? $0.date }.max()
-        let latestSiteDate = (blogPosts.map(\.lastModifiedDate) + days365Posts.map { $0.modifiedDate ?? $0.date }).max()
+        let latestOffTopicDate = offTopicPosts.map { $0.modifiedDate ?? $0.date }.max()
+        let latestSiteDate = (
+            blogPosts.map(\.lastModifiedDate)
+                + days365Posts.map { $0.modifiedDate ?? $0.date }
+                + offTopicPosts.map { $0.modifiedDate ?? $0.date }
+        ).max()
 
         var sitemap = """
         <?xml version="1.0" encoding="UTF-8"?>
@@ -191,6 +293,7 @@ struct AccessibilityUpTo11Website {
             (SiteMeta.contentLicensePath, nil),
             ("/apps", nil),
             ("/365-days-ios-accessibility", latestDaysDate),
+            ("/off-topic", latestOffTopicDate),
         ]
 
         for (path, lastModified) in mainPages {
@@ -236,6 +339,11 @@ struct AccessibilityUpTo11Website {
         // Add 365 Days posts
         BuildLogger.detail("Adding \(days365Posts.count) 365 Days post URLs")
         for post in days365Posts {
+            appendURL(path: post.path, lastModified: post.modifiedDate ?? post.date)
+        }
+
+        BuildLogger.detail("Adding \(offTopicPosts.count) Off Topic post URLs")
+        for post in offTopicPosts {
             appendURL(path: post.path, lastModified: post.modifiedDate ?? post.date)
         }
 
@@ -532,6 +640,8 @@ struct AccessibilityUpTo11Site: Site {
         
         // Add all 365 days posts and tag pages
         pages.append(contentsOf: Days365StaticPages.generateAllPages())
+
+        pages.append(contentsOf: OffTopicStaticPages.generateAllPages())
         
         return pages
     }

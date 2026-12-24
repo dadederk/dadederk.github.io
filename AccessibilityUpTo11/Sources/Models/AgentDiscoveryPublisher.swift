@@ -39,12 +39,14 @@ enum AgentDiscoveryPublisher {
         let buildDirectory = projectDirectory.appendingPathComponent("Build")
 
         let days365Posts = Days365Loader.loadPosts()
+        let offTopicPosts = OffTopicLoader.loadPosts()
         let blogPosts = loadBlogPosts(projectDirectory: projectDirectory)
         let generatedAt = ISO8601DateFormatter().string(from: Date())
 
         do {
             let mirrorCount = try publishMarkdownMirrors(
                 days365Posts: days365Posts,
+                offTopicPosts: offTopicPosts,
                 blogPosts: blogPosts,
                 buildDirectory: buildDirectory,
                 projectDirectory: projectDirectory,
@@ -52,7 +54,11 @@ enum AgentDiscoveryPublisher {
             )
             BuildLogger.detail("Published \(mirrorCount) markdown mirrors")
 
-            let indexEntries = contentIndexEntries(days365Posts: days365Posts, blogPosts: blogPosts)
+            let indexEntries = contentIndexEntries(
+                days365Posts: days365Posts,
+                offTopicPosts: offTopicPosts,
+                blogPosts: blogPosts
+            )
             let index = ContentIndex(
                 site: SiteMeta.baseURL,
                 generatedAt: generatedAt,
@@ -65,6 +71,7 @@ enum AgentDiscoveryPublisher {
 
             let llmsFull = generateLLMSFull(
                 days365Posts: days365Posts,
+                offTopicPosts: offTopicPosts,
                 blogPosts: blogPosts,
                 generatedAt: generatedAt
             )
@@ -127,6 +134,7 @@ enum AgentDiscoveryPublisher {
 
     private static func contentIndexEntries(
         days365Posts: [Days365Data],
+        offTopicPosts: [OffTopicPost],
         blogPosts: [BlogPostSource]
     ) -> [PostEntry] {
         let dateFormatter = ISO8601DateFormatter()
@@ -161,11 +169,27 @@ enum AgentDiscoveryPublisher {
             )
         }
 
-        return (blogEntries + days365Entries).sorted { $0.date > $1.date }
+        let offTopicEntries = offTopicPosts.map { post in
+            PostEntry(
+                id: post.slug,
+                type: "off-topic",
+                title: post.title,
+                seriesLabel: nil,
+                seoTitle: nil,
+                url: SiteMeta.absolutePageURL(for: post.path),
+                date: dateFormatter.string(from: post.date),
+                tags: post.tags,
+                excerpt: post.excerpt,
+                markdownUrl: SiteMeta.absoluteAssetURL(for: post.path + ".md")
+            )
+        }
+
+        return (blogEntries + days365Entries + offTopicEntries).sorted { $0.date > $1.date }
     }
 
     private static func publishMarkdownMirrors(
         days365Posts: [Days365Data],
+        offTopicPosts: [OffTopicPost],
         blogPosts: [BlogPostSource],
         buildDirectory: URL,
         projectDirectory: URL,
@@ -188,6 +212,16 @@ enum AgentDiscoveryPublisher {
             let slug = post.fileName.replacingOccurrences(of: ".md", with: "")
             let source = days365SourceDirectory.appendingPathComponent(post.fileName)
             let destination = days365BuildDirectory.appendingPathComponent("\(slug).md")
+            try copyMirror(from: source, to: destination, fileManager: fileManager)
+            count += 1
+        }
+
+        let offTopicBuildDirectory = buildDirectory.appendingPathComponent("off-topic")
+        let offTopicSourceDirectory = projectDirectory.appendingPathComponent("OffTopicContent/Posts")
+
+        for post in offTopicPosts {
+            let source = offTopicSourceDirectory.appendingPathComponent(post.fileName)
+            let destination = offTopicBuildDirectory.appendingPathComponent("\(post.slug).md")
             try copyMirror(from: source, to: destination, fileManager: fileManager)
             count += 1
         }
@@ -215,6 +249,7 @@ enum AgentDiscoveryPublisher {
 
     private static func generateLLMSFull(
         days365Posts: [Days365Data],
+        offTopicPosts: [OffTopicPost],
         blogPosts: [BlogPostSource],
         generatedAt: String
     ) -> String {
@@ -239,6 +274,20 @@ enum AgentDiscoveryPublisher {
         """
 
         for post in blogPosts {
+            let url = SiteMeta.absolutePageURL(for: post.path)
+            let markdownURL = SiteMeta.absoluteAssetURL(for: post.path + ".md")
+            let summary = post.excerpt.isEmpty ? post.title : post.excerpt
+            output += "- \(post.title) — \(summary): \(url)\n"
+            output += "  Markdown: \(markdownURL)\n"
+        }
+
+        output += """
+
+        ## Off Topic
+
+        """
+
+        for post in offTopicPosts {
             let url = SiteMeta.absolutePageURL(for: post.path)
             let markdownURL = SiteMeta.absoluteAssetURL(for: post.path + ".md")
             let summary = post.excerpt.isEmpty ? post.title : post.excerpt
@@ -278,6 +327,7 @@ enum AgentDiscoveryPublisher {
 
         - Main RSS: \(SiteMeta.baseURL)/feed.rss
         - 365 Days RSS: \(SiteMeta.baseURL)/365-days-feed.rss
+        - Off Topic RSS: \(SiteMeta.baseURL)/off-topic-feed.rss
         - Sitemap: \(SiteMeta.baseURL)/sitemap.xml
         - Curated map: \(SiteMeta.baseURL)/llms.txt
 

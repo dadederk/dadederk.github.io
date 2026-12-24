@@ -291,6 +291,12 @@ picture.responsive-picture > img {
     margin-top: 3rem !important;
 }
 
+/* Markdown posts already insert blank-line spacers around images, so keep
+   the image margin smaller than the blog post-content spacing. */
+#main-content .markdown-content img {
+    margin: 0.75rem auto 0.5rem !important;
+}
+
 /* Dark mode image styling */
 [data-bs-theme="accessibility-up-to11-dark-dark"] #main-content .post-content img,
 [data-bs-theme="accessibility-up-to11-dark-dark"] #main-content .markdown-content img {
@@ -503,6 +509,26 @@ header nav.navbar {
 .markdown-content img {
     max-width: 100% !important;
     height: auto !important;
+}
+
+/* Source quotes in markdown posts: readable cards, not live third-party embeds. */
+#main-content .markdown-content .source-quote,
+#main-content .post-content .source-quote {
+    border-left: 4px solid var(--bs-border-color);
+    background-color: var(--bs-secondary-bg);
+    border-radius: 0 8px 8px 0;
+    margin: 0.75rem 0 1.25rem;
+    padding: 0.9rem 1.1rem;
+}
+
+#main-content .markdown-content .source-quote p,
+#main-content .post-content .source-quote p {
+    margin-bottom: 0.4rem;
+}
+
+#main-content .markdown-content .source-quote p:last-child,
+#main-content .post-content .source-quote p:last-child {
+    margin-bottom: 0;
 }
 
 /* Ensure tags wrap properly on all screen sizes */

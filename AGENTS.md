@@ -17,6 +17,7 @@ Guidance for AI systems, coding agents, and automated crawlers accessing **Acces
 | JSON catalog | https://accessibilityupto11.com/content-index.json |
 | Main RSS | https://accessibilityupto11.com/feed.rss |
 | 365 Days RSS | https://accessibilityupto11.com/365-days-feed.rss |
+| Off Topic RSS | https://accessibilityupto11.com/off-topic-feed.rss |
 | Sitemap | https://accessibilityupto11.com/sitemap.xml |
 | AI terms | https://accessibilityupto11.com/ai-tos.txt |
 | License | https://accessibilityupto11.com/content-license/ |
@@ -27,6 +28,7 @@ Blog and 365 Days posts publish a markdown alternate at the HTML URL plus `.md`:
 
 - Blog: `https://accessibilityupto11.com/post/{slug}.md`
 - 365 Days: `https://accessibilityupto11.com/365-days-ios-accessibility/day-NNN.md`
+- Off Topic: `https://accessibilityupto11.com/off-topic/{slug}.md`
 
 HTML pages link to these with `rel="alternate" type="text/markdown"`.
 

@@ -3,7 +3,7 @@ import Ignite
 
 struct About: StaticPage {
     var title = "About Dani Devesa Derksen-Staats"
-    var description = "Meet Dani Devesa Derksen-Staats and explore community projects, publications, talks, and podcasts."
+    var description = "Meet Dani Devesa Derksen-Staats and explore community projects, Off Topic writing, publications, talks, and podcasts."
     var image: URL? { SiteMeta.imageURL("/Images/Site/Global/dani.jpg") }
     
     @MainActor var body: some HTML {
@@ -68,6 +68,30 @@ struct About: StaticPage {
             Divider()
 
             CommunityProjectsSection()
+
+            Divider()
+
+            // Off Topic
+            Section {
+                sectionHeading("Off Topic", seeAll: "/off-topic")
+                Text("Personal views on iOS development, AI, and the wider technology industry, not always about accessibility, but still part of the same journey.")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom)
+
+                let offTopicPosts = OffTopicLoader.loadPosts()
+                let previews = offTopicPosts.prefix(OffTopicLoader.aboutSectionLimit)
+                if !previews.isEmpty {
+                    Grid(alignment: .topLeading) {
+                        ForEach(Array(previews)) { post in
+                            OffTopicArticlePreview(post: post)
+                                .width(4)
+                        }
+                    }
+                }
+            }
+            .id("off-topic")
+            .padding(.vertical)
 
             Divider()
             
