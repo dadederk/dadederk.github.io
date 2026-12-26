@@ -14,7 +14,7 @@ struct SoftwareApplicationStructuredDataTests {
         let metadata = try JSONDecoder().decode(Metadata.self, from: Data(json.utf8))
 
         #expect(xarra.platforms.contains("CarPlay"))
-        #expect(xarra.platforms.contains("Apple HomeView"))
+        #expect(xarra.platforms.contains("HomeView"))
         #expect(metadata.operatingSystem == "iOS, iPadOS, macOS, visionOS")
     }
 }

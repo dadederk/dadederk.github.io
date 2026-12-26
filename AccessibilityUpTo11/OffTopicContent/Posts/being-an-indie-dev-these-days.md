@@ -67,7 +67,7 @@ What came after that? A non-stop year! One could even argue that I lacked a bit 
 
 Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on making it accessible with the help of the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Kept refining it across Apple Watch, iPhone, iPad and Mac. Implemented playing with friends through SharePlay. Released 11 versions in total. Including 2.0 with support for the Duo.
 
-Released [Xarra](https://accessibilityupto11.com/apps/xarra/) shortly after RetroRapid. With an incredibly cool icon by [Raúl](https://www.raul-gil.com/). It is now available for macOS, iOS/iPadOS and visionOS, with an Apple Watch version on its way. Worked on making the app feel at home on each platform. Accessibility and adaptive design front and centre. Added support for Spotlight and Siri, added widgets, CarPlay and Apple HomeView support, you name it! Released 11 versions since the first one in March.
+Released [Xarra](https://accessibilityupto11.com/apps/xarra/) shortly after RetroRapid. With an incredibly cool icon by [Raúl](https://www.raul-gil.com/). It is now available for macOS, iOS/iPadOS and visionOS, with an Apple Watch version on its way. Worked on making the app feel at home on each platform. Accessibility and adaptive design front and centre. Added support for Spotlight and Siri, added widgets, CarPlay and HomeView support, you name it! Released 11 versions since the first one in March.
 
 I already mentioned [iMonstickers](https://accessibilityupto11.com/apps/imonstickers/). I focused on localisation for the re-release. Descriptive VoiceOver labels for all 16 stickers, across 50 locales.
 

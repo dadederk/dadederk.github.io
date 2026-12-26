@@ -35,7 +35,7 @@ On supported devices, Xarra's current Apple Intelligence features use Apple's Fo
 ## Siri, Shortcuts, Spotlight, Widgets, CarPlay, HomeView, and System Features
 On supported systems, Xarra can make limited library metadata available to Apple system features and surfaces so you can find, view, or play a document. This can include a title, safe source label and type, summary, tags, categories, dates, labelled playback progress, and a small local artwork image.
 
-Xarra excludes document body text, selected text, bookmarks, raw source URLs, and logs from this system-facing representation. Interactions with Siri, Shortcuts, Spotlight, widgets, CarPlay, Apple HomeView, iCloud, Now Playing, and related system services are also subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
+Xarra excludes document body text, selected text, bookmarks, raw source URLs, and logs from this system-facing representation. Interactions with Siri, Shortcuts, Spotlight, widgets, CarPlay, HomeView, iCloud, Now Playing, and related system services are also subject to [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ## Purchases and Subscriptions
 Apple processes purchases, subscriptions, Family Sharing, offer-code redemption, and refunds through the App Store. StoreKit verifies access on your device. We do not receive your payment information or a personally identifiable purchase record from the app.

@@ -8,7 +8,7 @@
   "nameOrigin": "Xarra (pronounced \"CHA-rra\") comes from a Valencian/Catalan word meaning \"to chat\" or \"to talk\".",
   "imagePath": "/Images/Site/Apps/XarraIcon.png",
   "imageDescription": "Xarra app icon - a stylized icon representing text to audio conversion",
-  "platforms": ["iOS", "iPadOS", "macOS", "visionOS", "CarPlay", "Apple HomeView"],
+  "platforms": ["iOS", "iPadOS", "macOS", "visionOS", "CarPlay", "HomeView"],
   "actions": [
     {
       "title": "Download on the App Store",
@@ -74,7 +74,7 @@
       "features": [
         {
           "title": "Tailored to each Apple device",
-          "description": "Xarra is tailored for iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and Apple HomeView. CarPlay and Apple HomeView are for listening. It also supports resizable iPad windows, Mac tabs and drag-and-drop, and Focus Mode on Vision Pro.",
+          "description": "Xarra is tailored for iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and HomeView. CarPlay and HomeView are for listening. It also supports resizable iPad windows, Mac tabs and drag-and-drop, and Focus Mode on Vision Pro.",
           "imagePath": "/Images/Site/Apps/Xarra/FeelsAtHome.png",
             "imageDescription": "Xarra on Apple Vision Pro in a room, with a translucent library-and-reader window, synchronized highlighting, playback controls, and Focus Mode."
         },

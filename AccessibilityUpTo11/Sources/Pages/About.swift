@@ -26,7 +26,8 @@ struct About: StaticPage {
     @MainActor var body: some HTML {
         let data = MoreContentData.loadContent()
         VStack(alignment: .leading) {
-            Text("About").pageHeading()
+            BrandCopy.phrase(prefix: "About ", brandTitle: "Accessibility up to 11!")
+                .pageHeading()
 
             actionRow {
                 ForEach(Topic.allCases) { topic in

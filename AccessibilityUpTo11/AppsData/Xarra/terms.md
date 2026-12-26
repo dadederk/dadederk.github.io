@@ -26,7 +26,7 @@ On supported devices, Xarra uses Apple's on-device intelligence features for tas
 ## 6. Free Use and Premium Access
 On iPhone, iPad, Mac, and Apple Vision Pro, four Audio Documents remain available without Premium. A subscription or Lifetime Access unlocks unlimited Audio Documents.
 
-CarPlay and Apple HomeView follow the paired iPhone's access status. They provide listening only. Purchases and changes to access remain in Xarra on iPhone.
+CarPlay and HomeView follow the paired iPhone's access status. They provide listening only. Purchases and changes to access remain in Xarra on iPhone.
 
 Where Xarra listening companions are available on Apple Watch or Apple TV, supported synced documents are free to listen to there even when a document is locked on a primary platform. These companions are for listening; document creation and management remain on the primary platforms.
 

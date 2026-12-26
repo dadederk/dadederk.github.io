@@ -19,7 +19,7 @@ Markdown, DAISY, plain text, web pages, and other documents, and includes a
 Project Gutenberg browser.
 
 Xarra is available for iPhone (including iPhone Duo), iPad, Mac, Apple
-Vision Pro, CarPlay, and Apple HomeView. CarPlay and Apple HomeView are for
+Vision Pro, CarPlay, and HomeView. CarPlay and HomeView are for
 listening with the paired iPhone. Widgets let people see, resume, or start
 documents at a glance. On supported systems, Siri can search the Xarra
 library, Spotlight can surface documents, and Shortcuts can control playback.

@@ -2,7 +2,7 @@ import Foundation
 
 enum SoftwareApplicationStructuredData {
     // Platform badges also include integrations that aren't operating systems.
-    private static let platformIntegrations: Set<String> = ["CarPlay", "Apple HomeView"]
+    private static let platformIntegrations: Set<String> = ["CarPlay", "HomeView"]
 
     static func json(for app: AppItem) -> String {
         struct Reference: Encodable {
