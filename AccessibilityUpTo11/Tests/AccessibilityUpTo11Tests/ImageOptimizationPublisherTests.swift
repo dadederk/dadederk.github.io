@@ -182,24 +182,6 @@ final class ImageOptimizationPublisherTests: XCTestCase {
         )
     }
 
-    func testPrepareForPublishingRemovesOnlyGeneratedBuildDirectory() throws {
-        let temporaryProject = FileManager.default.temporaryDirectory
-            .appendingPathComponent("image-optimization-tests-\(UUID().uuidString)", isDirectory: true)
-        let buildDirectory = temporaryProject.appendingPathComponent("Build", isDirectory: true)
-        let assetsDirectory = temporaryProject.appendingPathComponent("Assets", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: temporaryProject) }
-
-        try FileManager.default.createDirectory(at: buildDirectory, withIntermediateDirectories: true)
-        try FileManager.default.createDirectory(at: assetsDirectory, withIntermediateDirectories: true)
-        try Data("generated".utf8).write(to: buildDirectory.appendingPathComponent("marker"))
-        try Data("source".utf8).write(to: assetsDirectory.appendingPathComponent("marker"))
-
-        try ImageOptimizationPublisher.prepareForPublishing(projectDirectory: temporaryProject)
-
-        XCTAssertFalse(FileManager.default.fileExists(atPath: buildDirectory.path))
-        XCTAssertTrue(FileManager.default.fileExists(atPath: assetsDirectory.appendingPathComponent("marker").path))
-    }
-
     func testPreflightFailsBeforeTouchingExistingBuildOutput() throws {
         let temporaryProject = FileManager.default.temporaryDirectory
             .appendingPathComponent("image-preflight-tests-\(UUID().uuidString)", isDirectory: true)
@@ -315,19 +297,20 @@ final class ImageOptimizationPublisherTests: XCTestCase {
             searchFaviconPath: "/Images/Optimized/favicon-96.png",
             appleTouchIconPath: "/Images/Optimized/favicon-180.png"
         )
-        let html = """
-        <html><head></head><body data-current-page='/post/example'>
-        <div id='main-content'><h1>Article</h1><p>Introduction</p>
-        <img src='/Images/Posts/Lead.png' alt='Lead image'>
-        </div></body></html>
-        """
+        for path in ["/post/example", "/365-days-ios-accessibility/day-001", "/off-topic/example"] {
+            let html = """
+            <html><head></head><body data-current-page='\(path)'>
+            <div id='main-content'><h1>Article</h1><p>Introduction</p>
+            <img src='/Images/Posts/Lead.png' alt='Lead image'>
+            </div></body></html>
+            """
+            let rewritten = try rewriter.rewrite(html)
 
-        let rewritten = try rewriter.rewrite(html)
-
-        XCTAssertTrue(rewritten.contains(#"loading="lazy""#))
-        XCTAssertTrue(rewritten.contains(#"fetchpriority="low""#))
-        XCTAssertFalse(rewritten.contains(#"fetchpriority="high""#))
-        XCTAssertTrue(rewritten.contains(#"sizes="(min-width: 744px) 720px, calc(100vw - 24px)""#))
+            XCTAssertTrue(rewritten.contains(#"loading="lazy""#), path)
+            XCTAssertTrue(rewritten.contains(#"fetchpriority="low""#), path)
+            XCTAssertFalse(rewritten.contains(#"fetchpriority="high""#), path)
+            XCTAssertTrue(rewritten.contains(#"sizes="(min-width: 744px) 720px, calc(100vw - 24px)""#), path)
+        }
     }
 
     func testCardAndAppIconSizesAreContextSpecific() {

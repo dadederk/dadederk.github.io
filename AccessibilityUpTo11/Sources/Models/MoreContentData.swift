@@ -20,6 +20,7 @@ struct MoreContentData {
         let title: String
         let subtitle: String?
         let description: String
+        let preview: String?
         let publisher: String?
         let imagePath: String?
         let imageDescription: String?

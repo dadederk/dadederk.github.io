@@ -75,6 +75,7 @@ struct MarkdownContentLoader {
                 title: contentData.title,
                 subtitle: contentData.subtitle ?? "",
                 description: contentData.description,
+                preview: contentData.preview,
                 imagePath: contentData.imagePath,
                 imageDescription: contentData.imageDescription,
                 actions: actions
@@ -102,6 +103,7 @@ struct MarkdownContentLoader {
                 title: contentData.title,
                 subtitle: contentData.subtitle ?? "",
                 description: contentData.description,
+                preview: contentData.preview,
                 imagePath: contentData.imagePath,
                 imageDescription: contentData.imageDescription,
                 actions: actions
@@ -179,6 +181,7 @@ struct MarkdownContentLoader {
             title: metadata["title"] as? String ?? "",
             subtitle: metadata["subtitle"] as? String,
             description: content,
+            preview: metadata["preview"] as? String,
             publisher: metadata["publisher"] as? String,
             imagePath: metadata["imagePath"] as? String,
             imageDescription: metadata["imageDescription"] as? String,

@@ -27,29 +27,21 @@ While this is my personal blog, the repository is public to:
 
 ## Getting Started
 
-To run this site locally:
+From the repository root, with Swift, ImageMagick and WebP tools installed, run
 
-1. **Clone the repository:**
 ```bash
-git clone https://github.com/yourusername/accessibility-up-to-11.git
-cd accessibility-up-to-11
+cd AccessibilityUpTo11
+swift test --force-resolved-versions
+swift run --force-resolved-versions AccessibilityUpTo11 build
 ```
 
-2. **Install Ignite CLI:**
-```bash
-make
-make install
-```
+With the Ignite CLI installed, use `ignite run --preview` from the package directory for local preview. See [development checks](AccessibilityUpTo11/DEVELOPMENT_RULES.md) for visual and feed verification.
 
-3. **Build the site:**
-```bash
-ignite build
-```
+### Rebuilding during preview
 
-4. **Preview locally:**
-```bash
-ignite run --preview
-```
+Run the build command again from the package directory while Ignite serves `Build/`. Each run generates the site under its own `.build/site-<UUID>/` directory. Image optimisation, feeds, sitemaps, discovery files, universal links and validation all use that directory. On success the complete tree replaces `Build/` in one filesystem operation. A failed build leaves the previous site available.
+
+The Swift publisher uses a small C wrapper in `Sources/CBuildOutput` for atomic directory exchange on macOS and Linux. Keep `.build/` and `Build/` on the same filesystem. A filesystem that cannot exchange directories will report an installation error and retain the previous site. Overlapping successful builds publish in completion order.
 
 ## Content License
 

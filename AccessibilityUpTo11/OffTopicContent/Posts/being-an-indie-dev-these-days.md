@@ -113,15 +113,15 @@ And I have another app getting ready to launch, [Mestre](https://accessibilityup
 
 It definitely looks like a busy year. Based on what you've seen so far, would you say it has been a successful one?
 
-The latest numbers I've collected for the apps: **4,393 downloads and revenue of US$257.43.** That still includes Apple's 15%. And we contributed about US$45 to [AMMEC](https://www.ammec.org/).
+The latest App Store Connect numbers, from 1 January through 23 December: **4,398 first-time downloads and estimated proceeds of US$256.04.** Updates and redownloads are not included. The proceeds are what App Store Connect shows after Apple's commission, in US dollars. And we contributed about US$45 to [AMMEC](https://www.ammec.org/).
 
-That's one download and US$0.82 for iMonstickers. RetroRapid achieved 4,011 downloads! And US$121.60. Xarra, 381 downloads and US$133.74, with subscribers who will hopefully help keep up with some of the costs.
+iMonstickers has one paid download and US$0.82 in proceeds. RetroRapid has 4,015 downloads and US$121.86 in proceeds from purchases. Xarra has 382 downloads and US$133.36 in proceeds from lifetime access and subscriptions. Those subscribers will hopefully help keep up with some of the costs.
 
 Costs include £79 per year for the developer account, then coding agent tokens, domains and tools like [Helm](https://helm-app.com/), [RocketSim](https://www.rocketsim.app/) and [Screenshot Studio](https://apps.apple.com/app/id6473832582)... Developing is cheap-ish, but not free...
 
 And all of this in an already crowded and competitive App Store environment. I saw a [chart from the Financial Times](https://www.threads.com/@eric_seufert/post/DZQZD_aCTkh/this-ft-visualizes-the-dramatic-increase-in-apps-published-to-the-i-os-app/).
 
-![Financial Times chart titled Agentic AI spurred a boom in mobile app releases, but there is no sign of these apps gaining traction. From 2024 to 2026, indexed iOS app releases rise from about 100 to about 180, while apps with significant usage and app reviews stay near 100.](/Images/Posts/off-topic-being-an-indie-dev-these-days/FTAppReleasesChart.png)
+![Financial Times line chart of monthly iOS app activity from 2023 to early 2026. With the 2024 average set to 100, new app releases climb to about 180, apps with significant usage slip to around 93, and reviews fluctuate before falling to about 75.](/Images/Posts/off-topic-being-an-indie-dev-these-days/FTAppReleasesChart.png)
 
 What about now? Do you think I had a successful year?
 

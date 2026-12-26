@@ -1,163 +1,86 @@
-import Foundation
 import Ignite
 
-// Unified content card that can handle both horizontal (with image) and vertical layouts
+/// Home and About show previews under section headings. Archives show the full entry.
 struct ContentCard: HTML {
-    let title: String
-    let subtitle: String?
-    let description: String
-    let additionalInfo: String?
-    let imagePath: String?
-    let imageDescription: String?
-    let actions: [ActionButton]
-    
-    // Convenience initializer for cards without images (talks, podcasts)
-    init(title: String, subtitle: String?, description: String, additionalInfo: String? = nil, actions: [ActionButton]) {
-        self.title = title
-        self.subtitle = subtitle
-        self.description = description
-        self.additionalInfo = additionalInfo
-        self.imagePath = nil
-        self.imageDescription = nil
-        self.actions = actions
-    }
-    
-    // Full initializer for cards with images (publications)
-    init(title: String, subtitle: String?, description: String, additionalInfo: String? = nil, imagePath: String, imageDescription: String, actions: [ActionButton]) {
-        self.title = title
-        self.subtitle = subtitle
-        self.description = description
-        self.additionalInfo = additionalInfo
-        self.imagePath = imagePath
-        self.imageDescription = imageDescription
-        self.actions = actions
+    enum Context {
+        case preview, archive
     }
 
-    init(publication: PublicationItem) {
-        self.init(
-            title: publication.title,
-            subtitle: publication.subtitle,
-            description: publication.description,
-            additionalInfo: publication.publisher,
-            imagePath: publication.imagePath,
-            imageDescription: publication.imageDescription,
-            actions: publication.actions.map(ActionButton.init(action:))
-        )
+    private let title: String
+    private let subtitle: String?
+    private let publisher: String?
+    private let description: String
+    private let imagePath: String?
+    private let actions: [ActionButton]
+    private let context: Context
+
+    init(item: MoreContentData.ContentItem) {
+        title = item.title
+        subtitle = item.subtitle
+        publisher = item.publisher
+        description = item.preview ?? item.description
+        imagePath = item.imagePath
+        actions = (item.actions ?? []).compactMap { action in
+            guard let title = action["title"], let target = action["target"] else { return nil }
+            return ActionButton(title: title, target: target, style: action["style"] == "primary" ? .primary : .secondary)
+        }
+        context = .preview
     }
 
-    init(talk: TalkItem) {
-        self.init(
-            title: talk.title,
-            subtitle: talk.subtitle,
-            description: talk.description,
-            imagePath: talk.imagePath,
-            imageDescription: talk.imageDescription,
-            actions: talk.actions.map(ActionButton.init(action:))
-        )
+    init(publication: PublicationItem, context: Context = .preview) {
+        title = publication.title
+        subtitle = publication.subtitle
+        publisher = publication.publisher
+        description = publication.description
+        imagePath = publication.imagePath
+        actions = publication.actions.map(ActionButton.init(action:))
+        self.context = context
     }
 
-    init(podcast: PodcastItem) {
-        self.init(
-            title: podcast.title,
-            subtitle: podcast.subtitle,
-            description: podcast.description,
-            imagePath: podcast.imagePath,
-            imageDescription: podcast.imageDescription,
-            actions: podcast.actions.map(ActionButton.init(action:))
-        )
+    init(talk: TalkItem, context: Context = .preview) {
+        title = talk.title
+        subtitle = talk.subtitle
+        publisher = nil
+        description = context == .preview ? (talk.preview ?? talk.description) : talk.description
+        imagePath = talk.imagePath
+        actions = talk.actions.map(ActionButton.init(action:))
+        self.context = context
     }
 
-    private init(
-        title: String,
-        subtitle: String?,
-        description: String,
-        additionalInfo: String? = nil,
-        imagePath: String?,
-        imageDescription: String?,
-        actions: [ActionButton]
-    ) {
-        self.title = title
-        self.subtitle = subtitle
-        self.description = description
-        self.additionalInfo = additionalInfo
-        self.imagePath = imagePath
-        self.imageDescription = imageDescription
-        self.actions = actions
+    init(podcast: PodcastItem, context: Context = .preview) {
+        title = podcast.title
+        subtitle = podcast.subtitle
+        publisher = nil
+        description = context == .preview ? (podcast.preview ?? podcast.description) : podcast.description
+        imagePath = podcast.imagePath
+        actions = podcast.actions.map(ActionButton.init(action:))
+        self.context = context
     }
-    
+
     @MainActor var body: some HTML {
-        if let imagePath = imagePath, let _ = imageDescription {
-            // Horizontal layout for cards with images (publications)
-            Card(imageName: imagePath) {
-                VStack(alignment: .leading) {
-                    if let subtitle = subtitle {
-                        Text(subtitle)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                            .padding(.bottom, 5)
-                    }
-                    
-                    Text(description)
-                        .font(.body)
-                        .padding(.bottom)
-                    
-                    if let additionalInfo = additionalInfo {
-                        Text(additionalInfo)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-            } header: {
-                Text(title)
-                    .font(.title2)
-                    .foregroundStyle(.body)
-            } footer: {
-                HStack(alignment: .center) {
-                    ForEach(actions) { action in
-                        action
-                            .padding(.top, 4)
-                    }
-                }
-                .style(.display, "flex")
-                .style(.flexWrap, "wrap")
-                .margin(.top, -5)
+        Card(imageName: imagePath) {
+            Text(description)
+                .margin(.bottom, .none)
+        } header: {
+            Text(title)
+                .font(context == .preview ? .title3 : .title2)
+                .foregroundStyle(.body)
+                .margin(.bottom, .none)
+
+            ForEach([subtitle, publisher].compactMap { $0 }.filter { !$0.isEmpty }) { detail in
+                Text(detail)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.secondary)
+                    .margin(.top, .small)
+                    .margin(.bottom, .none)
             }
-        } else {
-            // Vertical layout for cards without images (talks, podcasts)
-            Card {
-                VStack(alignment: .leading) {
-                    if let subtitle = subtitle {
-                        Text(subtitle)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                            .padding(.bottom, 5)
-                    }
-                    
-                    Text(description)
-                        .font(.body)
-                        .padding(.bottom)
-                    
-                    if let additionalInfo = additionalInfo {
-                        Text(additionalInfo)
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                    }
+        } footer: {
+            actionRow {
+                ForEach(actions) { action in
+                    action.link.attribute("aria-label", "\(action.title) (\(title))")
                 }
-            } header: {
-                Text(title)
-                    .font(.title2)
-                    .foregroundStyle(.body)
-            } footer: {
-                HStack(alignment: .center) {
-                    ForEach(actions) { action in
-                        action
-                            .padding(.top, 4)
-                    }
-                }
-                .style(.display, "flex")
-                .style(.flexWrap, "wrap")
-                .margin(.top, -5)
             }
         }
+        .class("text-break")
     }
 }

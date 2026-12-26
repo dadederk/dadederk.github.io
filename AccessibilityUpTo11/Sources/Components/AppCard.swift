@@ -30,7 +30,6 @@ struct AppCard: HTML {
                     BrandCopy.linkedInlineTitle(title, target: appURLPath(for: slug))
                         .font(.title3)
                         .foregroundStyle(.body)
-                        .style(.overflowWrap, "break-word")
                 }
                 .padding(.vertical, 12)
                 .padding(.horizontal, 16)
@@ -56,7 +55,8 @@ struct AppCard: HTML {
                             PlatformPillRow(platforms: platforms, appearance: .badge)
                         }
                     }
-                    .style(.flex, "1 1 auto")
+                    // Wrap the badges before moving the whole group below the icon.
+                    .style(.flex, "1 1 14rem")
                     .style(.minWidth, "0")
                 }
                 .padding(16)
@@ -78,6 +78,8 @@ struct AppCard: HTML {
             .style(.flexWrap, "wrap")
         }
         .class("app-card")
+        // Let long titles and descriptions shrink with the card at enlarged text sizes.
+        .style(.overflowWrap, "anywhere")
     }
 
     private func isAppStoreLink(_ target: String) -> Bool {

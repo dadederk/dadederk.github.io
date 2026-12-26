@@ -21,10 +21,8 @@ struct LogoNavBar: HTML {
                 .attribute("aria-label", "Accessibility up to 11!")
         }
         .navigationItemAlignment(.trailing)
-        .position(.fixedTop)
         .padding(.horizontal)
         .style(.backgroundColor, "var(--bs-secondary-bg)")
-        .style(.zIndex, "1000")
         .border(.darkGray, edges: [.bottom])
         .ignorePageGutters()
     }

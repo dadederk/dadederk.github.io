@@ -76,12 +76,16 @@ func main() -> Int32 {
     let noBuild = CommandLine.arguments.contains("--no-build")
 
     do {
-        try buildSiteIfNeeded(
+        let generated = try buildSiteIfNeeded(
             forceBuild: shouldBuild,
             allowAutoBuild: !noBuild,
             projectDirectory: projectDirectory,
             buildDirectory: buildDirectory
         )
+        // A normal build already ran this script on the staged pages with --no-build.
+        if generated && buildDirectory.standardizedFileURL.path == projectDirectory.appendingPathComponent("Build").standardizedFileURL.path {
+            return 0
+        }
     } catch {
         Log.failure(.build, "failed to prepare generated site: \(error.localizedDescription)")
         return 1
@@ -108,11 +112,11 @@ func buildSiteIfNeeded(
     allowAutoBuild: Bool,
     projectDirectory: URL,
     buildDirectory: URL
-) throws {
+) throws -> Bool {
     if !forceBuild && FileManager.default.fileExists(atPath: buildDirectory.path) {
         Log.success(.socialMetadata, "using existing Build directory")
         Log.detail(buildDirectory.path)
-        return
+        return false
     }
 
     if !allowAutoBuild {
@@ -128,12 +132,12 @@ func buildSiteIfNeeded(
     let process = Process()
     process.currentDirectoryURL = projectDirectory
     process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
-    process.arguments = ["swift", "run"]
+    process.arguments = ["swift", "run", "--force-resolved-versions", "AccessibilityUpTo11", "build"]
 
     var environment = ProcessInfo.processInfo.environment
     environment["SWIFTPM_MODULECACHE_OVERRIDE"] = "/tmp/swiftpm-module-cache"
     environment["CLANG_MODULE_CACHE_PATH"] = "/tmp/clang-module-cache"
-    environment["SKIP_SOCIAL_META_CHECK"] = "1"
+    environment.removeValue(forKey: "SKIP_SOCIAL_META_CHECK")
     process.environment = environment
 
     try process.run()
@@ -145,7 +149,7 @@ func buildSiteIfNeeded(
         ])
     }
 
-    Log.success(.build, "generated site before validation")
+    return true
 }
 
 func loadHTML(at fileURL: URL) throws -> String {
@@ -486,12 +490,39 @@ func assertUsesFallbackImageWhenExpected(
     return nil
 }
 
+/// Fragment links and dialog references must resolve within the generated document.
+func localReferenceFailures(in html: String) -> [String] {
+    var ids = [String: Int]()
+    var references = Set<String>()
+    let pattern = #/\s(id|href|aria-controls|aria-labelledby|data-bs-target)="([^"]+)"/#
+    for match in html.matches(of: pattern) {
+        let value = String(match.2)
+        switch match.1 {
+        case "id":
+            ids[value, default: 0] += 1
+        case "href", "data-bs-target":
+            if value.hasPrefix("#"), value.count > 1 {
+                references.insert(String(value.dropFirst()))
+            }
+        default:
+            references.formUnion(value.split(separator: " ").map(String.init))
+        }
+    }
+    return references.sorted().compactMap { id in
+        let count = ids[id, default: 0]
+        return count == 1 ? nil : "Expected one target for #\(id), found \(count)."
+    }
+}
+
 func runChecks(for check: PageCheck, buildDirectory: URL) -> PageResult {
     let fileURL = buildDirectory.appendingPathComponent(check.relativePath)
     var failures: [String] = []
 
     do {
         let html = try loadHTML(at: fileURL)
+        if check.relativePath == "about/index.html" {
+            failures += localReferenceFailures(in: html)
+        }
         let tags = extractMetaTags(from: html)
 
         if let failure = assertMetaTagsAreWellFormed(in: html) {

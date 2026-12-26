@@ -30,13 +30,13 @@ struct ResourceSection: HTML {
                 .font(.title2)
                 .fontWeight(.bold)
                 .horizontalAlignment(.leading)
-                .padding(.bottom)
+                .padding(.bottom, DesignTokens.Spacing.sectionHeadingBottom)
             
             ForEach(section.subsections) { subsection in
                 ResourceSubsection(subsection: subsection)
             }
         }
-        .padding(.bottom)
+        .padding(.bottom, DesignTokens.Spacing.sectionVertical)
     }
 }
 
@@ -59,6 +59,6 @@ struct ResourceSubsection: HTML {
                     .font(.body)
             }
         }
-        .padding(.bottom)
+        .padding(.bottom, DesignTokens.Spacing.sectionVertical)
     }
 }

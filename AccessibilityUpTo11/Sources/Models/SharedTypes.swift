@@ -49,6 +49,7 @@ struct TalkItem {
     let title: String
     let subtitle: String
     let description: String
+    let preview: String?
     let imagePath: String?
     let imageDescription: String?
     let actions: [ActionItem]
@@ -58,6 +59,7 @@ struct PodcastItem {
     let title: String
     let subtitle: String
     let description: String
+    let preview: String?
     let imagePath: String?
     let imageDescription: String?
     let actions: [ActionItem]

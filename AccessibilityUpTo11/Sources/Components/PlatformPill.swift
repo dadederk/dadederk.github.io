@@ -43,7 +43,7 @@ struct PlatformPill: HTML {
                     .style(.display, "inline-block")
                     .style(.lineHeight, "1.3")
                     .style(.letterSpacing, "0.01em")
-                    .style(.whiteSpace, "nowrap")
+                    .style(.overflowWrap, "anywhere")
                     .style(.border, "1px solid var(--bs-border-color)")
                     .margin(.bottom, 0)
             )

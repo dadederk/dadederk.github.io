@@ -57,7 +57,7 @@ struct FeaturedInBox: HTML {
     @HTMLBuilder @MainActor private var banner: some HTML {
         if let trailingImage {
             HStack(alignment: .center, spacing: 24) {
-                quoteContent
+                quoteContent(showTitle: true)
                     .class("featured-banner-copy")
                     .style(.flex, "1 1 16rem")
                     .style(.minWidth, "0")
@@ -73,20 +73,22 @@ struct FeaturedInBox: HTML {
             .style(.flexWrap, "wrap")
             .style(.width, "100%")
         } else {
-            quoteContent
+            quoteContent(showTitle: true)
         }
     }
 
-    @MainActor private var quoteContent: some HTML {
+    @MainActor private func quoteContent(showTitle: Bool) -> some HTML {
         let visibleMentions = mentionsToRender()
         let sharedSubject = sharedSubjectTitle
 
         return VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.body)
-                .fontWeight(.semibold)
-                .horizontalAlignment(.leading)
-                .foregroundStyle(.primary)
+            if showTitle {
+                Text(title)
+                    .font(.body)
+                    .fontWeight(.semibold)
+                    .horizontalAlignment(.leading)
+                    .foregroundStyle(.primary)
+            }
 
             if let sharedSubject {
                 subjectLabel(sharedSubject.text, target: sharedSubject.target)
@@ -132,6 +134,51 @@ struct FeaturedInBox: HTML {
                 }
                 .margin(.bottom, .none)
             }
+        }
+    }
+
+    /// Ignite's Modal hardcodes "modalLabel". Use its Bootstrap structure with
+    /// unique labels and the data API so closing restores focus to the trigger.
+    @MainActor func dialog(id: String, subject: String) -> some HTML {
+        Section {
+            Button("Featured in")
+                .attribute("aria-label", "Featured in (\(subject))")
+                .attribute("aria-haspopup", "dialog")
+                .attribute("aria-controls", id)
+                .attribute("data-bs-toggle", "modal")
+                .attribute("data-bs-target", "#\(id)")
+                .outlinePill()
+
+            Section {
+                Section {
+                    Section {
+                        Section {
+                            Text("Featured in (\(subject))")
+                                .font(.title3)
+                                .class("modal-title", "text-break")
+                                .id("\(id)-title")
+                            Button("Close")
+                                .role(.primary)
+                                .class("flex-shrink-0")
+                                .attribute("data-bs-dismiss", "modal")
+                        }
+                        .class("modal-header", "gap-3", "justify-content-between")
+
+                        Section {
+                            quoteContent(showTitle: false)
+                        }
+                        .class("modal-body", "text-break")
+                        .attribute("tabindex", "0")
+                    }
+                    .class("modal-content")
+                }
+                .class("modal-dialog", "modal-dialog-centered", "modal-dialog-scrollable", "modal-lg")
+            }
+            .class("modal")
+            .id(id)
+            .attribute("tabindex", "-1")
+            .attribute("aria-labelledby", "\(id)-title")
+            .attribute("aria-hidden", "true")
         }
     }
 

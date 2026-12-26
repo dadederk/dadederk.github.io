@@ -4,6 +4,7 @@ type: talk
 subtitle: CocoaHeads NL
 imagePath: /Images/Site/More Content/Talks/CocoaHeadsNL.png
 imageDescription: CocoaHeads.nl logo in black outline on a white background, a smiling mug with steam above the name.
+preview: Dani explores how people use VoiceOver, Switch Control and Voice Control, and how to build iOS apps that work with all three.
 actions:
   - title: YouTube
     target: https://www.youtube.com/watch?v=7plgTpk3REY

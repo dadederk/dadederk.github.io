@@ -10,10 +10,7 @@ struct Apps: StaticPage {
         VStack(alignment: .leading) {
             // Page heading
             Text("Our Apps")
-                .font(.title1)
-                .fontWeight(.bold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading()
             
             let appsData = AppsData.loadContent()
             
@@ -24,9 +21,10 @@ struct Apps: StaticPage {
                     Text("Apps")
                         .font(.title2)
                         .fontWeight(.semibold)
-                        .padding(.bottom, .small)
+                        .margin(.bottom, .none)
+                        .padding(.bottom, DesignTokens.Spacing.sectionHeadingBottom)
                     
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(apps) { app in
                             AppCard(
                                 slug: app.slug,
@@ -43,7 +41,7 @@ struct Apps: StaticPage {
                         }
                     }
                 }
-                .padding(.bottom)
+                .padding(.bottom, DesignTokens.Spacing.sectionVertical)
             }
             
             // Games section
@@ -53,9 +51,10 @@ struct Apps: StaticPage {
                     Text("Games")
                         .font(.title2)
                         .fontWeight(.semibold)
-                        .padding(.bottom, .small)
+                        .margin(.bottom, .none)
+                        .padding(.bottom, DesignTokens.Spacing.sectionHeadingBottom)
                     
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(games) { app in
                             AppCard(
                                 slug: app.slug,
@@ -72,7 +71,7 @@ struct Apps: StaticPage {
                         }
                     }
                 }
-                .padding(.vertical)
+                .padding(.vertical, DesignTokens.Spacing.sectionVertical)
             }
             
             // Sticker Packs section
@@ -82,9 +81,10 @@ struct Apps: StaticPage {
                     Text("Sticker Packs")
                         .font(.title2)
                         .fontWeight(.semibold)
-                        .padding(.bottom, .small)
+                        .margin(.bottom, .none)
+                        .padding(.bottom, DesignTokens.Spacing.sectionHeadingBottom)
                     
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(stickerPacks) { app in
                             AppCard(
                                 slug: app.slug,
@@ -101,7 +101,7 @@ struct Apps: StaticPage {
                         }
                     }
                 }
-                .padding(.vertical)
+                .padding(.vertical, DesignTokens.Spacing.sectionVertical)
             }
         }
     }

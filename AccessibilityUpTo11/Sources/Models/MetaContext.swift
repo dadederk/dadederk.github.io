@@ -85,6 +85,18 @@ enum MetaBuilder {
         )
     }
     
+    /// Keep Off Topic sharing metadata and structured data in sync.
+    @MainActor static func offTopic(_ post: OffTopicPost) -> MetaContext {
+        page(
+            title: post.title,
+            description: post.excerpt,
+            path: post.path,
+            image: post.image,
+            imageAlt: nil,
+            type: .article
+        )
+    }
+
     /// Metadata for an app page, using the app icon.
     @MainActor static func app(_ app: AppItem, pageType: UniversalAppPage.AppPageType) -> MetaContext {
         let suffix: String
@@ -137,6 +149,20 @@ enum SiteMeta {
     static let authorID = baseURL + "/about/#person"
     static let authorPageURL = baseURL + "/about/"
     
+    /// The page layout and responsive image sizes use the same article width.
+    static func isPostContentPage(_ path: String) -> Bool {
+        let parts = path.split(separator: "/")
+        guard parts.count == 2 else { return false }
+        switch parts[0] {
+        case "post", "off-topic":
+            return true
+        case "365-days-ios-accessibility":
+            return parts[1].range(of: #"^day-[0-9]+$"#, options: .regularExpression) != nil
+        default:
+            return false
+        }
+    }
+
     static func bestDescription(_ description: String) -> String {
         let resolved = description.isEmpty ? defaultDescription : description
         return metaDescription(resolved)

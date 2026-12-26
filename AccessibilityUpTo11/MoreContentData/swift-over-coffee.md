@@ -4,6 +4,7 @@ type: podcast
 subtitle: "S4E7: Progress over perfection"
 imagePath: /Images/Site/More Content/Podcasts/SwiftOverCoffee.jpeg
 imageDescription: Logo for the 'Swift over Coffee' podcast, showing a stylized blue bird shaped like the Swift logo, with its body forming a top-down view of a coffee cup. The text 'Swift Over Coffee' appears below.
+preview: Where do you start when accessibility feels overwhelming? In this live episode from ARCtic in Oulu, Mikaela and Paul ask Dani, Rob Whitaker and Klemens Strasser how to take that first step.
 actions:
   - title: Spotify
     target: https://open.spotify.com/episode/20SLCXzzvi41N93d80XpG6

@@ -12,17 +12,13 @@ struct ActionButton: HTML {
         case secondary
     }
     
-    @MainActor var body: some HTML {
-        switch style {
-        case .primary:
-            Link(title, target: target)
-                .linkStyle(.button)
-                .role(.primary)
-        case .secondary:
-            Link(title, target: target)
-                .linkStyle(.button)
-                .role(.secondary)
-        }
+    @MainActor var body: some HTML { link }
+
+    /// Expose the link so card-specific labels attach to the anchor itself.
+    @MainActor var link: Link {
+        Link(title, target: target)
+            .linkStyle(.button)
+            .role(style == .primary ? .primary : .secondary)
     }
 }
 
@@ -43,7 +39,14 @@ struct PillLink: HTML {
 
     @MainActor var body: some HTML {
         Link(title, target: target)
-            .padding(.vertical, .small)
+            .outlinePill()
+    }
+}
+
+extension InlineElement {
+    /// Share the outline treatment between navigation links and dialog buttons.
+    @MainActor func outlinePill() -> some InlineElement {
+        self.padding(.vertical, .small)
             .padding(.horizontal)
             .cornerRadius(8)
             .textDecoration(.none)

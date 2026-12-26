@@ -164,7 +164,7 @@ struct UniversalAppPage: StaticPage {
                     }
                 }
 
-                HStack(alignment: .center, spacing: 12) {
+                actionRow {
                     ForEach(app.actions.filter { isAppStoreLink($0.target) }) { action in
                         AppStoreDownloadBadge(target: action.target)
                     }
@@ -189,8 +189,6 @@ struct UniversalAppPage: StaticPage {
                     PillLink(title: "Privacy Policy", target: "/apps/\(appIdentifier)/privacy")
                     PillLink(title: "Support & Contact", target: "#support-contact")
                 }
-                .class("action-row")
-                .style(.flexWrap, "wrap")
 
                 if !app.featuredIn.isEmpty {
                     FeaturedInBox(
@@ -219,7 +217,7 @@ struct UniversalAppPage: StaticPage {
                                         .fontWeight(.bold)
                                         .horizontalAlignment(.leading)
 
-                                    Grid(alignment: .topLeading) {
+                                    cardGrid {
                                         ForEach(group.features) { feature in
                                             AppFeatureCard(
                                                 feature: feature,
@@ -240,7 +238,7 @@ struct UniversalAppPage: StaticPage {
                             .fontWeight(.bold)
                             .horizontalAlignment(.leading)
 
-                        Grid(alignment: .topLeading) {
+                        cardGrid {
                             ForEach(app.features) { feature in
                                 AppFeatureCard(
                                     feature: feature,

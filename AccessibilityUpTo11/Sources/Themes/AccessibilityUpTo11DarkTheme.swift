@@ -6,11 +6,11 @@ struct AccessibilityUpTo11DarkTheme: Theme {
     
     // Custom colors for dark mode with proper contrast ratios
     var background: Color {
-        return Color(hex: "#1A1A1A") // Very dark background for better contrast
+        return Color(hex: DesignTokens.Palette.darkCanvas) // Very dark background for better contrast
     }
     
     var secondaryBackground: Color {
-        return Color(hex: "#2D2D2D") // Slightly lighter dark grey for panels
+        return Color(hex: DesignTokens.Palette.darkPanel) // Slightly lighter dark grey for panels
     }
 
     var tertiaryBackground: Color {
@@ -18,15 +18,15 @@ struct AccessibilityUpTo11DarkTheme: Theme {
     }
     
     var accent: Color {
-        return Color(hex: "#F9F2E8") // Warm light tone for buttons/tags
+        return Color(hex: DesignTokens.Palette.cream) // Warm light tone for buttons/tags
     }
     
     var secondaryAccent: Color {
-        return Color(hex: "#1A1A1A") // Very dark brown for button text
+        return Color(hex: DesignTokens.Palette.darkCanvas) // Very dark brown for button text
     }
     
     var primary: Color {
-        return Color(hex: "#FFFFFF") // Pure white for primary text
+        return Color(hex: DesignTokens.Palette.paper) // Pure white for primary text
     }
     
     var secondary: Color {
@@ -51,7 +51,7 @@ struct AccessibilityUpTo11DarkTheme: Theme {
     
     // Additional colors for better dark mode support
     var cardBackground: Color {
-        return Color(hex: "#262626") // Darker card background for better hierarchy
+        return Color(hex: DesignTokens.Palette.charcoal) // Darker card background for better hierarchy
     }
     
     var border: Color {

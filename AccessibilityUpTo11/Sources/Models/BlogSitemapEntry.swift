@@ -31,10 +31,9 @@ struct BlogSitemapEntry {
     }
 
     /// Blog tag pages Ignite writes under `Build/tags`.
-    static func blogTagPaths() -> [String] {
+    static func blogTagPaths(in buildDirectory: URL) -> [String] {
         let fileManager = FileManager.default
-        let tagsDirectory = URL(fileURLWithPath: fileManager.currentDirectoryPath)
-            .appendingPathComponent("Build/tags")
+        let tagsDirectory = buildDirectory.appendingPathComponent("tags")
 
         guard let contents = try? fileManager.contentsOfDirectory(
             at: tagsDirectory,

@@ -60,7 +60,7 @@ struct Days365TagPage: StaticPage {
 
             // Page header
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("\(tag) Accessibility Tips for iOS Developers")
                         .font(.title1)
                         .fontWeight(.bold)
@@ -71,16 +71,12 @@ struct Days365TagPage: StaticPage {
                         .font(.body)
                         .foregroundStyle(.secondary)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
 
                 if pageNumber == 1 {
                     Text(Self.topicIntroduction(for: tag))
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .class("text-break")
-                        .padding(.bottom)
                 }
 
                 let allPosts = Days365Loader.posts(withTag: tag)
@@ -93,7 +89,7 @@ struct Days365TagPage: StaticPage {
                 let totalPages = Days365TagPagination.totalPages(forPostCount: allPosts.count)
 
                 if !postsToShow.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(postsToShow) { post in
                             Days365AsArticlePreview(post: post)
                                 .width(4)

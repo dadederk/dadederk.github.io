@@ -4,6 +4,7 @@ type: talk
 subtitle: NSSpain X
 imagePath: /Images/Site/More Content/Talks/365DaysIOSAccessibility.webp
 imageDescription: Wall calendar with the the hashtag #365DaysIOSAccessibility in the place of the month, and the universal accessibility logo (stick-man with open arms and legs within a circle) in the middle of the page.
+preview: How do we turn one day of accessibility awareness into a year of action? Dani shares how to make accessibility a daily habit, get comfortable with the tools and move on to more advanced techniques.
 actions:
   - title: Vimeo
     target: https://vimeo.com/751531570

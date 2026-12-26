@@ -102,7 +102,7 @@ Optional environment overrides:
 
 ### Automatic Build Integration
 
-`CheckSocialMeta.swift` is executed automatically by the main site build (`swift run`) after RSS, sitemap, image sitemap, robots, and AASA generation.
+`CheckSocialMeta.swift` is executed automatically by the main site build (`swift run`) against the staging directory after RSS, sitemap, image sitemap, robots and AASA generation. A failed check prevents installation. The standalone `--build` option uses the same validation step.
 
 To skip it for a local-only run:
 
@@ -112,33 +112,6 @@ SKIP_SOCIAL_META_CHECK=1 swift run
 
 ## RSS Feed Generation
 
-### `generate-365-rss.sh`
+The regular build generates all three feeds and validates their XML before installing the site. Ignite writes `feed.rss`. `RSSPublisher` writes `365-days-feed.rss` and `off-topic-feed.rss` from their respective collections.
 
-Generates a proper RSS XML feed for the #365DaysIOSAccessibility content.
-
-**Automatic Generation:**
-The RSS feed is now automatically generated after every build. Just run:
-```bash
-ignite build
-```
-
-**Manual Generation (if needed):**
-```bash
-./Scripts/generate-365-rss.sh
-```
-
-**What it does:**
-- Reads all markdown files from `Days365Content/Posts/`
-- Parses frontmatter (title, author, date, tags, categories)
-- Generates RSS-compliant XML feed with the latest 50 posts
-- Outputs to `Build/365-days-feed.rss`
-
-**Features:**
-- ✅ Proper XML declaration and RSS 2.0 format
-- ✅ Full RSS metadata (title, description, author, etc.)
-- ✅ Individual post items with categories and GUIDs
-- ✅ RSS feed image and branding
-- ✅ Atom self-reference link
-- ✅ XML escaping for all content
-
-The generated RSS feed can be subscribed to by any RSS reader and will download as a proper XML file when accessed via web browsers.
+The legacy `generate-365-rss.sh` writes directly to the live output, bypassing staging and limiting the feed to 50 entries. Use the regular Swift build to refresh the complete feed.

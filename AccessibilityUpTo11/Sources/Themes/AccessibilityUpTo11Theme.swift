@@ -10,7 +10,7 @@ struct AccessibilityUpTo11Theme: Theme {
     }
     
     var secondaryBackground: Color {
-        return Color(hex: "#F9F2E8") // Soft beige for headers/footers
+        return Color(hex: DesignTokens.Palette.cream) // Soft beige for headers/footers
     }
 
     var tertiaryBackground: Color {
@@ -18,15 +18,15 @@ struct AccessibilityUpTo11Theme: Theme {
     }
     
     var accent: Color {
-        return Color(hex: "#262626") // Dark grey for buttons/tags
+        return Color(hex: DesignTokens.Palette.charcoal) // Dark grey for buttons/tags
     }
     
     var secondaryAccent: Color {
-        return Color(hex: "#F9F2E8") // Soft beige for button text
+        return Color(hex: DesignTokens.Palette.cream) // Soft beige for button text
     }
     
     var primary: Color {
-        return Color(hex: "#000000") // Pure black for static text
+        return Color(hex: DesignTokens.Palette.ink) // Pure black for static text
     }
     
     var secondary: Color {
@@ -51,7 +51,7 @@ struct AccessibilityUpTo11Theme: Theme {
     
     // Additional colors for consistency with dark theme
     var cardBackground: Color {
-        return Color(hex: "#FFFFFF") // Card backgrounds
+        return Color(hex: DesignTokens.Palette.paper) // Card backgrounds
     }
     
     var border: Color {

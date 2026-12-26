@@ -13,23 +13,20 @@ struct Blog: StaticPage {
         VStack(alignment: .leading) {
             // Page heading
             Text("All Our Long-form Articles About iOS Accessibility")
-                .font(.title1)
-                .fontWeight(.bold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading()
 
             Text("Long-form articles about accessibility in SwiftUI and UIKit, VoiceOver, testing, inclusive games, and lessons learned while building apps for Apple platforms.")
                 .font(.body)
                 .foregroundStyle(.secondary)
                 .horizontalAlignment(.leading)
-                .padding(.bottom)
+                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
             
             // Blog posts list - grid layout with consistent ArticlePreview components
             Section {
                 let allArticles = articles.all.sorted(by: \.date, order: .reverse)
                 
                 if !allArticles.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(allArticles) { article in
                             ArticlePreview(for: article)
                                 .articlePreviewStyle(HomeArticlePreviewStyle())

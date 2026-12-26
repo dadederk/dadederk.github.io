@@ -9,10 +9,7 @@ struct ContentLicense: StaticPage {
     @MainActor var body: some HTML {
         VStack(alignment: .leading) {
             Text("Content License")
-                .font(.title1)
-                .fontWeight(.bold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading()
 
             MarkdownRenderer(
                 content: """

@@ -14,13 +14,13 @@ struct PublicationsPage: StaticPage {
             intro: description,
             path: path,
             content: VStack(alignment: .leading) {
-                Grid(alignment: .topLeading) {
+                cardGrid {
                     ForEach(publications) { publication in
-                        ContentCard(publication: publication)
+                        ContentCard(publication: publication, context: .archive)
                             .width(4)
                     }
                 }
-                PublicationFeaturedSection()
+                PublicationFeaturedSection(publications: publications)
             }
         )
     }
@@ -38,9 +38,9 @@ struct TalksPage: StaticPage {
             heading: title,
             intro: description,
             path: path,
-            content: Grid(alignment: .topLeading) {
+            content: cardGrid {
                 ForEach(talks) { talk in
-                    ContentCard(talk: talk)
+                    ContentCard(talk: talk, context: .archive)
                         .width(4)
                 }
             }
@@ -60,9 +60,9 @@ struct PodcastsPage: StaticPage {
             heading: title,
             intro: description,
             path: path,
-            content: Grid(alignment: .topLeading) {
+            content: cardGrid {
                 ForEach(podcasts) { podcast in
-                    ContentCard(podcast: podcast)
+                    ContentCard(podcast: podcast, context: .archive)
                         .width(4)
                 }
             }
@@ -71,8 +71,10 @@ struct PodcastsPage: StaticPage {
 }
 
 struct PublicationFeaturedSection: HTML {
+    let publications: [PublicationItem]
+    var showInDialog = false
+
     var body: some HTML {
-        let publications = MoreContentData.loadContent().publications
         let quotes = publications.flatMap { publication in
             publication.featuredContent?.quotes.map { quote in
                 FeaturedQuoteItem(
@@ -90,7 +92,12 @@ struct PublicationFeaturedSection: HTML {
         }
         let split = FeaturedContentSplit.split(mentions: mentions, quotes: quotes)
 
-        if !split.primary.isEmpty {
+        if showInDialog {
+            if !quotes.isEmpty || !mentions.isEmpty {
+                FeaturedInBox(title: "Publications featured in", mentions: mentions, quotes: quotes)
+                    .dialog(id: "publication-coverage", subject: "Publications")
+            }
+        } else if !split.primary.isEmpty {
             FeaturedInBox(
                 title: "Publications featured in",
                 mentions: split.primary.mentions,
@@ -99,7 +106,7 @@ struct PublicationFeaturedSection: HTML {
             .padding(.top)
             .style(.width, "100%")
         }
-        if !split.additional.isEmpty {
+        if !showInDialog && !split.additional.isEmpty {
             FeaturedInBox(
                 title: FeaturedContentSplit.additionalHeading,
                 mentions: split.additional.mentions,
@@ -138,15 +145,12 @@ private struct MoreContentCatalog<Content: HTML>: HTML {
             .padding(.bottom)
 
             Text(heading)
-                .font(.title1)
-                .fontWeight(.bold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading()
 
             Text(intro)
                 .font(.body)
                 .horizontalAlignment(.leading)
-                .padding(.bottom)
+                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
 
             content
         }

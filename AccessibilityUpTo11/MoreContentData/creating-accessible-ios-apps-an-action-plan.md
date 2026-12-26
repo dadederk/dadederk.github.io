@@ -4,6 +4,7 @@ type: talk
 subtitle: "Accessibility NYC"
 imagePath: /Images/Site/More Content/Talks/CreatingAccessibleIOSApps.jpg
 imageDescription: A11Y NYC Meetup logo in black outline lettering inside a circle on a white background.
+preview: Where do you start with iOS accessibility? Dani walks through the tools, APIs and features that can help you take the first steps.
 actions:
   - title: YouTube
     target: https://www.youtube.com/watch?v=1NlYq2smkxk

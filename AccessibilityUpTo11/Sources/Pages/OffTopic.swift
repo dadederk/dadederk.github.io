@@ -2,7 +2,7 @@ import Foundation
 import Ignite
 
 struct OffTopicPage: StaticPage {
-    private static let pageDescription = "Personal views on iOS development, AI, and the wider technology industry, not always about accessibility, but still part of the same journey."
+    static let pageDescription = "Personal views on iOS development, AI, and the wider technology industry, not always about accessibility, but still part of the same journey."
 
     var title = "Off Topic"
     var path = "/off-topic"
@@ -15,39 +15,28 @@ struct OffTopicPage: StaticPage {
     var body: some HTML {
         VStack(alignment: .leading) {
             Text("Off Topic")
-                .font(.title1)
-                .fontWeight(.bold)
-                .class("text-break")
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading(breakLongWords: true)
 
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("Posts")
                         .font(.title2)
                         .class("text-break")
                     ActionButton(title: "RSS Feed", target: "/off-topic-feed.rss", style: .primary)
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
 
                 Text(Self.pageDescription)
                     .font(.body)
                     .class("text-break")
                     .foregroundStyle(.secondary)
-                    .padding(.bottom)
+                    .margin(.bottom, .none)
+                    .padding(.bottom, DesignTokens.Spacing.introductionBottom)
 
                 let allPosts = OffTopicLoader.loadPosts()
 
                 if !allPosts.isEmpty {
-                    Grid(alignment: .topLeading) {
-                        ForEach(allPosts) { post in
-                            OffTopicArticlePreview(post: post)
-                                .width(4)
-                        }
-                    }
+                    OffTopicGrid(posts: allPosts)
                 } else {
                     Text("No posts yet.")
                         .font(.body)

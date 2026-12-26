@@ -66,3 +66,14 @@ site's `AccessibilityUpTo11/Scripts/README.md` and consult Xarra's or
 RetroRapid's `Scripts/` conventions for new automation. Give generators a
 non-mutating `--check` mode where practical, and document any non-Swift
 exception beside the script.
+
+## Engineering conventions
+
+Work from `AccessibilityUpTo11/`. See [development checks](AccessibilityUpTo11/DEVELOPMENT_RULES.md) and the [local build instructions](README.md#getting-started).
+
+- Prefer Ignite components and modifiers. Check the resolved implementation in `.build/checkouts/Ignite` for supported APIs and generated markup, especially stack margins, wrapping and heading semantics.
+- Compose pages in `Sources/Pages`, share UI in `Components`, keep content and validation in `Models`, and put output generation in `Publishing`. Keep concrete HTML types where practical. Extract repeated behaviour only when the uses have the same purpose.
+- Use `Design/DesignTokens.swift` for shared spacing and palette values. Keep light and dark themes, first-paint fallbacks, syntax highlighting and logo variants aligned. Use CSS for responsive layouts, state and descendant selectors that Ignite cannot express cleanly. Explain workarounds where they occur.
+- Prefer native HTML semantics and visible labels. Preserve heading order, keyboard focus, skip links, reduced motion and text reflow. Check both appearances at narrow and wide widths and with enlarged text.
+- Preserve stable routes, Markdown alternates and all three independent RSS feeds. Ignite generates the main feed. RSSPublisher generates 365 Days and Off Topic and checks all three. Propagate generation errors to the build.
+- After a coherent change run the relevant tests and generate the site using the resolved dependencies. Review rendered output for UI changes. Pass the staging directory supplied by BuildOutput to every publisher and validator. Only BuildOutput installs the finished tree in Build. Report what was verified and distinguish local generation from deployment.

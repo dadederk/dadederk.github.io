@@ -14,30 +14,22 @@ struct Days365: StaticPage {
         VStack(alignment: .leading) {
             // Page heading
             Text("Tips and tricks to build accessible iOS apps")
-                .font(.title1)
-                .fontWeight(.bold)
-                .class("text-break")
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading(breakLongWords: true)
             
             // Page header with RSS link
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("#365DaysIOSAccessibility")
                         .font(.title2)
                         .class("text-break")
                     ActionButton(title: "RSS Feed", target: "/365-days-feed.rss", style: .primary)
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
                 
                 Text("A year-long journey exploring iOS accessibility, one day at a time. Each post shares practical insights, tips, and techniques to make your iOS apps more accessible.")
                     .font(.body)
                     .class("text-break")
                     .foregroundStyle(.secondary)
-                    .padding([.bottom, .leading, .trailing])
                 
                 let allPosts = Days365Loader.loadPosts()
                 let postsPerPage = 15
@@ -48,7 +40,7 @@ struct Days365: StaticPage {
                 let totalPages = (allPosts.count + postsPerPage - 1) / postsPerPage
                 
                 if !postsToShow.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(postsToShow) { post in
                             Days365AsArticlePreview(post: post)
                                 .width(4)
@@ -162,15 +154,11 @@ struct Days365Page: StaticPage {
         VStack(alignment: .leading) {
             // Page heading
             Text("Tips and tricks to build accessible iOS apps")
-                .font(.title1)
-                .fontWeight(.bold)
-                .class("text-break")
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading(breakLongWords: true)
             
             // Page header with RSS link
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("#365DaysIOSAccessibility")
                         .font(.title2)
                         .class("text-break")
@@ -178,15 +166,11 @@ struct Days365Page: StaticPage {
                     ActionButton(title: "RSS Feed", target: "/365-days-feed.rss", style: .primary)
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
                 
                 Text("A year-long journey exploring iOS accessibility, one day at a time. Each post shares practical insights, tips, and techniques to make your iOS apps more accessible.")
                     .font(.body)
                     .class("text-break")
                     .foregroundStyle(.secondary)
-                    .padding(.bottom)
 
                 let seriesFeatured = pageNumber == 1
                     ? BlogFeaturedContentLoader.featuredContent(for: "/365-days-ios-accessibility")
@@ -215,7 +199,7 @@ struct Days365Page: StaticPage {
                 let totalPages = (allPosts.count + postsPerPage - 1) / postsPerPage
                 
                 if !postsToShow.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(postsToShow) { post in
                             Days365AsArticlePreview(post: post)
                                 .width(4)

@@ -9,12 +9,9 @@ struct MainLayout: Layout {
     
     @MainActor var body: some Document {
         let pagePath = page.url.path
-        let isPostContentPage = pagePath.hasPrefix("/post/")
-            || pagePath.hasPrefix("/365-days-ios-accessibility/day-")
-            || pagePath.hasPrefix("/off-topic/")
-        let horizontalContentPadding = isPostContentPage ? 12 : 20
+        let horizontalContentPadding = SiteMeta.isPostContentPage(pagePath)
+            ? DesignTokens.Spacing.articleGutter : DesignTokens.Spacing.pageGutter
         let meta = metaContext()
-        let assetVersion = "2026-12-24-2"
         let isPaginatedListing = pagePath.contains("/page-")
         let isUtilityPage = pagePath.hasSuffix("/open")
         let shouldNoIndex = isPaginatedListing || isUtilityPage
@@ -89,8 +86,8 @@ struct MainLayout: Layout {
                 MetaTag(name: "twitter:site", content: "@dadederk")
                 MetaTag(name: "twitter:creator", content: "@dadederk")
                 
-                MetaLink(href: "/css/ignite-core.min.css?v=\(assetVersion)", rel: "stylesheet")
-                MetaLink(href: "/custom-navigation.css?v=\(assetVersion)", rel: "stylesheet")
+                MetaLink(href: "/css/ignite-core.min.css", rel: "stylesheet")
+                MetaLink(href: "/custom-navigation.css", rel: "stylesheet")
                 MetaLink(href: "/Images/Site/Global/a11yupto11favicon.png", rel: "icon")
                 MetaLink(href: "/Images/Site/Global/a11yupto11favicon.png", rel: "apple-touch-icon")
                 MetaLink(href: SiteMeta.contentLicenseURL, rel: "license")
@@ -142,10 +139,10 @@ struct MainLayout: Layout {
                 .attribute("role", "main")
                 .attribute("tabindex", "-1")
                 .padding(.horizontal, horizontalContentPadding)
-                .padding(.top, 24)
-                .padding(.bottom, 80)
+                .padding(.top, DesignTokens.Spacing.pageTop)
+                .padding(.bottom, DesignTokens.Spacing.pageBottom)
                 
-                // Footer - Fixed bottom implementation
+                // Keep space for the footer when its links wrap.
                 Section {
                     HStack(alignment: .center) {
                         Text {
@@ -171,7 +168,7 @@ struct MainLayout: Layout {
                     .style(.justifyContent, "center")
                     .style(.width, "100%")
                 }
-                .position(.fixedBottom)
+                .position(.stickyBottom)
                 .padding(.vertical, 14)
                 .horizontalAlignment(.center)
                 .style(.backgroundColor, "var(--bs-secondary-bg)")
@@ -202,14 +199,7 @@ extension MainLayout {
         if path.hasPrefix("/off-topic/") {
             let slug = String(path.dropFirst("/off-topic/".count))
             if let post = OffTopicLoader.post(withSlug: slug) {
-                return MetaBuilder.page(
-                    title: post.title,
-                    description: SiteMeta.metaDescription(post.excerpt),
-                    path: path,
-                    image: post.image,
-                    imageAlt: post.title,
-                    type: .article
-                )
+                return MetaBuilder.offTopic(post)
             }
         }
 

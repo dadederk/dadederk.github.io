@@ -12,17 +12,13 @@ struct Home: StaticPage {
         VStack(alignment: .leading) {
             // Main page heading
             Text("Developing Accessible iOS Apps")
-                .font(.title1)
-                .fontWeight(.bold)
-                .class("text-break")
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading(breakLongWords: true)
 
             Text("Practical tips, articles, and resources to help developers build more accessible apps for iOS, iPadOS, and visionOS with SwiftUI and UIKit.")
                 .font(.body)
                 .class("text-break")
                 .horizontalAlignment(.leading)
-                .padding(.bottom, 8)
+                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
 
             Text {
                 "Explore "
@@ -36,24 +32,22 @@ struct Home: StaticPage {
                 "."
             }
             .font(.body)
-            .padding(.bottom)
+            .padding(.bottom, DesignTokens.Spacing.sectionVertical)
             
             // Recent Posts section (3 most recent)
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("Posts")
                         .font(.title2)
                     Link("See All", target: "/blog")
+                        .attribute("aria-label", "See All blog posts")
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
                 
                 let recentArticles = articles.all.sorted(by: \.date, order: .reverse).prefix(3)
                 
                 if !recentArticles.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(recentArticles) { article in
                             ArticlePreview(for: article)
                                 .articlePreviewStyle(HomeArticlePreviewStyle())
@@ -67,62 +61,28 @@ struct Home: StaticPage {
                         .padding(.vertical)
                 }
             }
-            .padding(.bottom)
             
             Divider()
             
             // Recent Collaborations section (3 most recent from More Content)
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("Collaborations")
                         .font(.title2)
                     Link("See All", target: "/about#publications")
+                        .attribute("aria-label", "See All collaborations")
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
                 
                 // Get the 3 most recent content items (already sorted by date)
                 let allContentItems = MarkdownContentLoader.loadAllContentItems()
                     .prefix(3)
                 
                 if !allContentItems.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(allContentItems) { contentItem in
-                            if let imagePath = contentItem.imagePath, let imageDescription = contentItem.imageDescription {
-                                ContentCard(
-                                    title: contentItem.title,
-                                    subtitle: contentItem.subtitle,
-                                    description: contentItem.description,
-                                    additionalInfo: contentItem.publisher,
-                                    imagePath: imagePath,
-                                    imageDescription: imageDescription,
-                                    actions: contentItem.actions?.map { action in
-                                        ActionButton(
-                                            title: action["title"] ?? "",
-                                            target: action["target"] ?? "",
-                                            style: action["style"] == "primary" ? .primary : .secondary
-                                        )
-                                    } ?? []
-                                )
+                            ContentCard(item: contentItem)
                                 .width(4)
-                            } else {
-                                ContentCard(
-                                    title: contentItem.title,
-                                    subtitle: contentItem.subtitle,
-                                    description: contentItem.description,
-                                    additionalInfo: contentItem.publisher,
-                                    actions: contentItem.actions?.map { action in
-                                        ActionButton(
-                                            title: action["title"] ?? "",
-                                            target: action["target"] ?? "",
-                                            style: action["style"] == "primary" ? .primary : .secondary
-                                        )
-                                    } ?? []
-                                )
-                                .width(4)
-                            }
                         }
                     }
                 } else {
@@ -132,27 +92,25 @@ struct Home: StaticPage {
                         .padding(.vertical)
                 }
             }
-            .padding(.vertical)
+            .padding(.top, DesignTokens.Spacing.sectionVertical)
             
             Divider()
             
             // Recent #365DaysIOSAccessibility section (3 most recent)
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("#365DaysIOSAccessibility")
                         .font(.title2)
                         .class("text-break")
                     Link("See All", target: "/365-days-ios-accessibility")
+                        .attribute("aria-label", "See All 365 Days accessibility tips")
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
                 
                 let recent365Posts = Days365Loader.loadPosts().prefix(3)
                 
                 if !recent365Posts.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(recent365Posts) { post in
                             Days365AsArticlePreview(post: post)
                                 .width(4)
@@ -165,20 +123,18 @@ struct Home: StaticPage {
                         .padding(.vertical)
                 }
             }
-            .padding(.vertical)
+            .padding(.top, DesignTokens.Spacing.sectionVertical)
 
             Divider()
 
             Section {
-                HStack(alignment: .bottom) {
+                headingRow {
                     Text("Apps")
                         .font(.title2)
                     Link("See All", target: "/apps")
+                        .attribute("aria-label", "See All apps")
                         .font(.body)
                 }
-                .style(.flexWrap, "wrap")
-                .style(.gap, "0.5rem")
-                .padding(.bottom)
 
                 let featuredSlugs = ["xarra", "retrorapid", "imonstickers"]
                 let appsBySlug = Dictionary(
@@ -187,7 +143,7 @@ struct Home: StaticPage {
                 let featuredApps = featuredSlugs.compactMap { appsBySlug[$0] }
 
                 if !featuredApps.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(featuredApps) { app in
                             AppCard(
                                 slug: app.slug,
@@ -205,7 +161,7 @@ struct Home: StaticPage {
                     }
                 }
             }
-            .padding(.vertical)
+            .padding(.top, DesignTokens.Spacing.sectionVertical)
         }
     }
 }

@@ -16,14 +16,7 @@ struct OffTopicPostPage: StaticPage {
     }
 
     var body: some HTML {
-        let meta = MetaBuilder.page(
-            title: post.title,
-            description: description,
-            path: post.path,
-            image: post.image,
-            imageAlt: post.title,
-            type: .article
-        )
+        let meta = MetaBuilder.offTopic(post)
         let structuredData = BlogPostingStructuredData.json(
             for: .init(
                 headline: post.title,

@@ -11,12 +11,12 @@ struct MyTagPage: TagPage {
                     .fontWeight(.bold)
                     .horizontalAlignment(.leading)
             }
-            .padding(.bottom, 10)
+            .padding(.bottom, DesignTokens.Spacing.pageTitleBottom)
             
             // Articles with this tag
             Section {
                 if !tag.articles.isEmpty {
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(tag.articles) { article in
                             ArticlePreview(for: article)
                                 .articlePreviewStyle(HomeArticlePreviewStyle())

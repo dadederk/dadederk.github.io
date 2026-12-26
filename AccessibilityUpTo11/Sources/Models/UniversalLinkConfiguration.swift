@@ -35,25 +35,13 @@ enum UniversalLinkConfiguration {
         routes.map(\.slug)
     }
 
-    static func publishAASA(projectDirectory: URL) throws {
-        let resourcesAASA = projectDirectory
-            .appendingPathComponent("Resources")
-            .appendingPathComponent(".well-known")
-            .appendingPathComponent("apple-app-site-association")
-
-        let buildAASA = projectDirectory
-            .appendingPathComponent("Build")
+    static func publishAASA(in buildDirectory: URL) throws {
+        let buildAASA = buildDirectory
             .appendingPathComponent(".well-known")
             .appendingPathComponent("apple-app-site-association")
 
         let data = try buildAASAData()
         let fileManager = FileManager.default
-
-        try fileManager.createDirectory(
-            at: resourcesAASA.deletingLastPathComponent(),
-            withIntermediateDirectories: true
-        )
-        try data.write(to: resourcesAASA, options: .atomic)
 
         try fileManager.createDirectory(
             at: buildAASA.deletingLastPathComponent(),

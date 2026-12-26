@@ -278,8 +278,7 @@ struct ImageHTMLRewriter {
             mainContentLocation = 0
         }
         let pagePath = Self.currentPagePath(in: html)
-        let isPostContentPage = pagePath.hasPrefix("/post/")
-            || pagePath.range(of: #"^/365-days-ios-accessibility/day-[0-9]+$"#, options: .regularExpression) != nil
+        let isPostContentPage = SiteMeta.isPostContentPage(pagePath)
 
         let meaningfulMatch: NSTextCheckingResult?
         if isPostContentPage {
@@ -911,28 +910,8 @@ enum ImageOptimizationPublisher {
         _ = try ImageOptimizationConfiguration.load(from: configurationURL)
     }
 
-    /// Ignite clears the build directory before publishing, but its cleanup is best-effort.
-    /// Remove the complete generated tree explicitly so a previous optimised build cannot
-    /// leave stale assets behind or make Ignite's subsequent asset copy fail.
-    static func prepareForPublishing(
-        projectDirectory: URL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-    ) throws {
-        let buildDirectory = projectDirectory.appendingPathComponent("Build", isDirectory: true)
-        let normalizedProject = projectDirectory.standardizedFileURL.path + "/"
-        let normalizedBuild = buildDirectory.standardizedFileURL.path
-        guard normalizedBuild.hasPrefix(normalizedProject), normalizedBuild.hasSuffix("/Build") else {
-            throw ImageOptimizationError.commandFailed(
-                command: "prepare site publishing",
-                output: "Refusing to remove unexpected directory: \(normalizedBuild)"
-            )
-        }
-
-        if FileManager.default.fileExists(atPath: buildDirectory.path) {
-            try FileManager.default.removeItem(at: buildDirectory)
-        }
-    }
-
     static func publish(
+        in buildDirectory: URL,
         projectDirectory: URL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath),
         environment: [String: String] = ProcessInfo.processInfo.environment
     ) throws {
@@ -943,7 +922,6 @@ enum ImageOptimizationPublisher {
 
         BuildLogger.step(.imageOptimization, "locating image tools")
         let tools = try ImageOptimizationToolchain.locate(environment: environment)
-        let buildDirectory = projectDirectory.appendingPathComponent("Build", isDirectory: true)
         let configurationURL = projectDirectory.appendingPathComponent("ImageOptimizationConfig.json")
         let configuration = try ImageOptimizationConfiguration.load(from: configurationURL)
         let htmlFiles = try generatedHTMLFiles(in: buildDirectory)

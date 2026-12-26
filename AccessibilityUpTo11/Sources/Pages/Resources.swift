@@ -9,16 +9,13 @@ struct Resources: StaticPage {
         VStack(alignment: .leading) {
             // Page heading - proper H1
             Text("I've Found All These Resources Incredibly Useful")
-                .font(.title1)
-                .fontWeight(.bold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 10)
+                .pageHeading()
             
             // Description
             Text("A curated collection of accessibility resources, books, articles, talks, and more to help you build inclusive mobile applications.")
                 .font(.body)
                 .horizontalAlignment(.leading)
-                .padding(.bottom)
+                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
             
             // Main resources content with proper semantic structure
             let resourcesData = ResourcesData.loadContent()

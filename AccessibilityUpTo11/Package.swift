@@ -10,9 +10,12 @@ let package = Package(
         .package(url: "https://github.com/twostraws/Ignite.git", from: "0.6.2")
     ],
     targets: [
+        .target(name: "CBuildOutput"),
         .executableTarget(
             name: "AccessibilityUpTo11",
-            dependencies: ["Ignite"]),
+            dependencies: ["Ignite", "CBuildOutput"],
+            path: "Sources",
+            exclude: ["CBuildOutput"]),
         .testTarget(
             name: "AccessibilityUpTo11Tests",
             dependencies: ["AccessibilityUpTo11"]),

@@ -31,12 +31,11 @@ enum AgentDiscoveryPublisher {
         let sourceURL: URL
     }
 
-    static func publish() throws {
+    static func publish(in buildDirectory: URL) throws {
         BuildLogger.step(.agentDiscovery, "generating agent discovery artifacts")
 
         let fileManager = FileManager.default
         let projectDirectory = URL(fileURLWithPath: fileManager.currentDirectoryPath)
-        let buildDirectory = projectDirectory.appendingPathComponent("Build")
 
         let days365Posts = Days365Loader.loadPosts()
         let offTopicPosts = OffTopicLoader.loadPosts()

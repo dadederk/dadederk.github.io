@@ -2,6 +2,24 @@ import XCTest
 @testable import AccessibilityUpTo11
 
 final class SEOInfrastructureTests: XCTestCase {
+    func testArticleLayoutExcludesListingPages() {
+        XCTAssertTrue(SiteMeta.isPostContentPage("/off-topic/example/"))
+        for path in ["/off-topic", "/off-topic/", "/365-days-ios-accessibility/tag/voiceover/", "/about"] {
+            XCTAssertFalse(SiteMeta.isPostContentPage(path), path)
+        }
+    }
+
+    @MainActor func testOffTopicFallbackDescribesTheLogo() {
+        let post = OffTopicPost(
+            title: "Test post", author: "Dani", date: Date(), modifiedDate: nil, tags: [],
+            image: nil, content: "Body", excerpt: "Summary", fileName: "example.md"
+        )
+        let meta = MetaBuilder.offTopic(post)
+        XCTAssertEqual(meta.image, SiteMeta.defaultImage)
+        XCTAssertEqual(meta.imageAlt, SiteMeta.defaultImageAlt)
+        XCTAssertEqual(meta.absoluteURL, "https://accessibilityupto11.com/off-topic/example/")
+    }
+
     func testCanonicalPageURLsMatchDirectoryHosting() {
         XCTAssertEqual(SiteMeta.canonicalPagePath("/"), "/")
         XCTAssertEqual(SiteMeta.canonicalPagePath("/about"), "/about/")

@@ -12,4 +12,4 @@ actions:
 date: 2021-08-01
 ---
 
-An overview of the mindset, strategies, and tools that will help you create apps that truly work for everyone.
+How can teams make accessibility part of everyday mobile development? Dani shares practical ways to check colour contrast, size touch targets and test apps with VoiceOver and TalkBack.

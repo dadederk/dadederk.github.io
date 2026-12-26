@@ -128,7 +128,7 @@ struct MarkdownRenderer: HTML {
         let pattern = #"!\[([^\]]*)\]\(([^)]+)\)"#
         
         guard let regex = try? NSRegularExpression(pattern: pattern, options: []),
-              let match = regex.firstMatch(in: text, options: [], range: NSRange(location: 0, length: text.count)) else {
+              let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) else {
             return nil
         }
         
@@ -152,28 +152,13 @@ struct MarkdownRenderer: HTML {
         .padding(.vertical, 4)
     }
 
-    private struct QuoteLine: Identifiable {
-        let id: Int
-        let text: String
-    }
-
     private func blockquote(from lines: [String]) -> any HTML {
-        let quoteLines = lines.enumerated().map { QuoteLine(id: $0.offset, text: $0.element) }
-        return Section {
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(quoteLines) { line in
-                    if line.text.isEmpty {
-                        Text("")
-                            .style(.height, "8px")
-                    } else {
-                        Text(parseInlineMarkdown(line.text))
-                            .font(.body)
-                    }
-                }
+        let paragraphs = lines.split(whereSeparator: \.isEmpty)
+        return Quote {
+            ForEach(paragraphs) { paragraph in
+                Text(parseInlineMarkdown(paragraph.joined(separator: " ")))
             }
         }
-        .class("source-quote")
-        .padding(.vertical, 8)
     }
     
     private func parseInlineMarkdown(_ text: String) -> String {
@@ -240,7 +225,7 @@ struct MarkdownRenderer: HTML {
             return text
         }
         
-        let range = NSRange(location: 0, length: text.count)
+        let range = NSRange(text.startIndex..., in: text)
         let matches = regex.matches(in: text, options: [], range: range)
         let markdownLinkRanges: [NSRange]
         if let linkRegex = try? NSRegularExpression(
