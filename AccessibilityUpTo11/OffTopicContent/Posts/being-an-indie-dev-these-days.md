@@ -65,7 +65,7 @@ The game was on!
 
 ## The last year
 
-And what came after ARCtic? A non-stop year! One could even argue that I lacked a bit of focus...
+What came after ARCtic? A non-stop year! One could even argue that I lacked a bit of focus...
 
 Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on its accessibility with the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Refined it across Apple Watch, iPhone, iPad and Mac. Added multiplayer through SharePlay. Shipped 11 versions. Including 2.0 with support for the Duo!
 
@@ -92,8 +92,6 @@ Published two lengthy blog posts. [One about developing accessible iOS games](ht
 Got featured as Indie App of the Week in the Create with Swift newsletter. Twice! [RetroRapid in issue 96](https://www.createwithswift.com/weekly-newsletter-issue-96/). [Xarra in issue 101](https://www.createwithswift.com/weekly-newsletter-issue-101/).
 
 Started [Sponsored by Indies](https://sponsored.byindies.com/)! Bringing indie developers and conferences together so we can support each other.
-
-Remember what I said about having a head start? Well, I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
 
 **Won a [Gaady for Xarra](https://gaad.foundation/what-we-do/gaadys/winners/xarra)! Can you believe that?!**
 
@@ -125,6 +123,8 @@ More apps being released, fewer getting significant use... It made me think abou
 
 Standing out these days is like an Ethan Hunt-level impossible mission. It used to be said that developers weren't good marketers. Today, being a good marketer, on top of being a decent developer (I still think this is crucial for serious long-term projects), might be the necessary starting point in most cases...
 
+Remember what I said about head starts? I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
+
 My intention is far from discouraging anyone. It truly is an amazing time to be able to build things.
 
 What about now? Do you think I had a successful year?
@@ -135,21 +135,15 @@ I keep coming back to something I've always thought: we give people (including o
 
 Despite what we've been sold our whole lives, hard work will not guarantee success. And absolute perseverance can be both a reason for your success and a reason for the burnout that causes you to throw in the towel for good. I don't believe in fate or anything like that, but there is a large element of randomness, completely out of your control, that can make or break things in a big way. And you can only do your best to magnify and multiply the chances.
 
-Take RetroRapid, for example. I could keep working on the game and submitting featuring nominations, but whether anyone at Apple decided to feature it was completely out of my hands.
+Take RetroRapid, for example. I could keep working on the game and submitting featuring nominations, but whether anyone at Apple decided to feature it was completely out of my hands. Apple featured the game twice. The first time, it got 867 new downloads in two weeks. The second time, 1,594 in a week. By far my two biggest spikes in downloads! Did that translate into many in-app purchases in those three weeks, though? Six.
 
-When Apple first featured it, RetroRapid got 867 new downloads in two weeks. The second time? 1,594 in a week.
-
-Did that translate into many in-app purchases in those three weeks, though?
-
-Six.
-
-Of course, it is reasonable to want to at least not lose any money. Ideally, the hours spent (which you've enjoyed, but which also meant sacrifices, perhaps time with your loved ones) pay off. I still want that too! And I'll probably have to turn things around if I want to keep going at this pace. For some, though, it's not as much of a choice. It is their means of making a living, and financial sustainability is a must for success.
+Financial stability is important, don't get me wrong! It's reasonable to want to at least not lose any money. Ideally, the hours spent (which you've enjoyed, but which also meant sacrifices, perhaps time with your loved ones) pay off. I still want that too! I'll probably have to turn things around if I want to keep going at this pace. And for some, it's not as much of a choice. It is their means of making a living, and financial sustainability is a must for success.
 
 What I mean is that success has different meanings and metrics. And for most of us, it is worth pausing, relaxing, and looking back with intention. It is very, very easy to let some of these wins slip by and fall into despair. There's surely stuff you can hold on to and be proud of.
 
 ## Conclusion
 
-Over the years, I've come to define success a bit differently. Looking back, I ask myself: would I do it all over again? If the answer is yes, it's because I really gained something from it. Maybe not money, but friendships, connections, experience and experiences, recognition, expertise...
+Over the years, I've come to define success a bit differently. Looking back, I ask myself: would I do it all over again? If the answer is yes, it's because I really gained something from it. Maybe not money, but friendships, connections, experience and experiences, recognition, expertise, the chance to do some good...
 
 So... this year... has it been a success? Without a doubt! I shipped again! I would do it all over again!
 
