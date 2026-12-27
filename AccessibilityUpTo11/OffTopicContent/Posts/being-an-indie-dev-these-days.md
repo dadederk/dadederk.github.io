@@ -143,7 +143,7 @@ Did that translate into many in-app purchases in those three weeks, though?
 
 Six.
 
-Of course, it is reasonable to want to at least not lose any money. Ideally, the hours spent (which you've enjoyed, but which also meant sacrifices, perhaps time with your loved ones) pay off. I still want that too! And for some, it is not as much of a choice. It is their means of making a living, and financial sustainability is a must for success.
+Of course, it is reasonable to want to at least not lose any money. Ideally, the hours spent (which you've enjoyed, but which also meant sacrifices, perhaps time with your loved ones) pay off. I still want that too! And I'll probably have to turn things around if I want to keep going at this pace. For some, though, it's not as much of a choice. It is their means of making a living, and financial sustainability is a must for success.
 
 What I mean is that success has different meanings and metrics. And for most of us, it is worth pausing, relaxing, and looking back with intention. It is very, very easy to let some of these wins slip by and fall into despair. There's surely stuff you can hold on to and be proud of.
 
