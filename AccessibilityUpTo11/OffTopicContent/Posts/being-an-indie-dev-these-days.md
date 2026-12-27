@@ -31,7 +31,7 @@ About four or five years ago, for the first time in a while, I looked at my job 
 
 I had my dream job. An iOS engineer in an incredible accessibility team at Spotify. And then capitalism showed me the exit door. The layoffs hit me hard. It was the second round. The first one had already made for a tough year. Overnight, I found myself working for what felt like a completely different company. And a few months later, again without warning, I wasn't working for the company at all.
 
-Despite that, I couldn't have been luckier and landed a contract, super quickly, in accessibility (a big passion of mine, and I'd thought the layoffs could have meant the end of it for me), at a brand I truly loved. For a mix of reasons, though, the reality of the contract was personally much harder than I'd expected. And as its end was approaching, I was struggling to see what I should do next.
+Despite that, I couldn't have been luckier: I landed a contract, super quickly, in accessibility (a big passion of mine, and I'd thought the layoffs could have meant the end of it for me), at a brand I truly loved. For a mix of reasons, though, the reality of the contract was personally much harder than I'd expected. And as its end was approaching, I was struggling to see what I should do next.
 
 Then, by pure chance, I was catching up with a friend I'd worked with at the BBC years before. He was starting at a new company, and they were looking for an iOS engineer.
 
@@ -65,7 +65,7 @@ The game was on!
 
 Remember what I said about having a head start? Well, I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
 
-And what came after that? A non-stop year! One could even argue that I lacked a bit of focus...
+And what came after ARCtic? A non-stop year! One could even argue that I lacked a bit of focus...
 
 Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on its accessibility with the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Refined it across Apple Watch, iPhone, iPad and Mac. Added multiplayer through SharePlay. Shipped 11 versions. Including 2.0 with support for the Duo!
 
@@ -75,7 +75,7 @@ Translated the apps, release notes, screenshot captions, achievements, leaderboa
 
 Played with ASO. Experimented with keywords. Acted on feedback from Ariel in [one of his breakdown videos](https://www.youtube.com/live/HFAuZ2Q0fQs?t=1422). Tried to improve conversion. Experimented with pricing. Adjusted prices based on purchasing power across countries.
 
-Submitted at least 14 App Store featuring nominations. Got RetroRapid featured twice in the Updated and Upgraded list in the Games tab. Created eight in-app events.
+Created eight in-app events. Submitted at least 14 App Store featuring nominations across the apps. Got RetroRapid featured twice in the Updated and Upgraded list in the Games tab.
 
 Refined [the site](https://accessibilityupto11.com/). Created press kits for [Xarra](https://accessibilityupto11.com/apps/xarra/press/) and [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/press/). Sent 28 press notes and updates to local, tech and Apple-specialised media. Got coverage back home in [Jávea.com](https://www.javea.com/dani-devesa-el-talento-de-xabia-que-ha-llevado-xarra-hasta-los-premios-gaadys/) and [Xàbia al Día](https://xabiaaldia.com/art/159995/xarra-app-dani-devesa-xabia-premios-gaady).
 
@@ -121,25 +121,35 @@ So being an indie today... it's honestly brutal. The App Store is crowded and th
 
 More apps being released, fewer getting significant use... It made me think about AI fatigue and how more isn't necessarily better. AI certainly helped me build things faster. I'm not so sure it made it any easier to build something people actually find useful...
 
-What about now? Do you think I had a successful year?
-
-Standing out these days is like an Ethan Hunt impossible mission. It used to be said that developers weren't good marketers. Today, being a good marketer, on top of being a decent developer (I still think this is crucial for serious long-term projects), might be the necessary starting point in most cases...
-
-## Conclusion
+Standing out these days is like an Ethan Hunt-level impossible mission. It used to be said that developers weren't good marketers. Today, being a good marketer, on top of being a decent developer (I still think this is crucial for serious long-term projects), might be the necessary starting point in most cases...
 
 My intention is far from discouraging anyone. It truly is an amazing time to be able to build things.
 
-But I keep coming back to something I've always thought: we give people (including ourselves) too much credit for our successes, and too much blame for our failures. We can only try our best and hope to be in the right place at the right time, that we get tailwinds at some point, that we play the right key when someone is listening... to keep working in the hope that the window of opportunity opens wide at some point.
+What about now? Do you think I had a successful year?
+
+## So, what is success?
+
+I keep coming back to something I've always thought: we give people (including ourselves) too much credit for our successes, and too much blame for our failures. We can only try our best and hope to be in the right place at the right time, that we get tailwinds at some point, that we play the right key when someone is listening... to keep working in the hope that the window of opportunity opens wide at some point.
 
 Despite what we've been sold our whole lives, hard work will not guarantee success. And absolute perseverance can be both a reason for your success and a reason for the burnout that causes you to throw in the towel for good. I don't believe in fate or anything like that, but there is a large element of randomness, completely out of your control, that can make or break things in a big way. And you can only do your best to magnify and multiply the chances.
+
+Take RetroRapid, for example. I could keep working on the game and submitting featuring nominations, but whether anyone at Apple decided to feature it was completely out of my hands.
+
+When Apple first featured it, RetroRapid got 867 new downloads in two weeks. The second time? 1,594 in a week.
+
+Did that translate into many in-app purchases in those three weeks, though?
+
+Six.
 
 Of course, it is reasonable to want to at least not lose any money. Ideally, the hours spent (which you've enjoyed, but which also meant sacrifices, perhaps time with your loved ones) pay off. I still want that too! And for some, it is not as much of a choice. It is their means of making a living, and financial sustainability is a must for success.
 
 What I mean is that success has different meanings and metrics. And for most of us, it is worth pausing, relaxing, and looking back with intention. It is very, very easy to let some of these wins slip by and fall into despair. There's surely stuff you can hold on to and be proud of.
 
-Over the years, I've come to define success a bit differently from how it is usually defined. Looking back, I ask myself: would I do it all over again? If the answer is yes, it's because I really gained something from it. Maybe not money, but friendships, connections, experience and experiences, recognition, expertise...
+## Conclusion
 
-So... this year... has it been a success? Well, no doubt! I shipped again! I would do it all over again!
+Over the years, I've come to define success a bit differently. Looking back, I ask myself: would I do it all over again? If the answer is yes, it's because I really gained something from it. Maybe not money, but friendships, connections, experience and experiences, recognition, expertise...
+
+So... this year... has it been a success? Without a doubt! I shipped again! I would do it all over again!
 
 In fact, I'm already at it again! I have another app getting ready to launch, [Mestre](https://accessibilityupto11.com/apps/mestre/)! I also want to release my son's first game, [Max!](https://accessibilityupto11.com/apps/max-the-game/)
 
@@ -148,5 +158,3 @@ And... I'm finally working with my talented illustrator friend [Raúl Gil](https
 So let's take a deep breath and carry on trying our best.
 
 One more time.
-
-Roll on 2027!
