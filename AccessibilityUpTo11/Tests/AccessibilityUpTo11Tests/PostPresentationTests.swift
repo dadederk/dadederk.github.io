@@ -2,7 +2,7 @@ import XCTest
 @testable import AccessibilityUpTo11
 
 final class PostPresentationTests: XCTestCase {
-    @MainActor func testChildPagesMarkOnlyTheirParentSectionAsCurrent() {
+    @MainActor func testChildPagesMarkOnlyTheirParentSectionAsCurrent() async {
         let sections = ["/apps", "/about", "/blog", "/365-days-ios-accessibility", "/resources"]
         let cases = [
             "/apps/xarra/terms": "/apps",
@@ -24,7 +24,7 @@ final class PostPresentationTests: XCTestCase {
         }
     }
 
-    @MainActor func testNavigationLeavesExactMatchesToIgniteAndIgnoresUnrelatedPaths() {
+    @MainActor func testNavigationLeavesExactMatchesToIgniteAndIgnoresUnrelatedPaths() async {
         for page in ["/", "/apps", "/about", "/about/", "/off-topic-feed.rss", "/about-us/team", "/apps2/example"] {
             let navigation = LogoNavBar(pagePath: page)
             for section in ["/apps", "/about"] {
