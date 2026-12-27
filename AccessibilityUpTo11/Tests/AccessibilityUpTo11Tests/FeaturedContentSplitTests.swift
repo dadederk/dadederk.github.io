@@ -2,6 +2,29 @@ import XCTest
 @testable import AccessibilityUpTo11
 
 final class FeaturedContentSplitTests: XCTestCase {
+    func testCodeReviewQuotesMatchTheOriginalDailyTips() throws {
+        let posts = Days365Loader.loadPosts()
+        let issues = [
+            1: "24/#accessibility-hints",
+            42: "26/#accessible-custom-tab-bars",
+            148: "35/#multiple-accessibility-labels"
+        ]
+
+        for (day, issue) in issues {
+            let post = try XCTUnwrap(posts.first { $0.dayNumber == day })
+            let content = try XCTUnwrap(BlogFeaturedContentLoader.featuredContent(for: post.path))
+            let split = FeaturedContentSplit.split(mentions: content.mentions, quotes: content.quotes)
+            let target = "https://ioscodereview.com/issues/\(issue)"
+            XCTAssertTrue(split.primary.quotes.contains { $0.sourceTarget == target && !$0.text.isEmpty }, post.path)
+            XCTAssertFalse(split.primary.mentions.contains { $0.target == target }, post.path)
+        }
+
+        let colorTip = try XCTUnwrap(posts.first { $0.dayNumber == 52 })
+        let content = BlogFeaturedContentLoader.featuredContent(for: colorTip.path)
+        let targets = (content?.mentions.map(\.target) ?? []) + (content?.quotes.compactMap(\.sourceTarget) ?? [])
+        XCTAssertFalse(targets.contains { $0.hasPrefix("https://ioscodereview.com/") })
+    }
+
     func testQuotedFeaturesStayAheadOfMentionsAndOnlyTwoStayPrimary() {
         let split = FeaturedContentSplit.split(
             mentions: [

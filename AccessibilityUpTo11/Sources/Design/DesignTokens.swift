@@ -5,6 +5,7 @@ enum DesignTokens {
         static let pageTop = 10
         static let pageBottom = 20
         static let articleGutter = 12
+        static let postBannerGap = 24
         static let pageTitleBottom = 10
         static let introductionBottom = 8
         static let sectionHeadingBottom = 8

@@ -38,12 +38,8 @@ struct HomeArticlePreviewStyleFor365Days: HTML {
         } footer: {
             if !post.tags.isEmpty {
                 HStack(alignment: .center, spacing: 4) {
-                    ForEach(post.tags) { tag in
-                        Link(target: post.path(forTag: tag)) {
-                            Badge(tag)
-                                .role(.primary)
-                        }
-                        .relationship(.tag)
+                    ForEach(post.tagLinks()) { link in
+                        link
                     }
                 }
                 .style(.flexWrap, "wrap")

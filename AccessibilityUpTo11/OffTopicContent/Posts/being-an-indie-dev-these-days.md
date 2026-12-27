@@ -29,7 +29,7 @@ The other thing is that, despite the experience being incredibly disappointing i
 
 About four or five years ago, for the first time in a while, I looked at my job as the thing I had to do, and not the thing I liked to do. For the first time, I started wondering how much longer I could work in tech.
 
-After having my dream job as an iOS engineer in an incredible accessibility team at Spotify, capitalism showed me the exit door. Those layoffs were a big hit. It was the second round. The first one had already made for a tough year. I was suddenly, without notice, in a different company. And months later, again without warning, not at the company at all.
+I had my dream job. An iOS engineer in an incredible accessibility team at Spotify. And then capitalism showed me the exit door. The layoffs hit me hard. It was the second round. The first one had already made for a tough year. Overnight, I found myself working for what felt like a completely different company. And a few months later, again without warning, I wasn't working for the company at all.
 
 Despite that, I couldn't have been luckier and landed a contract, super quickly, in accessibility (a big passion of mine, and I'd thought the layoffs could have meant the end of it for me), at a brand I truly loved. For a mix of reasons, though, the reality of the contract was personally much harder than I'd expected. And as its end was approaching, I was struggling to see what I should do next.
 
@@ -43,7 +43,7 @@ I sent him a picture of our Yoto Player (we loved that thing!) and immediately t
 
 A perfect storm brewed in a few little steps...
 
-I start by remaking my website. It is in desperate need of rebuilding. Ignite, a framework by Paul Hudson, gives me something fun to play with. I can build with Swift. I like that. Bring in some of the content I used to post on X, too. My series [#365DaysIOSAccessibility](/365-days-ios-accessibility/). Get my developer account ready. I'm serious this time! And re-release a sticker pack for iMessage that I released years earlier with my friend Raúl.
+I start by remaking my website. It is in desperate need of rebuilding. Ignite, a framework by Paul Hudson, gives me something fun to play with. I can build with Swift. I like that. Bring in some of the content I used to post on X, too. My series [#365DaysIOSAccessibility](/365-days-ios-accessibility/). Get my developer account ready. I'm serious this time! And re-release [iMonstickers](https://accessibilityupto11.com/apps/imonstickers/), a sticker pack for iMessage I made years earlier with my friend Raúl.
 
 Then I start playing with coding agents again. I started in the summer of 2025. There is so much hype around them, and I need to check for myself what it's all about and how far they can go. To start with, they're very unreliable. A slot machine that, at times, gives you a jackpot, something that can be described as magic, followed by a ton of disappointing results, one after another.
 
@@ -63,37 +63,35 @@ The game was on!
 
 ## The last year
 
-What came after that? A non-stop year! One could even argue that I lacked a bit of focus...
+Remember what I said about having a head start? Well, I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
 
-Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on making it accessible with the help of the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Kept refining it across Apple Watch, iPhone, iPad and Mac. Implemented playing with friends through SharePlay. Released 11 versions in total. Including 2.0 with support for the Duo.
+And what came after that? A non-stop year! One could even argue that I lacked a bit of focus...
 
-Released [Xarra](https://accessibilityupto11.com/apps/xarra/) shortly after RetroRapid. With an incredibly cool icon by [Raúl](https://www.raul-gil.com/). It is now available for macOS, iOS/iPadOS and visionOS, with an Apple Watch version on its way. Worked on making the app feel at home on each platform. Accessibility and adaptive design front and centre. Added support for Spotlight and Siri, added widgets, CarPlay and HomeView support, you name it! Released 11 versions since the first one in March.
+Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on its accessibility with the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Refined it across Apple Watch, iPhone, iPad and Mac. Added multiplayer through SharePlay. Shipped 11 versions. Including 2.0 with support for the Duo!
 
-I already mentioned [iMonstickers](https://accessibilityupto11.com/apps/imonstickers/). I focused on localisation for the re-release. Descriptive VoiceOver labels for all 16 stickers, across 50 locales.
+Released [Xarra](https://accessibilityupto11.com/apps/xarra/) shortly after. With an incredibly cool icon by [Raúl](https://www.raul-gil.com/). Brought it to iOS, iPadOS, macOS and visionOS. Apple Watch on the way! Worked on making it feel at home on each platform. Accessibility and adaptive design front and centre. Added Spotlight, Siri, widgets, CarPlay, HomeView... you name it! Shipped 11 versions since March.
 
-For all three, automated screenshot taking. With rapid development, changes and new localisations, it became important to keep them fresh and up to date. Xarra supports 11 languages. RetroRapid, 13... Translated the App Store copy, release notes, screenshot captions and purchase descriptions too. Played with ASO, experimented with keywords... Acted on feedback from Ariel in [one of his breakdown videos](https://www.youtube.com/live/HFAuZ2Q0fQs?t=1422). Generated a humongous number of screenshots for different platforms and languages. Over 3,900 screenshots between the three apps.
+Translated the apps, release notes, screenshot captions, achievements, leaderboards, purchase descriptions... 11 languages for Xarra (4 more on the way), 13 for RetroRapid. Generated a humongous number of screenshots. Over 3,900 between the three apps!
 
-Further refined [the site](https://accessibilityupto11.com/) and added press kits for both [Xarra](https://accessibilityupto11.com/apps/xarra/press/) and [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/press/).
+Played with ASO. Experimented with keywords. Acted on feedback from Ariel in [one of his breakdown videos](https://www.youtube.com/live/HFAuZ2Q0fQs?t=1422). Tried to improve conversion. Experimented with pricing. Adjusted prices based on purchasing power across countries.
 
-Submitted at least 14 App Store featuring nominations. Two of them modestly successful, with RetroRapid being featured in the Updated and Upgraded list in the Games tab. Created eight in-app events...
+Submitted at least 14 App Store featuring nominations. Got RetroRapid featured twice in the Updated and Upgraded list in the Games tab. Created eight in-app events.
 
-Tried to be more active on socials and online. Contacted organisations too, to see whether the apps could help the people they support.
+Refined [the site](https://accessibilityupto11.com/). Created press kits for [Xarra](https://accessibilityupto11.com/apps/xarra/press/) and [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/press/). Sent 28 press notes and updates to local, tech and Apple-specialised media. Got coverage back home in [Jávea.com](https://www.javea.com/dani-devesa-el-talento-de-xabia-que-ha-llevado-xarra-hasta-los-premios-gaadys/) and [Xàbia al Día](https://xabiaaldia.com/art/159995/xarra-app-dani-devesa-xabia-premios-gaady).
 
-Sent 28 press notes and updates about Xarra's award win to local and tech outlets and Apple-specialised media. Got coverage in my hometown's local media, [Jávea.com](https://www.javea.com/dani-devesa-el-talento-de-xabia-que-ha-llevado-xarra-hasta-los-premios-gaadys/), and [Xàbia al Día](https://xabiaaldia.com/art/159995/xarra-app-dani-devesa-xabia-premios-gaady).
+Tried to be more active on socials. Contacted organisations too, to see whether the apps could help the people they support.
 
-Bought at least 800 stickers to give away at meetups and conferences. A big chunk already distributed!
+Bought at least 800 stickers to give away at meetups and conferences. Gave away a good chunk of them already!
 
-Talked about these two apps on the great [Double Tap podcast](https://doubletaponair.com/weekend-building-accessible-games-and-reading-tools-with-dani-devesa-derksen-staats/), with Shaun Preece.
+Attended [ARCtic](https://arcticonference.com/) for a second time! Spoke at [iOSKonf in Skopje](https://www.youtube.com/watch?v=iAQmypj_svk), North Macedonia, and [iOSDevUK in Aberystwyth](https://www.iosdevuk.com/), Wales. Gave a talk and joined a panel alongside my friend Rob Whitaker at [A11y Together in London](https://www.a11ytogether.com/a11y-together-events/a11y-together-event-4/).
 
-Attended [ARCtic](https://arcticonference.com/) for a second time! Was fortunate enough to speak at [iOSKonf in Skopje](https://www.youtube.com/watch?v=iAQmypj_svk), North Macedonia, and [iOSDevUK in Aberystwyth](https://www.iosdevuk.com/), Wales, UK. Took part in [A11y Together in London](https://www.a11ytogether.com/a11y-together-events/a11y-together-event-4/), with a talk and panel alongside my friend Rob Whitaker.
+Talked about both apps with Shaun Preece on the great [Double Tap podcast](https://doubletaponair.com/weekend-building-accessible-games-and-reading-tools-with-dani-devesa-derksen-staats/). Chatted about accessibility and the Duo with [Chris Wu](https://chriswu.com/about/) and Robin Kanatzar in [the first issue of Robin's new Zero to Accessible newsletter](https://buttondown.com/zerotoaccessible/archive/issue-1-accessibility-and-the-iphone-duo/).
 
-Published a couple of lengthy blog posts. [One about developing accessible iOS games](https://accessibilityupto11.com/post/2026-02-22-01/), and [another about the little accessibility stories behind Xarra](https://accessibilityupto11.com/post/2026-09-24-01/). Both featured in iOS Dev Weekly, in issues [745](https://iosdevweekly.com/issues/745/) and [770](https://iosdevweekly.com/issues/770/).
+Published two lengthy blog posts. [One about developing accessible iOS games](https://accessibilityupto11.com/post/2026-02-22-01/). [Another about the little accessibility stories behind Xarra](https://accessibilityupto11.com/post/2026-09-24-01/). Both featured in iOS Dev Weekly, in issues [745](https://iosdevweekly.com/issues/745/) and [770](https://iosdevweekly.com/issues/770/).
 
-Talked about accessibility and the Duo with [Chris Wu](https://chriswu.com/about/) and Robin Kanatzar in [the first issue of Robin's new Zero to Accessible newsletter](https://buttondown.com/zerotoaccessible/archive/issue-1-accessibility-and-the-iphone-duo/).
+Got featured as Indie App of the Week in the Create with Swift newsletter. Twice! [RetroRapid in issue 96](https://www.createwithswift.com/weekly-newsletter-issue-96/). [Xarra in issue 101](https://www.createwithswift.com/weekly-newsletter-issue-101/).
 
-Got featured as Indie App of the Week in the Create with Swift newsletter twice: once for [RetroRapid, in issue 96](https://www.createwithswift.com/weekly-newsletter-issue-96/), and another for [Xarra, in issue 101](https://www.createwithswift.com/weekly-newsletter-issue-101/).
-
-Started [Sponsored by Indies](https://sponsored.byindies.com/)! A project to bring indie developers and conferences together, so we can support each other.
+Started [Sponsored by Indies](https://sponsored.byindies.com/)! Bringing indie developers and conferences together so we can support each other.
 
 **Won a [Gaady for Xarra](https://gaad.foundation/what-we-do/gaadys/winners/xarra)! Can you believe that?!**
 
@@ -101,31 +99,31 @@ Started [Sponsored by Indies](https://sponsored.byindies.com/)! A project to bri
 >
 > GAAD Foundation, [2026 Gaady winner: Xarra](https://gaad.foundation/what-we-do/gaadys/winners/xarra)
 
-On 10 December I collected the award in San Francisco, at the Gaadys ceremony at GitHub. [Jávea.com](https://www.javea.com/de-xabia-a-san-francisco-el-premio-que-impulsa-a-dani-devesa-a-seguir-eliminando-barreras-tecnologicas/) wrote about the trip.
-
 ![Dani Devesa smiling at the camera in a pale green cap and blue shirt, holding a clear Gaady trophy. Behind him are the bay and the Golden Gate Bridge under a blue sky.](/Images/Posts/off-topic-being-an-indie-dev-these-days/GaadyGoldenGate.jpg)
-
-All of this with a small head-start (like I said in the intro), an existing platform to work with. A modest but decent online presence, built up over years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
-
-And I have another app getting ready to launch, [Mestre](https://accessibilityupto11.com/apps/mestre/)! And... I'm finally working with my talented illustrator friend [Raúl Gil](https://www.raul-gil.com/) on that new game that I really hope we can release next year!
 
 ### A successful year?
 
 It definitely looks like a busy year. Based on what you've seen so far, would you say it has been a successful one?
 
-The latest App Store Connect numbers, from 1 January through 23 December: **4,398 first-time downloads and estimated proceeds of US$256.04.** Updates and redownloads are not included. The proceeds are what App Store Connect shows after Apple's commission, in US dollars. And we contributed about US$45 to [AMMEC](https://www.ammec.org/).
+From 1 January through 23 December, App Store Connect shows **4,398 first-time downloads and estimated proceeds of US$256.04** (that's total, not monthly). Updates and redownloads are not included. The proceeds are what App Store Connect shows after Apple's commission, in US dollars.
 
-iMonstickers has one paid download and US$0.82 in proceeds. RetroRapid has 4,015 downloads and US$121.86 in proceeds from purchases. Xarra has 382 downloads and US$133.36 in proceeds from lifetime access and subscriptions. Those subscribers will hopefully help keep up with some of the costs.
+iMonstickers has one paid download and US$0.82 in proceeds. RetroRapid has 4,015 downloads and US$121.86 in proceeds from purchases. Xarra has 382 downloads and US$133.36 in proceeds from lifetime access and subscriptions. There are around eight active subscriptions, six of which are still in the free trial period. Hopefully they'll stick around and help cover some of the costs moving forward.
 
-Costs include £79 per year for the developer account, then coding agent tokens, domains and tools like [Helm](https://helm-app.com/), [RocketSim](https://www.rocketsim.app/) and [Screenshot Studio](https://apps.apple.com/app/id6473832582)... Developing is cheap-ish, but not free...
+I love Klemens Strasser's “Giving back” initiative with [Art of Fauna](https://theartof.app/fauna/). It inspired us to donate at least 10% of our App Store proceeds to [AMMEC](https://www.ammec.org/), a non-profit in Valencia, Spain. They help people with cerebral palsy and other motor disabilities live more independently. They also support their families. This year we contributed about US$45.
 
-And all of this in an already crowded and competitive App Store environment. I saw a [chart from the Financial Times](https://www.threads.com/@eric_seufert/post/DZQZD_aCTkh/this-ft-visualizes-the-dramatic-increase-in-apps-published-to-the-i-os-app/).
+Most of my costs come round every month or every year. There's £79 a year for the developer account, then coding agent tokens, domains and tools like [Helm](https://helm-app.com/), [RocketSim](https://www.rocketsim.app/) and [Screenshot Studio](https://apps.apple.com/app/id6473832582)...
+
+Developing is cheap-ish, but not free... And that's without even counting devices, energy, my time... I'm well and truly in the red here.
+
+So being an indie today... it's honestly brutal. The App Store is crowded and the competition is fierce. I saw this [chart from the Financial Times](https://www.threads.com/@eric_seufert/post/DZQZD_aCTkh/this-ft-visualizes-the-dramatic-increase-in-apps-published-to-the-i-os-app/).
 
 ![Financial Times line chart of monthly iOS app activity from 2023 to early 2026. With the 2024 average set to 100, new app releases climb to about 180, apps with significant usage slip to around 93, and reviews fluctuate before falling to about 75.](/Images/Posts/off-topic-being-an-indie-dev-these-days/FTAppReleasesChart.png)
 
+More apps being released, fewer getting significant use... It made me think about AI fatigue and how more isn't necessarily better. AI certainly helped me build things faster. I'm not so sure it made it any easier to build something people actually find useful...
+
 What about now? Do you think I had a successful year?
 
-Standing out these days is like an Ethan Hunt impossible mission. It used to be said that developers weren't good marketers. Today, being a good marketer, on top of being a decent developer, might be the necessary starting point in most cases...
+Standing out these days is like an Ethan Hunt impossible mission. It used to be said that developers weren't good marketers. Today, being a good marketer, on top of being a decent developer (I still think this is crucial for serious long-term projects), might be the necessary starting point in most cases...
 
 ## Conclusion
 
@@ -141,8 +139,14 @@ What I mean is that success has different meanings and metrics. And for most of 
 
 Over the years, I've come to define success a bit differently from how it is usually defined. Looking back, I ask myself: would I do it all over again? If the answer is yes, it's because I really gained something from it. Maybe not money, but friendships, connections, experience and experiences, recognition, expertise...
 
-This year? I would do it all over again!
+So... this year... has it been a success? Well, no doubt! I shipped again! I would do it all over again!
 
-And from there, we can take a fresh breath and carry on trying our best.
+In fact, I'm already at it again! I have another app getting ready to launch, [Mestre](https://accessibilityupto11.com/apps/mestre/)! I also want to release my son's first game, [Max!](https://accessibilityupto11.com/apps/max-the-game/)
+
+And... I'm finally working with my talented illustrator friend [Raúl Gil](https://www.raul-gil.com/) on that game we've been talking about for years. I really hope we can release it next year!
+
+So let's take a deep breath and carry on trying our best.
 
 One more time.
+
+Roll on 2027!

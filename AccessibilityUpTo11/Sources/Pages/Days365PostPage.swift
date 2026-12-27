@@ -53,63 +53,16 @@ struct Days365PostPage: StaticPage {
             }
             .horizontalAlignment(.leading)
             
-            // Article header with title and metadata
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(post.title)
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .horizontalAlignment(.leading)
+            PostHeader(
+                title: post.topicTitle,
+                date: post.date,
+                author: post.author,
+                tags: post.tagLinks(),
+                seriesLabel: post.title
+            )
 
-                    Text(post.topicTitle)
-                        .font(.title1)
-                        .fontWeight(.bold)
-                        .class("text-break")
-                        .horizontalAlignment(.leading)
-                    
-                    // Date
-                    Text(post.date.formatted(date: .abbreviated, time: .omitted))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .horizontalAlignment(.leading)
-                    
-                    // Tags (clickable)
-                    if !post.tags.isEmpty {
-                        HStack(spacing: 8) {
-                            ForEach(post.tags) { tag in
-                                Link(target: "/365-days-ios-accessibility/tag/\(tag.lowercased().replacingOccurrences(of: " ", with: "-"))") {
-                                    Badge(tag)
-                                        .role(.primary)
-                                }
-                            }
-                        }
-                        .style(.flexWrap, "wrap")
-                        .horizontalAlignment(.leading)
-                    }
-                    
-                    // Article metadata
-                    if !post.author.isEmpty {
-                        HStack {
-                            Text("By ")
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                            
-                            Link(post.author, target: "/about")
-                                .font(.body)
-                                .foregroundStyle(.primary)
-                        }
-                        .horizontalAlignment(.leading)
-                    }
-                }
-                .horizontalAlignment(.leading)
-            }
-            .padding(.bottom, 24)
-            
-            // Article content
-            Section {
+            postContent(for: post.path) {
                 MarkdownRenderer(content: post.content)
-                    .class("post-content")
-                    .horizontalAlignment(.leading)
             }
 
             Section {
@@ -178,5 +131,6 @@ struct Days365PostPage: StaticPage {
             .padding(.bottom)
         }
         .horizontalAlignment(.leading)
+        .style(.overflowWrap, "anywhere")
     }
 }

@@ -148,6 +148,8 @@ struct MarkdownRenderer: HTML {
                 .resizable()
                 .cornerRadius(8)
         }
+        // A leading VStack otherwise shrinks the row to the image's intrinsic width.
+        .frame(width: .percent(100%))
         .horizontalAlignment(.center)
         .padding(.vertical, 4)
     }

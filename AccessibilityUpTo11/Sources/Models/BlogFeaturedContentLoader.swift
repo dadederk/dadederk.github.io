@@ -7,8 +7,10 @@ struct BlogFeaturedContent {
 }
 
 struct BlogFeaturedContentLoader {
+    private static let contentByPath = loadContentByPath()
+
     static func featuredContent(for path: String) -> BlogFeaturedContent? {
-        loadContentByPath()[path]
+        contentByPath[path]
     }
 
     static func featuredPublicationContent(matching title: String) -> BlogFeaturedContent? {

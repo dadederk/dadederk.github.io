@@ -306,6 +306,7 @@ struct Days365Page: StaticPage {
             .padding(.bottom)
         }
         .horizontalAlignment(.leading)
+        .style(.overflowWrap, "anywhere")
     }
 }
 

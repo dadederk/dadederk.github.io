@@ -55,40 +55,20 @@ struct OffTopicPostPage: StaticPage {
             }
             .horizontalAlignment(.leading)
 
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(post.title)
-                        .font(.title1)
-                        .fontWeight(.bold)
-                        .class("text-break")
-                        .horizontalAlignment(.leading)
-
-                    Text(post.date.formatted(date: .abbreviated, time: .omitted))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .horizontalAlignment(.leading)
-
-                    if !post.author.isEmpty {
-                        HStack {
-                            Text("By ")
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                            Link(post.author, target: "/about")
-                                .font(.body)
-                                .foregroundStyle(.primary)
-                        }
-                        .horizontalAlignment(.leading)
-                    }
-                }
-                .horizontalAlignment(.leading)
-            }
-            .padding(.bottom, 24)
+            PostHeader(
+                title: post.title,
+                date: post.date,
+                author: post.author,
+                tags: post.tags.map { Badge($0).role(.primary) },
+                readingEstimate: ReadingEstimate(markdown: post.content)
+            )
 
             Section {
                 MarkdownRenderer(content: post.content)
                     .class("post-content")
                     .horizontalAlignment(.leading)
             }
+            .class("post-content-container")
 
             Section {
                 SupportWorkBox()
@@ -114,5 +94,6 @@ struct OffTopicPostPage: StaticPage {
                 .horizontalAlignment(.leading)
             }
         }
+        .style(.overflowWrap, "anywhere")
     }
 }

@@ -26,93 +26,17 @@ struct BlogPostLayout: ArticlePage {
         Script(code: structuredData)
             .attribute("type", "application/ld+json")
 
-        let articleFeaturedContent = BlogFeaturedContentLoader.featuredContent(for: article.path)
-        let featuredSplit = FeaturedContentSplit.split(
-            mentions: articleFeaturedContent?.mentions ?? [],
-            quotes: articleFeaturedContent?.quotes ?? []
-        )
-        
         VStack(alignment: .leading) {
-            // Article header with title and metadata
-            Section {
-                VStack(alignment: .leading, spacing: 12) {
-                    // Title
-                    Text(article.title)
-                        .font(.title1)
-                        .fontWeight(.bold)
-                        .class("text-break")
-                        .horizontalAlignment(.leading)
-                    
-                    // Date (moved under title)
-                    Text(article.date.formatted(date: .abbreviated, time: .omitted))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .horizontalAlignment(.leading)
-                    
-                    // Tags (now clickable using built-in tagLinks)
-                    if let tagLinks = article.tagLinks() {
-                        HStack(spacing: 8) {
-                            ForEach(tagLinks) { link in
-                                link
-                            }
-                        }
-                        .style(.flexWrap, "wrap")
-                        .horizontalAlignment(.leading)
-                    }
-                    
-                    // Article metadata
-                    VStack(alignment: .leading, spacing: 6) {
-                        if let author = article.author {
-                            Text("By \(author)")
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                                .horizontalAlignment(.leading)
-                        }
-                        
-                        if article.estimatedWordCount > 0 {
-                            Text("\(article.estimatedWordCount) words; \(article.estimatedReadingMinutes) minutes to read")
-                                .font(.body)
-                                .foregroundStyle(.secondary)
-                                .horizontalAlignment(.leading)
-                        }
-                    }
-                }
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 24)
-            }
+            PostHeader(
+                title: article.title,
+                date: article.date,
+                author: article.author,
+                tags: article.tagLinks() ?? [],
+                readingEstimate: ReadingEstimate(html: article.text)
+            )
 
-            if !featuredSplit.primary.isEmpty {
-                Section {
-                    FeaturedInBox(
-                        title: articleFeaturedContent?.heading ?? "This post was featured in",
-                        mentions: featuredSplit.primary.mentions,
-                        quotes: featuredSplit.primary.quotes
-                    )
-                }
-                .padding(.bottom, 24)
-                .style(.width, "100%")
-            }
-            
-            // Article content
-            Section {
-                Section {
-                    article.text
-                }
-                .class("post-content")
-                .horizontalAlignment(.leading)
-            }
-            .class("post-content-container")
-
-            if !featuredSplit.additional.isEmpty {
-                Section {
-                    FeaturedInBox(
-                        title: FeaturedContentSplit.additionalHeading,
-                        mentions: featuredSplit.additional.mentions,
-                        quotes: featuredSplit.additional.quotes
-                    )
-                }
-                .padding(.top, 24)
-                .style(.width, "100%")
+            postContent(for: article.path) {
+                article.text
             }
 
             Section {
@@ -150,6 +74,7 @@ struct BlogPostLayout: ArticlePage {
             }
         }
         .horizontalAlignment(.leading)
+        .style(.overflowWrap, "anywhere")
     }
 
 }

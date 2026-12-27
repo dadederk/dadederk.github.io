@@ -129,7 +129,7 @@ struct MainLayout: Layout {
                 Link("Skip to main content", target: "#main-content")
                     .class("skip-link")
 
-                LogoNavBar()
+                LogoNavBar(pagePath: pagePath)
                 
                 // Main content area
                 Section {

@@ -17,9 +17,6 @@ struct AccessibilityUpTo11Website {
                 // the remaining publishers validate or deploy the generated HTML.
                 try ImageOptimizationPublisher.publish(in: buildDirectory)
 
-                // Ignite's nav current state is an exact path match. Mark Apps on child pages.
-                try NavigationSectionMarker.markBuiltSite(at: buildDirectory)
-
                 try RSSPublisher.publish(in: buildDirectory)
                 try SitemapPublisher.publish(in: buildDirectory)
 

@@ -2,7 +2,7 @@ import Foundation
 import Ignite
 
 struct LogoNavBar: HTML {
-    @Environment(\.page) var page
+    let pagePath: String
     
     @MainActor var body: some HTML {
         NavigationBar {
@@ -27,7 +27,22 @@ struct LogoNavBar: HTML {
         .ignorePageGutters()
     }
     
-    @MainActor private func navLink(_ title: String, path: String) -> Link {
-        Link(title, target: path)
+    @MainActor func navLink(_ title: String, path: String) -> Link {
+        var link = Link(title, target: path)
+        if path == parentSectionPath {
+            // NavigationBar needs a concrete Link. Ignite handles exact pages itself.
+            link.attributes = link.class("active").aria(.current, "location").attributes
+        }
+        return link
+    }
+
+    private var parentSectionPath: String? {
+        let parts = pagePath.split(separator: "/")
+        guard let first = parts.first else { return nil }
+        switch first {
+        case "off-topic": return "/about"
+        case "post", "tags": return "/blog"
+        default: return parts.count > 1 ? "/\(first)" : nil
+        }
     }
 }

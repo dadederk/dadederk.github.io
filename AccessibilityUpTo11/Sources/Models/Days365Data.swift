@@ -24,11 +24,12 @@ struct Days365Data: Identifiable {
         "/365-days-ios-accessibility/\(fileName.replacingOccurrences(of: ".md", with: ""))"
     }
     
-    /// Generate tag links for the post (matching Article.tagLinks() behavior)
-    @MainActor func tagLinks() -> [any InlineElement] {
-        return tags.map { tag in
-            Link(tag, target: "/365-days-ios-accessibility/tag/\(tag.lowercased().replacingOccurrences(of: " ", with: "-"))")
-                // No custom styling - let the built-in Article styling handle it
+    @MainActor func tagLinks() -> [Link] {
+        tags.map { tag in
+            Link(target: path(forTag: tag)) {
+                Badge(tag).role(.primary)
+            }
+            .relationship(.tag)
         }
     }
 

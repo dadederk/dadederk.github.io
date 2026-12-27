@@ -9,8 +9,8 @@
           "target": "https://iosdevweekly.com/issues/610/"
         },
         {
-          "title": "A11y Weekly #296",
-          "target": "https://a11yweekly.com/issue/296/"
+          "title": "Swift News (September 2022)",
+          "target": "https://www.youtube.com/watch?v=lMChA7N2_Eo&t=577s"
         },
         {
           "title": "Programar a ciegas",
@@ -19,6 +19,14 @@
         {
           "title": "A11y Weekly #498: Tips and tricks to build accessible iOS apps",
           "target": "https://a11yweekly.com/issue/498/"
+        },
+        {
+          "title": "iOS Code Review #24",
+          "target": "https://ioscodereview.com/issues/24/#accessibility-hints"
+        },
+        {
+          "title": "A11y Weekly #296",
+          "target": "https://a11yweekly.com/issue/296/"
         }
       ],
       "quotes": [
@@ -28,14 +36,72 @@
           "sourceTarget": "https://iosdevweekly.com/issues/610/"
         },
         {
-          "text": "Daniel Devesa Derksen-Staats (...) has started an interesting project. Writing (...) about developing accessible iOS apps (...). It looks like Daniel has plenty of tips, suitable for those new to accessibility.",
-          "sourceTitle": "David Kennedy, A11y Weekly #296",
-          "sourceTarget": "https://a11yweekly.com/issue/296/"
+          "text": "Definitely a great asset for those that want to improve the accessibility of their apps, which should be all of us.",
+          "sourceTitle": "Sean Allen, Swift News (September 2022)",
+          "sourceTarget": "https://www.youtube.com/watch?v=lMChA7N2_Eo&t=577s"
         },
         {
           "text": "The value of this project is precisely in pointing out those details. It not only explains that an app should be accessible, but shows how to improve a specific part of the interface, a specific interaction, or a specific component.",
           "sourceTitle": "Jonathan Chacón, Programar a ciegas (translated from Spanish)",
           "sourceTarget": "https://programaraciegas.net/?p=1363"
+        },
+        {
+          "text": "So great to see this topic being put in the spotlight.",
+          "sourceTitle": "Bas Broek, iOS Code Review #24",
+          "sourceTarget": "https://ioscodereview.com/issues/24/#accessibility-hints"
+        },
+        {
+          "text": "Daniel Devesa Derksen-Staats (...) has started an interesting project. Writing (...) about developing accessible iOS apps (...). It looks like Daniel has plenty of tips, suitable for those new to accessibility.",
+          "sourceTitle": "David Kennedy, A11y Weekly #296",
+          "sourceTarget": "https://a11yweekly.com/issue/296/"
+        }
+      ]
+    },
+    {
+      "path": "/365-days-ios-accessibility/day-001",
+      "mentions": [
+        {
+          "title": "iOS Code Review #24",
+          "target": "https://ioscodereview.com/issues/24/#accessibility-hints"
+        }
+      ],
+      "quotes": [
+        {
+          "text": "…here's Dani sharing an insight every day for the WHOLE YEAR.",
+          "sourceTitle": "Bas Broek, iOS Code Review #24",
+          "sourceTarget": "https://ioscodereview.com/issues/24/#accessibility-hints"
+        }
+      ]
+    },
+    {
+      "path": "/365-days-ios-accessibility/day-042",
+      "mentions": [
+        {
+          "title": "iOS Code Review #26",
+          "target": "https://ioscodereview.com/issues/26/#accessible-custom-tab-bars"
+        }
+      ],
+      "quotes": [
+        {
+          "text": ".tabBar accessibility trait is almost magical when it comes to making a custom tab bar view behave like a system one.",
+          "sourceTitle": "iOS Code Review #26",
+          "sourceTarget": "https://ioscodereview.com/issues/26/#accessible-custom-tab-bars"
+        }
+      ]
+    },
+    {
+      "path": "/365-days-ios-accessibility/day-148",
+      "mentions": [
+        {
+          "title": "iOS Code Review #35",
+          "target": "https://ioscodereview.com/issues/35/#multiple-accessibility-labels"
+        }
+      ],
+      "quotes": [
+        {
+          "text": "With accessibilityUserInputLabels, we can provide multiple strings by which the user can address an element.",
+          "sourceTitle": "iOS Code Review #35",
+          "sourceTarget": "https://ioscodereview.com/issues/35/#multiple-accessibility-labels"
         }
       ]
     },

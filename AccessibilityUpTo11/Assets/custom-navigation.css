@@ -644,6 +644,10 @@ header nav.navbar {
 #main-content pre {
     width: 100%;
     max-width: 100%;
+    padding: 1em;
+    /* Ignite's RGB values keep the border neutral when dark cards use cream. */
+    border: 1px solid rgb(var(--bs-border-color-rgb));
+    border-radius: 8px;
     overflow-x: auto;
     box-sizing: border-box;
     -webkit-overflow-scrolling: touch;
