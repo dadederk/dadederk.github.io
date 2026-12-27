@@ -1,11 +1,13 @@
 ---
 title: Being an indie dev these days... And what is success?
 author: Dani Devesa Derksen-Staats
-date: 2026-12-24 16:52
+date: 2026-12-27 16:52
 tags: Indie Development, Apps
 ---
 
-You might be tired of seeing someone posting about how they had an overnight success... how people reached an MRR figure you'd be more than happy with, with pretty much nothing more than a prompt. I'm not saying these stories aren't true, but they're much rarer than they seem, sometimes exaggerated, and, even when accurate, good examples of [survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias). Others may have a big head start, built on a strong online presence, past projects... Totally valid! But things to take into account.
+You might be tired of seeing someone posting about how they had an overnight success... how people reached an MRR figure you'd be more than happy with, with pretty much nothing more than a prompt. I'm not saying these stories aren't true, but they're much rarer than they seem, sometimes exaggerated, and, even when accurate, good examples of [survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias).
+
+Others may have a big head start, built on a strong online presence, past projects... Totally valid! And I'm sure plenty of them worked very hard to get there, even if it looks easy. It's just worth taking that head start into account.
 
 Most people won't post about their struggles and failures. Or go deep into the nuances. And if they do, it's rare that they'll get the praise or envy that algorithms seem to love and widely distribute.
 
@@ -75,7 +77,7 @@ Translated the apps, release notes, screenshot captions, achievements, leaderboa
 
 Played with ASO. Experimented with keywords. Acted on feedback from Ariel in [one of his breakdown videos](https://www.youtube.com/live/HFAuZ2Q0fQs?t=1422). Tried to improve conversion. Experimented with pricing. Adjusted prices based on purchasing power across countries.
 
-Created eight in-app events. Submitted at least 14 App Store featuring nominations across the apps. Got RetroRapid featured twice in the Updated and Upgraded list in the Games tab.
+Created eight in-app events. Submitted at least 14 App Store featuring nominations across the apps. RetroRapid was featured twice in the Updated and Upgraded list in the Games tab.
 
 Refined [the site](https://accessibilityupto11.com/). Created press kits for [Xarra](https://accessibilityupto11.com/apps/xarra/press/) and [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/press/). Sent 28 press notes and updates to local, tech and Apple-specialised media. Got coverage back home in [Jávea.com](https://www.javea.com/dani-devesa-el-talento-de-xabia-que-ha-llevado-xarra-hasta-los-premios-gaadys/) and [Xàbia al Día](https://xabiaaldia.com/art/159995/xarra-app-dani-devesa-xabia-premios-gaady).
 
