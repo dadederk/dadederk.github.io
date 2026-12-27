@@ -7,7 +7,7 @@ tags: Indie Development, Apps
 
 You might be tired of seeing someone posting about how they had an overnight success... how people reached an MRR figure you'd be more than happy with, with pretty much nothing more than a prompt. I'm not saying these stories aren't true, but they're much rarer than they seem, sometimes exaggerated, and, even when accurate, good examples of [survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias).
 
-Others may have a big head start, built on a strong online presence, past projects... Totally valid! And I'm sure plenty of them worked very hard to get there, even if it looks easy. It's just worth taking that head start into account.
+Others may have a big head start, built on a strong online presence, past projects... Totally valid! And I'm sure plenty of them worked very hard to get there, even if it looks easy from the outside. It's just worth taking that into account.
 
 Most people won't post about their struggles and failures. Or go deep into the nuances. And if they do, it's rare that they'll get the praise or envy that algorithms seem to love and widely distribute.
 
@@ -65,8 +65,6 @@ The game was on!
 
 ## The last year
 
-Remember what I said about having a head start? Well, I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
-
 And what came after ARCtic? A non-stop year! One could even argue that I lacked a bit of focus...
 
 Released [RetroRapid](https://accessibilityupto11.com/apps/retrorapid/). Worked on its accessibility with the lovely [AppleVis community](https://www.applevis.com/forum/ios-ipados-gaming/working-developing-accessible-retro-racing-game-feedback-welcome). Refined it across Apple Watch, iPhone, iPad and Mac. Added multiplayer through SharePlay. Shipped 11 versions. Including 2.0 with support for the Duo!
@@ -89,11 +87,13 @@ Attended [ARCtic](https://arcticonference.com/) for a second time! Spoke at [iOS
 
 Talked about both apps with Shaun Preece on the great [Double Tap podcast](https://doubletaponair.com/weekend-building-accessible-games-and-reading-tools-with-dani-devesa-derksen-staats/). Chatted about accessibility and the Duo with [Chris Wu](https://chriswu.com/about/) and Robin Kanatzar in [the first issue of Robin's new Zero to Accessible newsletter](https://buttondown.com/zerotoaccessible/archive/issue-1-accessibility-and-the-iphone-duo/).
 
-Published two lengthy blog posts. [One about developing accessible iOS games](https://accessibilityupto11.com/post/2026-02-22-01/). [Another about the little accessibility stories behind Xarra](https://accessibilityupto11.com/post/2026-09-24-01/). Both featured in iOS Dev Weekly, in issues [745](https://iosdevweekly.com/issues/745/) and [770](https://iosdevweekly.com/issues/770/).
+Published two lengthy blog posts. [One about developing accessible iOS games](https://accessibilityupto11.com/post/2026-02-22-01/). [Another about the little accessibility stories behind Xarra](https://accessibilityupto11.com/post/2026-09-24-01/). Both made it into iOS Dev Weekly ([#745](https://iosdevweekly.com/issues/745/) and [#770](https://iosdevweekly.com/issues/770/))! The games post also appeared in [SwiftLee Weekly](https://newsletter.avanderlee.com/posts/swiftlee-weekly-issue-315), [A11y Weekly](https://a11yweekly.com/issue/500/) and [Create with Swift](https://www.createwithswift.com/weekly-newsletter-issue-96/).
 
 Got featured as Indie App of the Week in the Create with Swift newsletter. Twice! [RetroRapid in issue 96](https://www.createwithswift.com/weekly-newsletter-issue-96/). [Xarra in issue 101](https://www.createwithswift.com/weekly-newsletter-issue-101/).
 
 Started [Sponsored by Indies](https://sponsored.byindies.com/)! Bringing indie developers and conferences together so we can support each other.
+
+Remember what I said about having a head start? Well, I had one too. A modest but decent online presence, built up over the years. As I write this, 2,827 followers on X, 3,954 on LinkedIn and 1,194 on Mastodon... Not huge numbers, but also not nothing.
 
 **Won a [Gaady for Xarra](https://gaad.foundation/what-we-do/gaadys/winners/xarra)! Can you believe that?!**
 
