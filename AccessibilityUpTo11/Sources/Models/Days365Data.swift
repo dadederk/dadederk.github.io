@@ -343,13 +343,14 @@ struct Days365Loader {
     
     /// Get posts by tag (searches both frontmatter tags and content hashtags)
     static func posts(withTag tag: String) -> [Days365Data] {
+        let name = (legacyTagNames[tagSlug(for: tag)] ?? tag).lowercased()
         return loadPosts().filter { post in
             // Check frontmatter tags
-            let hasFrontmatterTag = post.tags.contains { $0.lowercased() == tag.lowercased() }
+            let hasFrontmatterTag = post.tags.contains { $0.lowercased() == name }
             
             // Check content hashtags
             let contentHashtags = extractHashtags(from: post.content)
-            let hasContentHashtag = contentHashtags.contains { $0.lowercased() == tag.lowercased() }
+            let hasContentHashtag = contentHashtags.contains { $0.lowercased() == name }
             
             return hasFrontmatterTag || hasContentHashtag
         }
@@ -364,10 +365,18 @@ struct Days365Loader {
             .replacingOccurrences(of: "#", with: "")
     }
 
-    /// Keep the original routes for bookmarks, but only display the API spelling
-    /// when a post was tagged twice for the same property.
+    /// Resolve old names for lookups and bookmarks without duplicate badges.
+    static let legacyTagNames = [
+        "accessibility-identifier": "accessibilityIdentifier",
+        "speechpitch": "accessibilitySpeechPitch",
+        "accessibilitycontainer": "accessibilityContainerType",
+        "haptic": "Haptics",
+        "human-interface-guidelines": "HIG",
+        "switch": "Switch Control"
+    ]
+
     static func isNavigationTag(_ tag: String) -> Bool {
-        !["accessibility-identifier", "speechpitch"].contains(tagSlug(for: tag))
+        legacyTagNames[tagSlug(for: tag)] == nil
     }
 
     /// Get all unique tags (from frontmatter and content hashtags), deduplicated by URL slug.

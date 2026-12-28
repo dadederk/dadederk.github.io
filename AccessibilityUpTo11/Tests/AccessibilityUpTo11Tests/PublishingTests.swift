@@ -9,6 +9,37 @@ final class PublishingTests: XCTestCase {
         return directory
     }
 
+    func testRetiredDailyTagsKeepBookmarksWithoutOverwritingLivePages() throws {
+        let build = try temporaryBuild()
+        let series = build.appendingPathComponent("365-days-ios-accessibility")
+        let tags = series.appendingPathComponent("tag")
+        let targets = ["accessibilityidentifier", "swiftui", "grouping", "haptics",
+                       "accessibilitycontainertype", "accessibilityelement",
+                       "hig", "control-centre", "accessibilityspeechpitch", "switch-control"]
+        for slug in targets + ["apple"] {
+            let folder = tags.appendingPathComponent(slug)
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try Data("live".utf8).write(to: folder.appendingPathComponent("index.html"))
+        }
+
+        // A missing series index must stop publication, not install a broken redirect.
+        XCTAssertThrowsError(try Days365TagRedirects.publish(in: build))
+        try Data("series".utf8).write(to: series.appendingPathComponent("index.html"))
+        try Days365TagRedirects.publish(in: build)
+
+        func page(_ path: String) throws -> String {
+            try String(contentsOf: tags.appendingPathComponent("\(path)/index.html"), encoding: .utf8)
+        }
+        XCTAssertEqual(try page("apple"), "live")
+        for path in ["ios/page-15", "accessibility/page-4", "a11y"] {
+            XCTAssertTrue(try page(path).contains(#"content="0;url=/365-days-ios-accessibility/""#))
+        }
+        XCTAssertTrue(try page("accessibilityelement/page-2").contains("0;url=/365-days-ios-accessibility/tag/accessibilityelement/"))
+        let alias = try page("switch")
+        XCTAssertTrue(alias.contains(#"href="/365-days-ios-accessibility/tag/switch-control/""#))
+        XCTAssertTrue(alias.contains(#"rel="canonical" href="https://accessibilityupto11.com/365-days-ios-accessibility/tag/switch-control/""#))
+    }
+
     @MainActor
     func testFirstPublishAndReplacementRemoveStalePagesOnlyOnSuccess() async throws {
         let project = try temporaryBuild()

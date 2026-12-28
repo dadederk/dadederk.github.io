@@ -211,7 +211,7 @@ func assertMetaTagsAreWellFormed(in html: String) -> String? {
         pattern: #"<meta\s+[^>]*>"#,
         options: [.caseInsensitive]
     ), let strictRegex = try? NSRegularExpression(
-        pattern: #"^<meta(?:\s+(?:charset|name|property|content)="[^"]*")+\s*/>$"#,
+        pattern: #"^<meta(?:\s+(?:charset|name|property|content|http-equiv)="[^"]*")+\s*/>$"#,
         options: [.caseInsensitive]
     ) else {
         return "Could not compile metadata validation regex."
@@ -730,7 +730,7 @@ func pageChecks() -> [PageCheck] {
         ),
         PageCheck(
             label: "365 tag page has route-aware summary",
-            relativePath: "365-days-ios-accessibility/tag/accessibility/index.html",
+            relativePath: "365-days-ios-accessibility/tag/testing/index.html",
             expectsFallbackImage: false,
             expectedImageSubstring: nil,
             expectedDescriptionSubstring: "#365DaysIOSAccessibility post",

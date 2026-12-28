@@ -33,6 +33,8 @@ struct AccessibilityUpTo11Website {
                 let stylesheetLinks = try StylesheetPublisher.publish(in: buildDirectory)
                 try CanonicalURLPublisher.publish(buildDirectory: buildDirectory, stylesheetLinks: stylesheetLinks)
 
+                try Days365TagRedirects.publish(in: buildDirectory)
+
                 // Validate generated social metadata.
                 try runSocialMetaValidation(in: buildDirectory)
             }

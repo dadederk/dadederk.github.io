@@ -17,10 +17,21 @@ struct Days365TagPage: StaticPage {
         page == 1 ? basePath : "\(basePath)/page-\(page)"
     }
 
+    private var heading: String {
+        switch tagSlug {
+        case "advent-of-ios-accessibility":
+            return "Advent of iOS Accessibility"
+        case "testing":
+            return "Accessibility Testing for iOS Developers"
+        case "accessibility-settings", "accessibility-history", "accessibility-shortcuts":
+            return "\(tag) on iOS"
+        default:
+            return "\(tag) Accessibility Tips for iOS Developers"
+        }
+    }
+
     var title: String {
-        pageNumber == 1
-            ? "\(tag) Accessibility Tips for iOS Developers"
-            : "\(tag) Accessibility Tips - Page \(pageNumber)"
+        pageNumber == 1 ? heading : "\(heading) - Page \(pageNumber)"
     }
 
     var path: String { path(forPage: pageNumber) }
@@ -62,7 +73,7 @@ struct Days365TagPage: StaticPage {
             // Page header
             Section {
                 headingRow {
-                    Text("\(tag) Accessibility Tips for iOS Developers")
+                    Text(heading)
                         .font(.title1)
                         .fontWeight(.bold)
                         .class("text-break")
@@ -202,6 +213,11 @@ extension Days365TagPage {
 
     static func topicIntroduction(for tag: String) -> String {
         let introductions = [
+            "advent-of-ios-accessibility": "Explore 24 common accessibility issues in iOS apps, from unlabelled buttons to layouts that break at larger text sizes.",
+            "testing": "Set up your device, practise with VoiceOver and Voice Control, and use Xcode and Accessibility Inspector to spot issues before you ship.",
+            "custom-actions": "Make swipe gestures and hidden buttons easier to reach with VoiceOver, Switch Control, Full Keyboard Access and Voice Control.",
+            "alt-text": "Decide which images need a description, when to mark them as decorative and how to let people add alt text to images they share.",
+            "focus-order": "Check the order VoiceOver follows through a screen and learn when to group elements or change their order in UIKit and SwiftUI.",
             "voiceover": "Try navigating a screen with VoiceOver. Can you tell what each control does? How many swipes does it take to get to the one you need?",
             "swiftui": "SwiftUI does a lot for you. Here’s how to check what VoiceOver gets by default and when to give it a hand.",
             "uikit": "Explore how UIKit exposes your views to assistive technologies, from a single button to a custom control with several actions.",
