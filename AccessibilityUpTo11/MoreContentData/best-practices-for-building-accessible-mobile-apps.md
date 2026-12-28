@@ -3,8 +3,8 @@ title: Best practices for building accessible mobile apps
 type: publication
 subtitle: ""
 publisher: Increment
-imagePath: /Images/Site/More Content/Publications/BestPracticesForBuildingAccessibleMobileApps.webp
-imageDescription: Physical copy of the Increment Magazine. Issue 18, from August 2021, titled: Mobile. The cover is a smartphone with a blank screen and several items (like an aeroplane, eye, hearts, music controls...), coming out from it.
+imagePath: /Images/Site/More Content/Publications/BestPracticesForBuildingAccessibleMobileApps.png
+imageDescription: Black-and-white sketch of Increment’s Mobile issue, August 2021. An eye, an aeroplane and map pins spill out of a smartphone on the cover.
 actions:
   - title: Increment Magazine
     target: https://increment.com/mobile/best-practices-for-building-accessible-mobile-apps/
