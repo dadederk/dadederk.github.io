@@ -414,7 +414,38 @@ picture.responsive-picture > img {
     text-decoration: none;
     border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
 }
-.article-card-title { text-decoration: underline; }
+.article-card {
+    --bs-card-cap-padding-y: .75rem;
+}
+
+/* A neighbouring card can stretch either row in the shared grid. */
+.article-card-link > .card-header,
+.article-card > .card-footer {
+    align-content: center;
+}
+
+.article-card-title {
+    text-decoration: underline;
+    text-decoration-thickness: .08em;
+    text-underline-offset: .1em;
+}
+
+/* Trim the outside leading only. Keep room below the baseline for the
+   underline and descenders, even when the heading wraps. */
+@supports (text-box: trim-both cap alphabetic) {
+    .article-card-title {
+        text-box: trim-both cap alphabetic;
+        padding-block-end: .2em;
+    }
+}
+
+/* Center the pill within the full link target instead of aligning its baseline. */
+.article-card > .card-footer a {
+    display: flex;
+    align-items: center;
+    min-block-size: 1.5em;
+}
+
 .article-card-link:hover .article-card-title,
 .app-card .stretched-link:hover { text-decoration-thickness: .14em; }
 .article-card-link .card-header { border-radius: 0; }

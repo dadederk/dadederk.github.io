@@ -11,7 +11,13 @@ struct Apps: StaticPage {
             // Page heading
             Text("Our Apps")
                 .pageHeading()
-            
+
+            Text("Apps, games and sticker packs for Apple devices, built with accessibility in mind from the very beginning.")
+                .font(.body)
+                .foregroundStyle(.secondary)
+                .horizontalAlignment(.leading)
+                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
+
             let appsData = AppsData.loadContent()
             
             // Apps section
