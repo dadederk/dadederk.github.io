@@ -76,6 +76,7 @@ struct About: StaticPage {
             }
         case .publications:
             let hasMore = data.publications.count > MoreContentData.aboutSectionLimit
+                || data.publications.contains { $0.preview != nil }
             sectionHeading(topic, seeAll: hasMore ? "/about/publications" : nil) {
                 PublicationFeaturedSection(publications: data.publications, showInDialog: true)
                     .class("ms-auto")

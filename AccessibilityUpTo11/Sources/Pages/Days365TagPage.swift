@@ -28,6 +28,7 @@ struct Days365TagPage: StaticPage {
     var description: String {
         let count = Days365Loader.posts(withTag: tag).count
         if pageNumber == 1 {
+            if Self.startingPoints[tagSlug] != nil { return Self.topicIntroduction(for: tag) }
             return "Browse \(count) #365DaysIOSAccessibility post\(count == 1 ? "" : "s") tagged \(tag)."
         }
         return "Page \(pageNumber) of #365DaysIOSAccessibility posts tagged \(tag)."
@@ -77,6 +78,16 @@ struct Days365TagPage: StaticPage {
                         .font(.body)
                         .foregroundStyle(.secondary)
                         .class("text-break")
+
+                    if let guide = Self.startingPoints[tagSlug] {
+                        Text("Where to start")
+                            .font(.title2)
+                        List {
+                            ForEach(guide) { item in
+                                ListItem { Link(item.title, target: item.path) }
+                            }
+                        }
+                    }
                 }
 
                 let allPosts = Days365Loader.posts(withTag: tag)
@@ -165,11 +176,35 @@ struct Days365TagPage: StaticPage {
 }
 
 extension Days365TagPage {
+    struct StartingPoint {
+        let title: String
+        let path: String
+    }
+
+    static let startingPoints: [String: [StartingPoint]] = [
+        "voiceover": [
+            .init(title: "What should VoiceOver say about a control?", path: "/365-days-ios-accessibility/day-001"),
+            .init(title: "When should you group elements?", path: "/365-days-ios-accessibility/day-203"),
+            .init(title: "How do you test a whole task with VoiceOver?", path: "/365-days-ios-accessibility/day-220")
+        ],
+        "swiftui": [
+            .init(title: "Hide decorative images from VoiceOver", path: "/365-days-ios-accessibility/day-044"),
+            .init(title: "Group related controls without losing their actions", path: "/365-days-ios-accessibility/day-109"),
+            .init(title: "Change the order VoiceOver reads a view", path: "/365-days-ios-accessibility/day-227"),
+            .init(title: "See how SwiftUI accessibility works in Xarra", path: "/post/2026-09-24-01")
+        ],
+        "uikit": [
+            .init(title: "Give controls a label, value and traits", path: "/365-days-ios-accessibility/day-001"),
+            .init(title: "Give a group of controls a name", path: "/365-days-ios-accessibility/day-086"),
+            .init(title: "Keep VoiceOver inside a custom modal", path: "/365-days-ios-accessibility/day-207")
+        ]
+    ]
+
     static func topicIntroduction(for tag: String) -> String {
         let introductions = [
-            "voiceover": "Practical VoiceOver guidance for iOS developers, covering accessible names, navigation order, custom controls, focus, announcements, and hands-on testing.",
-            "swiftui": "SwiftUI accessibility techniques for building clear semantics, scalable interfaces, predictable focus, and controls that work well with assistive technologies.",
-            "uikit": "UIKit accessibility patterns for exposing useful semantics, grouping content, managing focus, supporting custom interactions, and testing real interfaces.",
+            "voiceover": "Try navigating a screen with VoiceOver. Can you tell what each control does? How many swipes does it take to get to the one you need?",
+            "swiftui": "SwiftUI does a lot for you. Here’s how to check what VoiceOver gets by default and when to give it a hand.",
+            "uikit": "Explore how UIKit exposes your views to assistive technologies, from a single button to a custom control with several actions.",
             "accessibilitylabel": "Examples and guidance for writing useful accessibility labels that identify controls clearly without repeating traits, state, or surrounding context.",
             "dynamic-type": "Dynamic Type techniques for readable, resilient iOS layouts that scale with the user's preferred text size without clipping or hiding content.",
             "accessibility-inspector": "Ways to use Accessibility Inspector to audit labels, traits, values, contrast, hit targets, and navigation before testing on a device.",

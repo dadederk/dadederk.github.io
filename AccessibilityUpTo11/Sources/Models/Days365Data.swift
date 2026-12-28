@@ -5,7 +5,7 @@ import Ignite
 struct Days365Data: Identifiable {
     var id: String { fileName }
     let title: String
-    /// SEO/social title for `<title>`, OG, Twitter, and JSON-LD (`Day N: topic`).
+    /// Search, sharing and feed title. The on-page heading keeps the curated topic.
     let seoTitle: String
     let author: String
     let date: Date
@@ -26,7 +26,7 @@ struct Days365Data: Identifiable {
     }
     
     @MainActor func tagLinks() -> [Link] {
-        tags.map { tag in
+        tags.filter(Days365Loader.isNavigationTag).map { tag in
             Link(target: path(forTag: tag)) {
                 Badge(tag).role(.primary)
             }
@@ -163,8 +163,10 @@ struct Days365Loader {
             }
         }
         
-        // Generate excerpt from content (first paragraph or first 200 characters)
-        let excerpt = Self.generateExcerpt(from: markdownContent)
+        // Keep worked examples and fenced code out of feed summaries.
+        let excerpt = preview == nil
+            ? Self.cleanMarkdownText(markdownContent)
+            : Self.generateExcerpt(from: markdownContent)
         let seoTitle = Self.generateSEOTitle(
             dayNumber: dayNumber,
             displayTitle: title,
@@ -252,7 +254,10 @@ struct Days365Loader {
     
     /// Generate excerpt from markdown content
     private static func generateExcerpt(from content: String) -> String {
-        cleanMarkdownText(content)
+        let introduction = content.components(separatedBy: "\n## ").first ?? content
+        let prose = introduction.components(separatedBy: "\n```").first ?? introduction
+        let summary = cleanMarkdownText(prose)
+        return summary.isEmpty ? cleanMarkdownText(content) : summary
     }
 
     /// SEO/social title: optional frontmatter override, else curated title from
@@ -359,6 +364,12 @@ struct Days365Loader {
             .replacingOccurrences(of: "#", with: "")
     }
 
+    /// Keep the original routes for bookmarks, but only display the API spelling
+    /// when a post was tagged twice for the same property.
+    static func isNavigationTag(_ tag: String) -> Bool {
+        !["accessibility-identifier", "speechpitch"].contains(tagSlug(for: tag))
+    }
+
     /// Get all unique tags (from frontmatter and content hashtags), deduplicated by URL slug.
     static func allTags() -> [String] {
         let allPosts = loadPosts()
@@ -404,7 +415,7 @@ struct Days365Loader {
             return []
         }
         
-        let range = NSRange(location: 0, length: content.count)
+        let range = NSRange(content.startIndex..., in: content)
         let matches = regex.matches(in: content, options: [], range: range)
         
         return matches.compactMap { match in

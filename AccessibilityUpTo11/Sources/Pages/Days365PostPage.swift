@@ -7,8 +7,7 @@ struct Days365PostPage: StaticPage {
     var title: String { post.seoTitle }
     var path: String { post.path }
     var description: String {
-        guard !post.excerpt.isEmpty else { return "" }
-        return SiteMeta.metaDescription(post.excerpt)
+        SiteMeta.metaDescription(post.preview ?? post.excerpt)
     }
 
     /// Each post uses its lead image for sharing, with a site-logo fallback.
@@ -65,14 +64,16 @@ struct Days365PostPage: StaticPage {
                 MarkdownRenderer(content: post.content)
             }
 
-            Section {
-                SupportWorkBox()
-            }
-            .padding(.top, 24)
-            
             // Related posts section
             let relatedPosts = Days365Loader.relatedPosts(for: post)
             RelatedPostsSection(relatedPosts: relatedPosts)
+
+            Text {
+                "Found this tip useful? Share it with your team or "
+                Link("try one of my apps", target: "/apps")
+                "."
+            }
+            .padding(.top, DesignTokens.Spacing.sectionVertical)
 
             // Attribution for this post
             Section {

@@ -88,7 +88,7 @@ enum SitemapPublisher {
         }
 
         // Add Ignite blog tag index pages generated under Build/tags.
-        let blogTagPaths = BlogSitemapEntry.blogTagPaths(in: buildDirectory)
+        let blogTagPaths = BlogSitemapEntry.blogTagPaths(in: buildDirectory).filter(ArchiveIndexing.shouldIndex)
         BuildLogger.detail("Adding \(blogTagPaths.count) blog tag URLs")
         for tagPath in blogTagPaths {
             let slug = String(tagPath.dropFirst("/tags/".count))
@@ -120,6 +120,7 @@ enum SitemapPublisher {
         for tag in allTags {
             let tagSlug = Days365Loader.tagSlug(for: tag)
             let baseTagPath = "/365-days-ios-accessibility/tag/\(tagSlug)"
+            guard ArchiveIndexing.shouldIndex(path: baseTagPath) else { continue }
             let tagDate = Days365Loader.posts(withTag: tag)
                 .map { $0.modifiedDate ?? $0.date }
                 .max()

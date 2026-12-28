@@ -12,9 +12,7 @@ struct MainLayout: Layout {
         let horizontalContentPadding = SiteMeta.isPostContentPage(pagePath)
             ? DesignTokens.Spacing.articleGutter : DesignTokens.Spacing.pageGutter
         let meta = metaContext()
-        let isPaginatedListing = pagePath.contains("/page-")
-        let isUtilityPage = pagePath.hasSuffix("/open")
-        let shouldNoIndex = isPaginatedListing || isUtilityPage
+        let shouldNoIndex = !ArchiveIndexing.shouldIndex(path: pagePath)
         let robotsContent = shouldNoIndex
             ? "noindex, follow"
             : "index, follow, max-snippet:-1, max-image-preview:large"
@@ -205,13 +203,13 @@ extension MainLayout {
 
         // Blog post: truncate descriptions via MetaBuilder; images resolved to absolute URLs.
         if path.hasPrefix("/post/") {
-            let imageAlt = articles.all.first { $0.path == path }?.imageDescription
+            let article = articles.all.first { $0.path == path }
             return MetaBuilder.page(
-                title: title,
-                description: page.description,
+                title: article?.metadata["seoTitle"] as? String ?? title,
+                description: article?.metadata["description"] as? String ?? page.description,
                 path: path,
                 image: page.image?.absoluteString,
-                imageAlt: imageAlt,
+                imageAlt: article?.imageDescription,
                 type: .article
             )
         }

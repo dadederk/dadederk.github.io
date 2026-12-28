@@ -4,7 +4,7 @@ import Ignite
 /// Shared browse-by-tag section for #365DaysIOSAccessibility pages.
 struct Days365AllTagsSection: HTML {
     @MainActor var body: some HTML {
-        let allTags = Days365Loader.allTags()
+        let allTags = Days365Loader.allTags().filter(Days365Loader.isNavigationTag)
 
         if !allTags.isEmpty {
             Section {

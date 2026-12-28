@@ -81,4 +81,47 @@ final class SEOInfrastructureTests: XCTestCase {
         XCTAssertTrue(Days365TagPage.topicIntroduction(for: "accessibilityLabel").contains("accessibility labels"))
         XCTAssertTrue(Days365TagPage.topicIntroduction(for: "SwiftUI").contains("SwiftUI"))
     }
+
+    func testArchivesKeepTheirRoutesButOnlyDistinctCollectionsAreIndexed() {
+        for path in ["/tags", "/tags/a11y/", "/tags/swift-u-i", "/365-days-ios-accessibility/tag/accessibilityidentifier/",
+                     "/365-days-ios-accessibility/tag/voiceover/page-2", "/apps/xarra/open/"] {
+            XCTAssertFalse(ArchiveIndexing.shouldIndex(path: path), path)
+        }
+        for path in ["/blog/", "/tags/swift/", "/365-days-ios-accessibility/tag/voiceover/",
+                     "/365-days-ios-accessibility/day-059/"] {
+            XCTAssertTrue(ArchiveIndexing.shouldIndex(path: path), path)
+        }
+    }
+
+    func testLegacyTagNamesRemainAvailableButHaveOneNavigationLabel() {
+        for (alias, name) in [("accessibility identifier", "accessibilityIdentifier"),
+                              ("speechPitch", "accessibilitySpeechPitch")] {
+            let posts = Days365Loader.posts(withTag: alias)
+            XCTAssertFalse(posts.isEmpty)
+            XCTAssertEqual(posts.map(\.path), Days365Loader.posts(withTag: name).map(\.path))
+            XCTAssertTrue(Days365Loader.isNavigationTag(name))
+            XCTAssertFalse(Days365Loader.isNavigationTag(alias))
+        }
+    }
+
+    @MainActor func testTopicGuidesLinkToExistingArticles() {
+        let paths = Set(Days365Loader.loadPosts().map(\.path) + BlogSitemapEntry.loadAll().map(\.path))
+        for (slug, points) in Days365TagPage.startingPoints {
+            XCTAssertTrue(ArchiveIndexing.shouldIndex(path: "/365-days-ios-accessibility/tag/" + slug))
+            XCTAssertFalse(points.isEmpty)
+            for point in points {
+                XCTAssertTrue(paths.contains(point.path), point.path)
+            }
+        }
+    }
+
+    @MainActor func testWorkedExampleHasAnIndependentSummaryAndOriginalSeriesLabel() throws {
+        let tip = try XCTUnwrap(Days365Loader.post(withFileName: "day-227"))
+        let meta = MetaBuilder.days365(tip)
+        XCTAssertEqual(tip.title, "Day 227")
+        XCTAssertTrue(meta.title.contains("VoiceOver reading order"))
+        XCTAssertEqual(meta.description, tip.preview)
+        XCTAssertFalse(tip.excerpt.contains("```"))
+        XCTAssertTrue(tip.content.contains(".accessibilitySortPriority(3)"))
+    }
 }

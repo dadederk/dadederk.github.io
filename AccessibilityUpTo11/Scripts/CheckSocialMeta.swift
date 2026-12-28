@@ -753,12 +753,12 @@ func pageChecks() -> [PageCheck] {
             maxDescriptionLength: 160
         ),
         PageCheck(
-            label: "Blog post with long intro uses truncated description",
+            label: "Testing article uses its editorial search description",
             relativePath: "post/2020-08-11-01/index.html",
             expectsFallbackImage: false,
             expectedImageSubstring: "Testing.png",
-            expectedDescriptionSubstring: "starts and ends with testing",
-            expectedTitleSubstring: nil,
+            expectedDescriptionSubstring: "add an accessibility audit",
+            expectedTitleSubstring: "How to test iOS app accessibility",
             expectedJSONLDHeadlineSubstring: nil,
             expectedPageHeadingSubstring: nil,
             requiresAbsoluteImageURLs: true,

@@ -65,7 +65,7 @@ enum MetaBuilder {
     @MainActor static func article(_ article: Article) -> MetaContext {
         page(
             title: article.title,
-            description: article.description,
+            description: article.metadata["description"] as? String ?? article.description,
             path: article.path,
             image: article.image,
             imageAlt: article.imageDescription,
@@ -77,7 +77,7 @@ enum MetaBuilder {
     @MainActor static func days365(_ post: Days365Data) -> MetaContext {
         page(
             title: post.seoTitle,
-            description: post.excerpt,
+            description: post.preview ?? post.excerpt,
             path: post.path,
             image: post.image,
             imageAlt: post.topicTitle,

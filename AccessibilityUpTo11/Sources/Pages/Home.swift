@@ -3,7 +3,7 @@ import Ignite
 
 struct Home: StaticPage {
     var title = "iOS Accessibility Development"
-    var description = "Accessibility up to 11! shares practical guidance, posts, and resources to help build more accessible iOS apps."
+    let description = "Practical tips, articles, and resources to help developers build more accessible iOS apps and other Apple platforms with SwiftUI and UIKit."
     var image: URL? { SiteMeta.imageURL(nil) }
     
     @Environment(\.articles) var articles
@@ -14,25 +14,11 @@ struct Home: StaticPage {
             Text("Developing Accessible iOS Apps")
                 .pageHeading(breakLongWords: true)
 
-            Text("Practical tips, articles, and resources to help developers build more accessible apps for iOS, iPadOS, and visionOS with SwiftUI and UIKit.")
+            Text(description)
                 .font(.body)
                 .class("text-break")
                 .horizontalAlignment(.leading)
-                .padding(.bottom, DesignTokens.Spacing.introductionBottom)
-
-            Text {
-                "Explore "
-                Link("common iOS accessibility issues", target: "/post/2024-12-06-01")
-                ", "
-                Link("VoiceOver", target: "/365-days-ios-accessibility/tag/voiceover")
-                ", "
-                Link("SwiftUI accessibility", target: "/365-days-ios-accessibility/tag/swiftui")
-                ", and "
-                Link("accessibility testing", target: "/post/2020-08-11-01")
-                "."
-            }
-            .font(.body)
-            .padding(.bottom, DesignTokens.Spacing.sectionVertical)
+                .padding(.bottom, DesignTokens.Spacing.sectionVertical)
             
             // Recent Posts section (3 most recent)
             Section {
@@ -63,6 +49,21 @@ struct Home: StaticPage {
             
             Divider()
             
+            Section {
+                Text("Where to start")
+                    .font(.title2)
+                List {
+                    Link("24 common iOS accessibility issues and how to fix them", target: "/post/2024-12-06-01")
+                    Link("How to test your app’s accessibility", target: "/post/2020-08-11-01")
+                    Link("VoiceOver tips for iOS developers", target: "/365-days-ios-accessibility/tag/voiceover")
+                    Link("Building accessible views in SwiftUI", target: "/365-days-ios-accessibility/tag/swiftui")
+                }
+                .margin(.bottom, .none)
+            }
+            .padding(.vertical, DesignTokens.Spacing.sectionVertical)
+
+            Divider()
+
             // Recent Collaborations section (3 most recent from More Content)
             Section {
                 headingRow {
