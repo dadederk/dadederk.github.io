@@ -418,8 +418,7 @@ picture.responsive-picture > img {
     --bs-card-cap-padding-y: .75rem;
 }
 
-/* A neighbouring card can stretch either row in the shared grid. */
-.article-card-link > .card-header,
+/* Only the tag row is centered when the grid stretches to fit a taller card. */
 .article-card > .card-footer {
     align-content: center;
 }
