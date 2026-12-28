@@ -705,11 +705,11 @@ func pageChecks() -> [PageCheck] {
             maxDescriptionLength: 160
         ),
         PageCheck(
-            label: "New Off Topic post uses fallback lead image",
+            label: "Indie retrospective uses its sketch and custom excerpt",
             relativePath: "off-topic/being-an-indie-dev-these-days/index.html",
-            expectsFallbackImage: true,
-            expectedImageSubstring: nil,
-            expectedDescriptionSubstring: "overnight success",
+            expectsFallbackImage: false,
+            expectedImageSubstring: "IndieYear2026.png",
+            expectedDescriptionSubstring: "My indie story for the year",
             expectedTitleSubstring: "indie dev",
             expectedJSONLDHeadlineSubstring: nil,
             expectedPageHeadingSubstring: "indie dev",

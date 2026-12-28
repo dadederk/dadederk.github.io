@@ -124,27 +124,10 @@ struct MarkdownRenderer: HTML {
     }
     
     private func parseImageMarkdown(_ text: String) -> (any HTML)? {
-        // Parse image syntax: ![alt text](image_url)
-        let pattern = #"!\[([^\]]*)\]\(([^)]+)\)"#
-        
-        guard let regex = try? NSRegularExpression(pattern: pattern, options: []),
-              let match = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)) else {
-            return nil
-        }
-        
-        let altTextRange = Range(match.range(at: 1), in: text)
-        let imageURLRange = Range(match.range(at: 2), in: text)
-        
-        guard let altTextRange = altTextRange,
-              let imageURLRange = imageURLRange else {
-            return nil
-        }
-        
-        let altText = String(text[altTextRange])
-        let imageURL = String(text[imageURLRange])
+        guard let image = MarkdownImage(line: text) else { return nil }
         
         return Section {
-            Image(imageURL, description: altText.isEmpty ? "Image" : altText)
+            Image(image.path, description: image.alt.isEmpty ? "Image" : image.alt)
                 .resizable()
                 .cornerRadius(8)
         }

@@ -3,7 +3,10 @@ title: Being an indie dev these days... And what is success?
 author: Dani Devesa Derksen-Staats
 date: 2026-12-27 16:52
 tags: Indie Development, Apps
+excerpt: My indie story for the year, and a bit of the backstory that got me here. How did Xarra and RetroRapid do? And... what does success mean to me?
 ---
+
+![Black-and-white sketch of Dani in a cap between the Xarra and RetroRapid app icons. Arrows arc from 2025 through 2026 to 2027 above him. Below are a figure playing guitar and a dial that goes up to 11.](/Images/Posts/off-topic-being-an-indie-dev-these-days/IndieYear2026.png)
 
 You might be tired of seeing someone posting about how they had an overnight success... how people reached an MRR figure you'd be more than happy with, with pretty much nothing more than a prompt. I'm not saying these stories aren't true, but they're much rarer than they seem, sometimes exaggerated, and, even when accurate, good examples of [survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias).
 
@@ -43,7 +46,7 @@ I sent him a picture of our Yoto Player (we loved that thing!) and immediately t
 
 ## Trying again...
 
-A perfect storm brewed in a few little steps...
+From there, a perfect storm started brewing... one little step at a time.
 
 I start by remaking my website. It is in desperate need of rebuilding. Ignite, a framework by Paul Hudson, gives me something fun to play with. I can build with Swift. I like that. Bring in some of the content I used to post on X, too. My series [#365DaysIOSAccessibility](/365-days-ios-accessibility/). Get my developer account ready. I'm serious this time! And re-release [iMonstickers](https://accessibilityupto11.com/apps/imonstickers/), a sticker pack for iMessage I made years earlier with my friend Raúl.
 

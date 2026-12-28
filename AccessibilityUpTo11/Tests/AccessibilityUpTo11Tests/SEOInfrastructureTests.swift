@@ -12,12 +12,21 @@ final class SEOInfrastructureTests: XCTestCase {
     @MainActor func testOffTopicFallbackDescribesTheLogo() {
         let post = OffTopicPost(
             title: "Test post", author: "Dani", date: Date(), modifiedDate: nil, tags: [],
-            image: nil, content: "Body", excerpt: "Summary", fileName: "example.md"
+            image: nil, imageAlt: nil, content: "Body", excerpt: "Summary", fileName: "example.md"
         )
         let meta = MetaBuilder.offTopic(post)
         XCTAssertEqual(meta.image, SiteMeta.defaultImage)
         XCTAssertEqual(meta.imageAlt, SiteMeta.defaultImageAlt)
         XCTAssertEqual(meta.absoluteURL, "https://accessibilityupto11.com/off-topic/example/")
+    }
+
+    @MainActor func testOffTopicLeadImageAndExcerptReachSocialMetadata() throws {
+        let post = try XCTUnwrap(OffTopicLoader.post(withSlug: "being-an-indie-dev-these-days"))
+        let meta = MetaBuilder.offTopic(post)
+        XCTAssertTrue(meta.image.hasSuffix("/IndieYear2026.png"))
+        XCTAssertTrue(meta.imageAlt.contains("Xarra and RetroRapid"))
+        XCTAssertTrue(post.content.hasPrefix("![\(meta.imageAlt)](\(meta.image))"))
+        XCTAssertEqual(meta.description, post.excerpt)
     }
 
     func testCanonicalPageURLsMatchDirectoryHosting() {

@@ -10,6 +10,7 @@ struct OffTopicPost: Identifiable {
     let modifiedDate: Date?
     let tags: [String]
     let image: String?
+    let imageAlt: String?
     let content: String
     let excerpt: String
     let fileName: String
@@ -77,6 +78,7 @@ enum OffTopicLoader {
         var modifiedDate: Date?
         var tags: [String] = []
         var image: String?
+        var excerpt: String?
 
         for line in frontmatter.components(separatedBy: .newlines) {
             let parts = line.components(separatedBy: ": ")
@@ -97,12 +99,16 @@ enum OffTopicLoader {
                 tags = parseArrayValue(value)
             case "image":
                 image = value
+            case "excerpt" where !value.isEmpty:
+                excerpt = value
             default:
                 break
             }
         }
 
-        let excerpt = generateExcerpt(from: markdownContent)
+        // Only a leading illustration should double as the share image.
+        let lead = MarkdownImage(line: String(markdownContent.prefix { !$0.isNewline }))
+        let shareImage = image ?? lead?.path
 
         return OffTopicPost(
             title: title.isEmpty ? slugFrom(fileName: fileName) : title,
@@ -110,9 +116,10 @@ enum OffTopicLoader {
             date: date,
             modifiedDate: modifiedDate,
             tags: tags,
-            image: image,
+            image: shareImage,
+            imageAlt: shareImage == lead?.path ? lead?.alt : nil,
             content: markdownContent,
-            excerpt: excerpt,
+            excerpt: excerpt ?? generateExcerpt(from: markdownContent),
             fileName: fileName
         )
     }
