@@ -91,7 +91,7 @@ struct Days365TagPage: StaticPage {
                 if !postsToShow.isEmpty {
                     cardGrid {
                         ForEach(postsToShow) { post in
-                            Days365AsArticlePreview(post: post)
+                            Days365AsArticlePreview(post: post, isSubsection: false)
                                 .width(4)
                         }
                     }

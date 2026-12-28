@@ -13,6 +13,7 @@ struct OffTopicPost: Identifiable {
     let imageAlt: String?
     let content: String
     let excerpt: String
+    let preview: String?
     let fileName: String
 
     var slug: String {
@@ -78,6 +79,7 @@ enum OffTopicLoader {
         var modifiedDate: Date?
         var tags: [String] = []
         var image: String?
+        var preview: String?
         var excerpt: String?
 
         for line in frontmatter.components(separatedBy: .newlines) {
@@ -97,6 +99,8 @@ enum OffTopicLoader {
                 modifiedDate = parseDate(value)
             case "tags":
                 tags = parseArrayValue(value)
+            case "preview" where !value.isEmpty:
+                preview = value
             case "image":
                 image = value
             case "excerpt" where !value.isEmpty:
@@ -120,6 +124,7 @@ enum OffTopicLoader {
             imageAlt: shareImage == lead?.path ? lead?.alt : nil,
             content: markdownContent,
             excerpt: excerpt ?? generateExcerpt(from: markdownContent),
+            preview: preview,
             fileName: fileName
         )
     }

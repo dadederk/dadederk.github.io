@@ -43,6 +43,21 @@ Run the build command again from the package directory while Ignite serves `Buil
 
 The Swift publisher uses a small C wrapper in `Sources/CBuildOutput` for atomic directory exchange on macOS and Linux. Keep `.build/` and `Build/` on the same filesystem. A filesystem that cannot exchange directories will report an installation error and retain the previous site. Overlapping successful builds publish in completion order.
 
+## Card previews
+
+Use an optional single-line `preview` in the Markdown front matter for blog posts,
+365 Days tips, Off Topic posts, publications, talks and podcasts. Featured apps
+can supply the same field in their JSON for Home. A question can work well here.
+
+```yaml
+preview: How do you play a racing game without seeing the road?
+```
+
+Keep it short enough to read at a glance. Cards show the full preview when
+provided. Without it, they use the existing excerpt or description. The
+separate Off Topic `excerpt` still controls the social summary, and publication,
+talk and podcast archives keep the full description.
+
 ## Content License
 
 All blog posts, articles, and written content in this repository represent my personal views and experiences and are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.

@@ -1,4 +1,5 @@
 ---
+preview: AI may create new jobs. But what happens to the people whose jobs disappear in the meantime? Some thoughts on what that transition might look like.
 title: My thoughts on the Impact of AI in the Software Engineering Job Market
 author: Dani Devesa Derksen-Staats
 date: 2025-05-09 20:02

@@ -1,4 +1,5 @@
 ---
+preview: A hands-on guide to building iOS apps that work with VoiceOver, Switch Control and other accessibility features.
 title: Developing Accessible iOS Apps
 type: publication
 subtitle: ""

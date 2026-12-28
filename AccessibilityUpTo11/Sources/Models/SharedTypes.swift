@@ -35,6 +35,7 @@ struct FeaturedQuoteItem: Identifiable, Codable {
 }
 
 struct PublicationItem {
+    let preview: String?
     let title: String
     let subtitle: String?
     let description: String

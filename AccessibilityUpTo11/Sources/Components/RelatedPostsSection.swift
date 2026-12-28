@@ -16,7 +16,7 @@ struct RelatedPostsSection: HTML {
                         .horizontalAlignment(.leading)
                     
                     // Related posts grid using existing Days 365 cards
-                    Grid(alignment: .topLeading) {
+                    cardGrid {
                         ForEach(relatedPosts) { post in
                             Days365AsArticlePreview(post: post)
                                 .width(4)

@@ -12,7 +12,7 @@ final class SEOInfrastructureTests: XCTestCase {
     @MainActor func testOffTopicFallbackDescribesTheLogo() {
         let post = OffTopicPost(
             title: "Test post", author: "Dani", date: Date(), modifiedDate: nil, tags: [],
-            image: nil, imageAlt: nil, content: "Body", excerpt: "Summary", fileName: "example.md"
+            image: nil, imageAlt: nil, content: "Body", excerpt: "Summary", preview: nil, fileName: "example.md"
         )
         let meta = MetaBuilder.offTopic(post)
         XCTAssertEqual(meta.image, SiteMeta.defaultImage)

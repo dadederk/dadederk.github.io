@@ -33,7 +33,6 @@ struct Apps: StaticPage {
                                 description: app.description,
                                 nameOrigin: app.nameOrigin,
                                 imagePath: app.imagePath,
-                                imageDescription: app.imageDescription,
                                 platforms: app.platforms,
                                 actions: app.actions
                             )
@@ -63,7 +62,6 @@ struct Apps: StaticPage {
                                 description: app.description,
                                 nameOrigin: app.nameOrigin,
                                 imagePath: app.imagePath,
-                                imageDescription: app.imageDescription,
                                 platforms: app.platforms,
                                 actions: app.actions
                             )
@@ -93,7 +91,6 @@ struct Apps: StaticPage {
                                 description: app.description,
                                 nameOrigin: app.nameOrigin,
                                 imagePath: app.imagePath,
-                                imageDescription: app.imageDescription,
                                 platforms: app.platforms,
                                 actions: app.actions
                             )

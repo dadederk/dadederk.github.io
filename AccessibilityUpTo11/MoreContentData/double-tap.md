@@ -1,4 +1,5 @@
 ---
+preview: Shaun Preece and Dani explore how people play RetroRapid and how Xarra lets you listen to a text while following the words on screen.
 title: Double Tap
 type: podcast
 subtitle: "Weekend: Building Accessible Games and Reading Tools"

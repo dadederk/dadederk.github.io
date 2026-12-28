@@ -43,6 +43,7 @@ struct MarkdownContentLoader {
             }
             
             return PublicationItem(
+                preview: contentData.preview,
                 title: contentData.title,
                 subtitle: contentData.subtitle,
                 description: contentData.description,

@@ -27,5 +27,5 @@ extension Text {
 /// Exact spacing uses row-gap. The default grid also adds a gutter above the first row.
 @MainActor func cardGrid(@HTMLBuilder items: () -> some BodyElement) -> some HTML {
     Grid(alignment: .topLeading, spacing: DesignTokens.Spacing.cardRowGap, items: items)
-        .class("gx-3")
+        .class("gx-3", "card-grid")
 }

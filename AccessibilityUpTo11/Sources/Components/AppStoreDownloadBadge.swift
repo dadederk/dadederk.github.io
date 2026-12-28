@@ -6,6 +6,7 @@ import Ignite
 /// white badge is for dark backgrounds.
 struct AppStoreDownloadBadge: HTML {
     let target: String
+    var appName: String? = nil
 
     @MainActor var body: some HTML {
         Link(target: target) {
@@ -24,7 +25,7 @@ struct AppStoreDownloadBadge: HTML {
     }
 
     @MainActor private func badgeImage(_ path: String, className: String) -> some InlineElement {
-        Image(path, description: "Download on the App Store")
+        Image(path, description: appName.map { "Download on the App Store (\($0))" } ?? "Download on the App Store")
             .frame(width: 120, height: 40)
             .class(className)
     }

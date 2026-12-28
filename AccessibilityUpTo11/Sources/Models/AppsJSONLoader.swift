@@ -80,6 +80,7 @@ private struct AppItemJSON: Codable {
     let legalContentDirectory: String?
     let subtitle: String
     let description: String
+    let preview: String?
     let nameOrigin: String
     let imagePath: String
     let imageDescription: String
@@ -139,6 +140,7 @@ private struct AppItemJSON: Codable {
             legalContentDirectory: legalContentDirectory,
             subtitle: subtitle,
             description: description,
+            preview: preview,
             nameOrigin: nameOrigin,
             imagePath: imagePath,
             imageDescription: imageDescription,

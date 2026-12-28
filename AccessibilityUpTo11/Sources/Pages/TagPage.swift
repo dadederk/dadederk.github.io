@@ -18,8 +18,7 @@ struct MyTagPage: TagPage {
                 if !tag.articles.isEmpty {
                     cardGrid {
                         ForEach(tag.articles) { article in
-                            ArticlePreview(for: article)
-                                .articlePreviewStyle(HomeArticlePreviewStyle())
+                            ArticleCard(article: article)
                                 .width(4)
                         }
                     }

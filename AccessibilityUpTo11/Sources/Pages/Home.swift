@@ -49,8 +49,7 @@ struct Home: StaticPage {
                 if !recentArticles.isEmpty {
                     cardGrid {
                         ForEach(recentArticles) { article in
-                            ArticlePreview(for: article)
-                                .articlePreviewStyle(HomeArticlePreviewStyle())
+                            ArticleCard(article: article, isSubsection: true)
                                 .width(4)
                         }
                     }
@@ -69,6 +68,7 @@ struct Home: StaticPage {
                 headingRow {
                     Text("Collaborations")
                         .font(.title2)
+                        .class("text-break")
                     Link("See All", target: "/about#publications")
                         .attribute("aria-label", "See All collaborations")
                         .font(.body)
@@ -149,10 +149,9 @@ struct Home: StaticPage {
                                 slug: app.slug,
                                 title: app.title,
                                 subtitle: app.subtitle,
-                                description: app.description,
+                                description: app.preview ?? app.description,
                                 nameOrigin: app.nameOrigin,
                                 imagePath: app.imagePath,
-                                imageDescription: app.imageDescription,
                                 platforms: app.platforms,
                                 actions: app.actions
                             )
@@ -162,37 +161,6 @@ struct Home: StaticPage {
                 }
             }
             .padding(.top, DesignTokens.Spacing.sectionVertical)
-        }
-    }
-}
-
-// Custom article preview style for Home page that limits description to ~8 lines
-struct HomeArticlePreviewStyle: @preconcurrency ArticlePreviewStyle {
-    @MainActor func body(content: Article) -> any HTML {
-        Card(imageName: content.image) {
-            Text(content.description)
-                .lineLimit(8)
-                .class("text-break")
-                .margin(.bottom, .none)
-        } header: {
-            Text {
-                Link(content)
-            }
-            .font(.title2)
-            .class("text-break")
-            .foregroundStyle(.body)
-        } footer: {
-            let tagLinks = content.tagLinks()
-            
-            if let tagLinks {
-                HStack(alignment: .center, spacing: 4) {
-                    ForEach(tagLinks) { link in
-                        link
-                    }
-                }
-                .style(.flexWrap, "wrap")
-                .margin(.top, -5)
-            }
         }
     }
 }

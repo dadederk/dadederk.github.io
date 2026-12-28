@@ -21,15 +21,14 @@ struct Blog: StaticPage {
                 .horizontalAlignment(.leading)
                 .padding(.bottom, DesignTokens.Spacing.introductionBottom)
             
-            // Blog posts list - grid layout with consistent ArticlePreview components
+            // Blog posts list - grid layout with the shared card layout
             Section {
                 let allArticles = articles.all.sorted(by: \.date, order: .reverse)
                 
                 if !allArticles.isEmpty {
                     cardGrid {
                         ForEach(allArticles) { article in
-                            ArticlePreview(for: article)
-                                .articlePreviewStyle(HomeArticlePreviewStyle())
+                            ArticleCard(article: article)
                                 .width(4)
                         }
                     }

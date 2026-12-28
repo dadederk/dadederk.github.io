@@ -15,11 +15,10 @@ struct RelatedArticlesSection: HTML {
                         .fontWeight(.bold)
                         .horizontalAlignment(.leading)
                     
-                    // Related articles grid using existing ArticlePreview components
-                    Grid(alignment: .topLeading) {
+                    // Related articles grid using the shared card grid
+                    cardGrid {
                         ForEach(relatedArticles) { article in
-                            ArticlePreview(for: article)
-                                .articlePreviewStyle(HomeArticlePreviewStyle())
+                            ArticleCard(article: article, isSubsection: true)
                                 .width(4)
                         }
                     }

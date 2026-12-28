@@ -5,23 +5,13 @@ struct OffTopicArticlePreview: HTML {
     let post: OffTopicPost
 
     var body: some HTML {
-        Card(imageName: post.image) {
-            Text(post.excerpt)
-                .lineLimit(8)
-                .class("text-break")
-                .margin(.bottom, .none)
-        } header: {
-            Text {
-                Link(post.title, target: post.path)
-            }
-            .font(.title3)
-            .class("text-break")
-            .foregroundStyle(.body)
-        }
+        ArticleCard(
+            path: post.path, image: post.image, title: post.title,
+            summary: post.preview ?? post.excerpt, isSubsection: true
+        )
     }
 }
 
-/// Fill short collections and keep larger collections at three previews per row.
 struct OffTopicGrid: HTML {
     let posts: [OffTopicPost]
 
@@ -29,7 +19,7 @@ struct OffTopicGrid: HTML {
         cardGrid {
             ForEach(posts) { post in
                 OffTopicArticlePreview(post: post)
-                    .width(posts.count == 1 ? 12 : posts.count == 2 ? 6 : 4)
+                    .width(4)
             }
         }
     }

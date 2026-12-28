@@ -1,4 +1,5 @@
 ---
+preview: Dani shares practical ways to check colour contrast, size touch targets and test mobile apps with VoiceOver and TalkBack.
 title: Best practices for building accessible mobile apps
 type: publication
 subtitle: ""

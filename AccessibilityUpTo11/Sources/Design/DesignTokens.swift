@@ -10,6 +10,7 @@ enum DesignTokens {
         static let introductionBottom = 8
         static let sectionHeadingBottom = 8
         static let sectionVertical = 16
+        static let cardInset = 16
         static let cardRowGap = 16
         static let headingGap = "0.5rem"
         static let actionGap = 12

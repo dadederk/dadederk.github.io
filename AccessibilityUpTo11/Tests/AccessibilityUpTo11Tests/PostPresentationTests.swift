@@ -58,3 +58,21 @@ final class PostPresentationTests: XCTestCase {
         XCTAssertNil(ReadingEstimate(html: "<p>&nbsp;</p>"))
     }
 }
+
+final class CardPreviewTests: XCTestCase {
+    @MainActor func testCardCopyDoesNotReplaceShareText() async throws {
+        let ai = try XCTUnwrap(OffTopicLoader.post(withSlug: "ai-software-engineering-job-market"))
+        let preview = try XCTUnwrap(ai.preview)
+        XCTAssertNotEqual(preview, ai.excerpt)
+        XCTAssertEqual(MetaBuilder.offTopic(ai).description, SiteMeta.bestDescription(ai.excerpt))
+        let tip = try XCTUnwrap(Days365Loader.loadPosts().first { $0.dayNumber == 233 })
+        XCTAssertNotEqual(try XCTUnwrap(tip.preview), tip.excerpt)
+    }
+
+    func testAppAndPublicationPreviewsKeepFullDescriptions() throws {
+        let app = try XCTUnwrap(AppsData.loadContent().apps.first { $0.slug == "xarra" })
+        XCTAssertLessThan(try XCTUnwrap(app.preview).count, app.description.count)
+        let publication = try XCTUnwrap(MoreContentData.loadContent().publications.first { $0.publisher == "Increment" })
+        XCTAssertLessThan(try XCTUnwrap(publication.preview).count, publication.description.count)
+    }
+}

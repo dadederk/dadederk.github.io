@@ -1,4 +1,5 @@
 ---
+preview: How do you build an accessibility culture at work? Dani shares small changes that made a difference on the teams he worked with.
 title: Fostering An Accessibility Culture
 type: publication
 subtitle: ""

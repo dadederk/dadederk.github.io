@@ -16,6 +16,7 @@ struct Days365Data: Identifiable {
     let image: String?
     let content: String
     let excerpt: String
+    let preview: String?
     let fileName: String
     let dayNumber: Int
     
@@ -126,6 +127,7 @@ struct Days365Loader {
         var categories: [String] = []
         var series: [String] = []
         var image: String?
+        var preview: String?
         
         let lines = frontmatter.components(separatedBy: .newlines)
         for line in lines {
@@ -152,6 +154,8 @@ struct Days365Loader {
                 categories = Self.parseArrayValue(value)
             case "series":
                 series = Self.parseArrayValue(value)
+            case "preview" where !value.isEmpty:
+                preview = value
             case "image":
                 image = value
             default:
@@ -184,6 +188,7 @@ struct Days365Loader {
             image: image,
             content: markdownContent,
             excerpt: excerpt,
+            preview: preview,
             fileName: fileName,
             dayNumber: dayNumber
         )

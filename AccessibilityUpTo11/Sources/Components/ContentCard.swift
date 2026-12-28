@@ -31,7 +31,7 @@ struct ContentCard: HTML {
         title = publication.title
         subtitle = publication.subtitle
         publisher = publication.publisher
-        description = publication.description
+        description = context == .preview ? (publication.preview ?? publication.description) : publication.description
         imagePath = publication.imagePath
         actions = publication.actions.map(ActionButton.init(action:))
         self.context = context
@@ -81,6 +81,6 @@ struct ContentCard: HTML {
                 }
             }
         }
-        .class("text-break")
+        .class("text-break", "content-card")
     }
 }

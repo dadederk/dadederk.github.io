@@ -25,6 +25,7 @@ struct AppItem: Identifiable, Codable {
     let legalContentDirectory: String?
     let subtitle: String
     let description: String
+    let preview: String?
     let nameOrigin: String
     let imagePath: String
     let imageDescription: String
@@ -53,6 +54,7 @@ struct AppItem: Identifiable, Codable {
         legalContentDirectory: String? = nil,
         subtitle: String,
         description: String,
+        preview: String? = nil,
         nameOrigin: String,
         imagePath: String,
         imageDescription: String,
@@ -80,6 +82,7 @@ struct AppItem: Identifiable, Codable {
         self.legalContentDirectory = legalContentDirectory
         self.subtitle = subtitle
         self.description = description
+        self.preview = preview
         self.nameOrigin = nameOrigin
         self.imagePath = imagePath
         self.imageDescription = imageDescription

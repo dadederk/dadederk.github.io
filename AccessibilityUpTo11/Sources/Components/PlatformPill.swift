@@ -37,7 +37,7 @@ struct PlatformPill: HTML {
                     .font(.xSmall)
                     .fontWeight(.semibold)
                     .foregroundStyle(.secondary)
-                    .padding(.horizontal, .rem(0.6))
+                    .padding(.horizontal, .rem(0.4))
                     .padding(.vertical, .rem(0.12))
                     .cornerRadius(999)
                     .style(.display, "inline-block")
@@ -57,7 +57,7 @@ struct PlatformPillRow: HTML {
     var appearance: PlatformPill.Appearance = .label
 
     @MainActor var body: some HTML {
-        HStack(alignment: .bottom, spacing: appearance == .badge ? 6 : 4) {
+        HStack(alignment: .bottom, spacing: 4) {
             ForEach(platforms) { platform in
                 PlatformPill(platform, appearance: appearance)
             }

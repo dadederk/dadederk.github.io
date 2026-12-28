@@ -46,7 +46,7 @@
 
 /* CSS fallback for immediate dark mode application */
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-bs-theme="accessibility-up-to11-light"]) {
         --bs-navbar-bg: var(--site-dark-panel);
         --bs-body-bg: var(--site-dark-canvas);
         --bs-card-bg: var(--site-charcoal);
@@ -56,53 +56,53 @@
         --platform-pill-border: #141414;
     }
 
-    .card {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .card {
         --bs-card-bg: var(--site-charcoal);
     }
 
-    .navbar {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .navbar {
         border-bottom-color: var(--site-cream) !important;
     }
 
-    .badge {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .badge {
         color: var(--site-dark-control-text) !important;
         background-color: var(--site-cream) !important;
     }
 
-    .btn-primary {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .btn-primary {
         color: var(--site-dark-control-text) !important;
         background-color: var(--site-cream) !important;
         border-color: var(--site-cream) !important;
     }
 
-    a {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) a {
         color: var(--site-cream) !important;
     }
 
-    .nav-link {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .nav-link {
         color: var(--site-cream) !important;
     }
 
     /* Fix navbar toggler (hamburger menu) for dark mode */
-    .navbar-toggler {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .navbar-toggler {
         border-color: var(--site-cream) !important;
     }
 
-    .navbar-toggler-icon {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .navbar-toggler-icon {
         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28249, 242, 232, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='m4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
     }
 
-    .sticky-bottom {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .sticky-bottom {
         background-color: var(--bs-secondary-bg) !important;
         border-top: 1px solid var(--site-cream) !important;
     }
 
-    .text-body-secondary {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) .text-body-secondary {
         color: var(--site-cream) !important;
     }
 
     /* Remove borders from app icons in Apps page */
-    body[data-current-page="/apps"] img {
+    :where(:root:not([data-bs-theme="accessibility-up-to11-light"])) body[data-current-page="/apps"] img {
         border: none !important;
     }
 
@@ -239,7 +239,7 @@ body > header {
 
 /* Ignite's column count depends on viewport width alone. Preserve readable
    card widths as the font grows, including the final item on a wrapped row. */
-.about-page .row > .col-md-4 {
+.about-page .row:not(.card-grid) > .col-md-4 {
     min-width: min(100%, 13rem);
     flex-grow: 1;
 }
@@ -404,6 +404,89 @@ picture.responsive-picture > img {
 
 .row > .align-self-start > .card {
     height: 100%;
+}
+
+/* Ignite emits an inline LinkGroup. Keep the whole illustrated heading clickable
+   and underlined, without covering selectable summaries or independent tags. */
+.article-card-link {
+    display: block !important;
+    color: inherit;
+    text-decoration: none;
+    border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+}
+.article-card-title { text-decoration: underline; }
+.article-card-link:hover .article-card-title,
+.app-card .stretched-link:hover { text-decoration-thickness: .14em; }
+.article-card-link .card-header { border-radius: 0; }
+.article-card-link .responsive-picture { width: 100%; }
+
+/* Limit Bootstrap's stretched app link to the header, clear of the action row. */
+.app-card > .card-header {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Use the existing header inset so the rule separates the subtitle from
+   its title without adding another full-width card edge. */
+.content-card > .card-header > :is(h2, h3) + p {
+    border-top: 1px solid var(--bs-border-color);
+    padding-top: var(--bs-card-cap-padding-y);
+}
+.article-card-link:focus-visible,
+.app-card .stretched-link:focus-visible::after {
+    outline: 3px solid var(--bs-body-color);
+    outline-offset: -3px;
+}
+
+/* Ignite Grid supplies Bootstrap columns. Subgrid shares the artwork, title,
+   detail, body and footer tracks within each visual row only. Leave unrelated
+   grids and single-column layouts on the original Bootstrap fallback. */
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 48em) {
+        .card-grid:has(> div > :is(.article-card, .content-card, .app-card)) {
+            display: grid;
+            grid-template-columns: repeat(var(--card-columns, 2), minmax(0, 1fr));
+            column-gap: var(--bs-gutter-x);
+            margin-inline: 0;
+        }
+        .card-grid:has(> .col-md-12) { --card-columns: 1; }
+        @media (min-width: 62em) {
+            .card-grid:has(> .col-md-4) { --card-columns: 3; }
+        }
+        .card-grid > div:has(> :is(.article-card, .content-card, .app-card)),
+        .card-grid :is(.article-card, .content-card, .app-card) {
+            display: grid;
+            grid-template-rows: subgrid;
+            grid-row: span 5;
+            row-gap: 0;
+            min-width: 0;
+            width: auto;
+            padding-inline: 0;
+        }
+        /* Text-only tips should start at the top even beside an illustrated tip.
+           Bootstrap's flex body fills the difference and keeps the footer down. */
+        .card-grid .article-card:not(:has(img)) { display: flex; }
+        .article-card:has(img) > .article-card-link {
+            display: grid !important;
+            grid-template-rows: subgrid;
+            grid-row: 1 / 4;
+        }
+        .article-card-link > .card-header { grid-row: 2 / 4; }
+        .content-card > .card-header {
+            display: grid;
+            grid-template-rows: subgrid;
+            grid-row: 2 / 4;
+        }
+        .app-card > .card-header {
+            grid-row: 1 / 4;
+            grid-template-rows: subgrid;
+        }
+        .app-card > .card-header > .hstack { grid-row: 2 / 4; }
+        .card-grid :is(.article-card, .content-card, .app-card) > .card-body { grid-row: 4; }
+        .card-grid :is(.article-card, .content-card, .app-card) > .card-footer { grid-row: 5; }
+    }
 }
 
 /* Press media tiles are bordered stacks, not Bootstrap cards. */
