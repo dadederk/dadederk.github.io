@@ -92,6 +92,8 @@ Talked about both apps with Shaun Preece on the great [Double Tap podcast](https
 
 Published two lengthy blog posts. [One about developing accessible iOS games](https://accessibilityupto11.com/post/2026-02-22-01/). [Another about the little accessibility stories behind Xarra](https://accessibilityupto11.com/post/2026-09-24-01/). Both made it into iOS Dev Weekly ([#745](https://iosdevweekly.com/issues/745/) and [#770](https://iosdevweekly.com/issues/770/))! The games post also appeared in [SwiftLee Weekly](https://newsletter.avanderlee.com/posts/swiftlee-weekly-issue-315), [A11y Weekly](https://a11yweekly.com/issue/500/) and [Create with Swift](https://www.createwithswift.com/weekly-newsletter-issue-96/).
 
+Created an [iOS Accessibility Agent Skill](https://github.com/dadederk/iOS-Accessibility-Agent-Skill). Because coding agents should know a thing or two about accessibility too!
+
 Got featured as Indie App of the Week in the Create with Swift newsletter. Twice! [RetroRapid in issue 96](https://www.createwithswift.com/weekly-newsletter-issue-96/). [Xarra in issue 101](https://www.createwithswift.com/weekly-newsletter-issue-101/).
 
 Started [Sponsored by Indies](https://sponsored.byindies.com/)! Bringing indie developers and conferences together so we can support each other.
