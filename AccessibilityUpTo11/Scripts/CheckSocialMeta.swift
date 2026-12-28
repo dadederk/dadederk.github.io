@@ -693,10 +693,10 @@ func pageChecks() -> [PageCheck] {
             maxDescriptionLength: nil
         ),
         PageCheck(
-            label: "Off Topic post has article metadata",
+            label: "AI job market post uses its robot sketch",
             relativePath: "off-topic/ai-software-engineering-job-market/index.html",
-            expectsFallbackImage: true,
-            expectedImageSubstring: nil,
+            expectsFallbackImage: false,
+            expectedImageSubstring: "RobotAtWork.png",
             expectedDescriptionSubstring: "both ways when they talk about AI",
             expectedTitleSubstring: "Impact of AI",
             expectedJSONLDHeadlineSubstring: nil,

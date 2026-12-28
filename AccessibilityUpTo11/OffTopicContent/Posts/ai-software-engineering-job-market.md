@@ -5,6 +5,8 @@ date: 2025-05-09 20:02
 tags: AI, Software Engineering
 ---
 
+![Black-and-white sketch of a wide-eyed robot with a triangular nose and clenched teeth peering over a laptop with an Apple logo.](/Images/Posts/off-topic-ai-software-engineering-job-market/RobotAtWork.png)
+
 Some people want to have it both ways when they talk about AI.
 
 It’s often said that big technological breakthroughs make some jobs disposable but create new opportunities too, that many of today’s jobs didn’t even exist 10 years ago. Reports like the [World Economic Forum’s Future of Jobs Report 2025](https://www.weforum.org/publications/the-future-of-jobs-report-2025/digest/) reinforce this idea, highlighting how technological change reshapes demand for skills and roles.
