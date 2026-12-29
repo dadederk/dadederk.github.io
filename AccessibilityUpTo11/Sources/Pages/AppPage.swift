@@ -283,6 +283,7 @@ struct UniversalAppPage: StaticPage {
                             .style(.width, "100%")
                         }
                     }
+                    .style(.width, "100%")
                 }
 
                 if let communityOffer = app.communityOffer {
