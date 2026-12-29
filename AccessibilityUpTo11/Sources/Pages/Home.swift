@@ -48,21 +48,6 @@ struct Home: StaticPage {
             }
             
             Divider()
-            
-            Section {
-                Text("Where to start")
-                    .font(.title2)
-                List {
-                    Link("24 common iOS accessibility issues and how to fix them", target: "/post/2024-12-06-01")
-                    Link("How to test your app’s accessibility", target: "/post/2020-08-11-01")
-                    Link("VoiceOver tips for iOS developers", target: "/365-days-ios-accessibility/tag/voiceover")
-                    Link("Building accessible views in SwiftUI", target: "/365-days-ios-accessibility/tag/swiftui")
-                }
-                .margin(.bottom, .none)
-            }
-            .padding(.vertical, DesignTokens.Spacing.sectionVertical)
-
-            Divider()
 
             // Recent Collaborations section (3 most recent from More Content)
             Section {
