@@ -190,13 +190,21 @@ struct UniversalAppPage: StaticPage {
                     PillLink(title: "Support & Contact", target: "#support-contact")
                 }
 
-                if !app.featuredIn.isEmpty {
+                let coverage = FeaturedContentSplit.split(
+                    mentions: app.featuredIn,
+                    quotes: app.featuredQuote.map {
+                        [FeaturedQuoteItem(
+                            text: $0,
+                            sourceTitle: app.featuredQuoteSourceTitle,
+                            sourceTarget: app.featuredQuoteSourceTarget
+                        )]
+                    } ?? []
+                )
+                if !coverage.primary.isEmpty {
                     FeaturedInBox(
                         title: app.slug == "xarra" ? "Awards & coverage" : "Featured in",
-                        mentions: app.featuredIn,
-                        quote: app.featuredQuote,
-                        quoteSourceTitle: app.featuredQuoteSourceTitle,
-                        quoteSourceTarget: app.featuredQuoteSourceTarget,
+                        mentions: coverage.primary.mentions,
+                        quotes: coverage.primary.quotes,
                         trailingImage: app.slug == "xarra" ? XarraRecognition.bannerImage : nil
                     )
                     .style(.width, "100%")
@@ -316,6 +324,15 @@ struct UniversalAppPage: StaticPage {
                     }
                 }
                 .id("support-contact")
+
+                if !coverage.additional.isEmpty {
+                    FeaturedInBox(
+                        title: FeaturedContentSplit.additionalHeading,
+                        mentions: coverage.additional.mentions,
+                        quotes: coverage.additional.quotes
+                    )
+                    .style(.width, "100%")
+                }
             } else {
                 Text(pageType.notFoundMessage)
                     .font(.title2)
