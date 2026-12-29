@@ -49,7 +49,7 @@ struct Home: StaticPage {
             
             Divider()
 
-            // Recent Collaborations section (3 most recent from More Content)
+            // Featured collaborations
             Section {
                 headingRow {
                     Text("Collaborations")
@@ -60,7 +60,6 @@ struct Home: StaticPage {
                         .font(.body)
                 }
                 
-                // Get the 3 most recent content items (already sorted by date)
                 let allContentItems = MarkdownContentLoader.loadAllContentItems()
                     .prefix(3)
                 

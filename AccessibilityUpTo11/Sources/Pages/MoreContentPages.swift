@@ -4,7 +4,7 @@ import Ignite
 struct PublicationsPage: StaticPage {
     var title = "Publications"
     var path = "/about/publications"
-    var description = "Books and articles by Dani Devesa Derksen-Staats on building accessible iOS apps."
+    var description = "Books, articles and newsletters by Dani Devesa Derksen-Staats on building accessible iOS apps."
     var image: URL? { SiteMeta.imageURL("/Images/Site/Global/dani.jpg") }
 
     @MainActor var body: some HTML {
@@ -49,9 +49,10 @@ struct TalksPage: StaticPage {
 }
 
 struct PodcastsPage: StaticPage {
-    var title = "Podcasts"
+    nonisolated static let heading = "Podcasts & Interviews"
+    var title = PodcastsPage.heading
     var path = "/about/podcasts"
-    var description = "Podcast conversations with Dani Devesa Derksen-Staats about accessible iOS development."
+    var description = "Podcast episodes and interviews with Dani Devesa Derksen-Staats about accessibility and developing apps for Apple platforms."
     var image: URL? { SiteMeta.imageURL("/Images/Site/Global/dani.jpg") }
 
     @MainActor var body: some HTML {
@@ -145,7 +146,7 @@ private struct MoreContentCatalog<Content: HTML>: HTML {
             .padding(.bottom)
 
             Text(heading)
-                .pageHeading()
+                .pageHeading(breakLongWords: true)
 
             Text(intro)
                 .font(.body)

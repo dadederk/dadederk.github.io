@@ -58,6 +58,19 @@ provided. Without it, they use the existing excerpt or description. The
 separate Off Topic `excerpt` still controls the social summary, and publication,
 talk and podcast archives keep the full description.
 
+For an older appearance that should follow the existing cards, add
+`appendToArchive: true` to its `MoreContentData` front matter. Home and About
+show regular entries first. Both groups sort by date, newest first. Use
+`type: podcast` for interviews, including videos published in newsletters.
+To swap a temporary cover for custom artwork, update `imagePath` and
+`imageDescription` in the same file.
+
+The archive uses the [CodeNewbie podcast cover](https://pbcdn1.podbean.com/imglogo/dir-logo/218644/218644.png),
+[Appt social card](https://appt.org/en/img/social-card.png) and
+[axe-con 2024 artwork](https://www.deque.com/wp-content/uploads/2024/02/2024-axe-wrap-blog-1.png)
+to identify the corresponding show, publisher and event. These belong to their
+respective owners and are excluded from the site's content licence.
+
 ## Content License
 
 All blog posts, articles, and written content in this repository represent my personal views and experiences and are licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.

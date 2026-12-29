@@ -26,5 +26,13 @@ struct MoreContentData {
         let imageDescription: String?
         let actions: [[String: String]]?
         let date: Date
+        let appendToArchive: Bool
+
+        // Backfilled appearances should keep their dates without displacing featured work.
+        static func displayOrder(_ lhs: Self, _ rhs: Self) -> Bool {
+            if lhs.appendToArchive != rhs.appendToArchive { return !lhs.appendToArchive }
+            if lhs.date != rhs.date { return lhs.date > rhs.date }
+            return lhs.title < rhs.title
+        }
     }
 }

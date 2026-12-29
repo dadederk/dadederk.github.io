@@ -446,9 +446,21 @@ picture.responsive-picture > img {
 }
 
 .article-card-link:hover .article-card-title,
-.app-card .stretched-link:hover { text-decoration-thickness: .14em; }
+:is(.app-card, .press-card) .stretched-link:hover { text-decoration-thickness: .14em; }
 .article-card-link .card-header { border-radius: 0; }
 .article-card-link .responsive-picture { width: 100%; }
+
+/* Keep the outlet and date aligned when neighbouring headlines wrap. */
+.press-card > .card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* The stretched link draws one focus ring around the entire press card. */
+.press-card .stretched-link:focus-visible { outline: none; }
+.press-card .stretched-link:focus-visible::after {
+    border-radius: var(--bs-card-inner-border-radius);
+}
 
 /* Limit Bootstrap's stretched app link to the header, clear of the action row. */
 .app-card > .card-header {
@@ -458,6 +470,13 @@ picture.responsive-picture > img {
     grid-template-columns: minmax(0, 1fr);
 }
 
+/* The axe-con wordmark occupies the left side of the official event banner. */
+.content-card img.card-img-top[src$="/AxeCon2024.png"] {
+    aspect-ratio: 1024 / 715;
+    object-fit: cover;
+    object-position: left;
+}
+
 /* Use the existing header inset so the rule separates the subtitle from
    its title without adding another full-width card edge. */
 .content-card > .card-header > :is(h2, h3) + p {
@@ -465,7 +484,7 @@ picture.responsive-picture > img {
     padding-top: var(--bs-card-cap-padding-y);
 }
 .article-card-link:focus-visible,
-.app-card .stretched-link:focus-visible::after {
+:is(.app-card, .press-card) .stretched-link:focus-visible::after {
     outline: 3px solid var(--bs-body-color);
     outline-offset: -3px;
 }
@@ -504,6 +523,15 @@ picture.responsive-picture > img {
             grid-row: 1 / 4;
         }
         .article-card-link > .card-header { grid-row: 2 / 4; }
+        /* Centre wide logos beside square covers. Optimisation wraps raster
+           images in a picture, while SVGs remain direct children. */
+        .content-card > :is(img.card-img-top, picture.responsive-picture) {
+            align-self: stretch;
+            align-content: center;
+            object-fit: contain;
+            background-color: var(--site-paper);
+            border-radius: var(--bs-card-inner-border-radius) var(--bs-card-inner-border-radius) 0 0;
+        }
         .content-card > .card-header {
             display: grid;
             grid-template-rows: subgrid;

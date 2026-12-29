@@ -3,7 +3,7 @@ import Ignite
 
 struct About: StaticPage {
     var title = "About Dani Devesa Derksen-Staats"
-    var description = "Meet Dani Devesa Derksen-Staats and explore Sponsored by Indies, Off Topic writing, publications, talks, and podcasts."
+    var description = "Meet Dani Devesa Derksen-Staats and explore his projects, writing, talks, podcasts, interviews and press coverage."
     var image: URL? { SiteMeta.imageURL("/Images/Site/Global/dani.jpg") }
 
     // These fragments are public links. Keep them independent of the visible headings.
@@ -11,6 +11,7 @@ struct About: StaticPage {
         case indies = "community-projects"
         case offTopic = "off-topic"
         case publications, talks, podcasts
+        case press = "in-the-press"
 
         var title: String {
             switch self {
@@ -18,7 +19,8 @@ struct About: StaticPage {
             case .offTopic: "Off Topic"
             case .publications: "Publications"
             case .talks: "Talks"
-            case .podcasts: "Podcasts"
+            case .podcasts: PodcastsPage.heading
+            case .press: "In the Press"
             }
         }
     }
@@ -93,6 +95,13 @@ struct About: StaticPage {
                 || data.podcasts.contains { $0.preview != nil }
             sectionHeading(topic, seeAll: hasMore ? "/about/podcasts" : nil)
             previewGrid(data.podcasts) { ContentCard(podcast: $0) }
+        case .press:
+            sectionHeading(topic, seeAll: nil)
+            cardGrid {
+                ForEach(PressArticle.coverage) { article in
+                    PressCard(article: article).width(4)
+                }
+            }
         }
     }
 

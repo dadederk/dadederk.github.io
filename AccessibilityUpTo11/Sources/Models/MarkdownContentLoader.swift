@@ -23,7 +23,7 @@ struct MarkdownContentLoader {
         let talks = loadContent(from: contentURL, type: "talk")
         let podcasts = loadContent(from: contentURL, type: "podcast")
         
-        return (publications + talks + podcasts).sorted { $0.date > $1.date }
+        return (publications + talks + podcasts).sorted(by: MoreContentData.ContentItem.displayOrder)
     }
     
     private static func loadPublications() -> [PublicationItem] {
@@ -130,7 +130,7 @@ struct MarkdownContentLoader {
                 }
             }
             
-            return contentItems.sorted { $0.date > $1.date }
+            return contentItems.sorted(by: MoreContentData.ContentItem.displayOrder)
         } catch {
             print("Error loading content from \(contentURL): \(error)")
             return []
@@ -187,7 +187,8 @@ struct MarkdownContentLoader {
             imagePath: metadata["imagePath"] as? String,
             imageDescription: metadata["imageDescription"] as? String,
             actions: actionsSection,
-            date: date
+            date: date,
+            appendToArchive: metadata["appendToArchive"] as? String == "true"
         )
     }
     
