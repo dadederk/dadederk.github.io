@@ -340,6 +340,7 @@ struct UniversalAppPage: StaticPage {
                     .padding(.vertical)
             }
         }
+        .attribute("data-app", appIdentifier)
         .padding(.top, 24)
     }
     

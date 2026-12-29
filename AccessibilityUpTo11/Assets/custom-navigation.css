@@ -567,12 +567,16 @@ picture.responsive-picture > img {
     display: block;
 }
 
+[data-app="xarra"] .featured-banner {
+    --featured-artwork-width: 17rem;
+}
+
 /* Keep recognition artwork at the trailing edge of its banner. Individual
    monochrome images opt into dark-theme inversion. */
 .featured-banner > picture.responsive-picture,
 .featured-banner > img.featured-banner-image {
-    flex: 0 1 22.5rem;
-    width: min(100%, 22.5rem);
+    flex: 0 1 auto;
+    width: var(--featured-artwork-width, 22.5rem);
     max-width: 100%;
     height: auto;
     margin-inline: auto;
