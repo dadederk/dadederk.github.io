@@ -1,7 +1,7 @@
 import Ignite
 
 /// The title names the single link for the artwork and heading. Tags stay independent.
-struct ArticleCard: HTML {
+struct ArticleCard<TagContent: InlineElement>: HTML {
     let path: String
     let image: String?
     var imageOpacity: Double = 1
@@ -9,7 +9,7 @@ struct ArticleCard: HTML {
     var seriesLabel: String? = nil
     let summary: String
     var lineLimit: Int? = nil
-    var tags: [Link] = []
+    let tags: [TagContent]
     var isSubsection = false
 
     @MainActor var body: some HTML {
@@ -45,10 +45,7 @@ struct ArticleCard: HTML {
 
             if !tags.isEmpty {
                 Section {
-                    HStack(alignment: .center, spacing: 4) {
-                        ForEach(tags) { link in link }
-                    }
-                    .style(.flexWrap, "wrap")
+                    postTagRow(tags, spacing: 4)
                 }
                 .class("card-footer")
             }
@@ -59,7 +56,7 @@ struct ArticleCard: HTML {
 
 // Keep the card directly inside Ignite's grid column. ArticlePreview adds an
 // intervening div that prevents the header and footer from sharing row tracks.
-extension ArticleCard {
+extension ArticleCard where TagContent == Link {
     @MainActor init(article: Article, isSubsection: Bool = false) {
         let preview = article.metadata["preview"] as? String
         self.init(

@@ -1,6 +1,15 @@
 import Foundation
 import Ignite
 
+@MainActor
+func postTagRow<TagContent: InlineElement>(_ tags: [TagContent], spacing: Int) -> some HTML {
+    HStack(spacing: spacing) {
+        ForEach(tags) { tag in tag }
+    }
+    .class("post-tags")
+    .style(.flexWrap, "wrap")
+}
+
 struct PostHeader<TagContent: InlineElement>: HTML {
     let title: String
     let date: Date
@@ -27,12 +36,7 @@ struct PostHeader<TagContent: InlineElement>: HTML {
                 .foregroundStyle(.secondary)
 
             if !tags.isEmpty {
-                HStack(spacing: 8) {
-                    ForEach(tags) { tag in
-                        tag
-                    }
-                }
-                .style(.flexWrap, "wrap")
+                postTagRow(tags, spacing: 8)
             }
 
             if author?.isEmpty == false || readingEstimate != nil {

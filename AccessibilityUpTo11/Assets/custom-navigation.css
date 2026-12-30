@@ -147,7 +147,7 @@ a[rel~="tag"]:focus-visible {
     outline-offset: 2px;
 }
 
-a[rel~="tag"] .badge {
+:is(.post-tags, a[rel~="tag"]) .badge {
     --bs-badge-font-size: 0.875em;
     --bs-badge-font-weight: 600;
     --bs-badge-padding-y: 0.25em;

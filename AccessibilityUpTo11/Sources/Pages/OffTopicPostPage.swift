@@ -59,7 +59,7 @@ struct OffTopicPostPage: StaticPage {
                 title: post.title,
                 date: post.date,
                 author: post.author,
-                tags: post.tags.map { Badge($0).role(.primary) },
+                tags: post.tagBadges,
                 readingEstimate: ReadingEstimate(markdown: post.content)
             )
 
