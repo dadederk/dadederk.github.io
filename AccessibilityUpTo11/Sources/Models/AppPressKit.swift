@@ -90,7 +90,7 @@ struct AppPressDeveloper {
     let linksTitle: String
     let links: [AppPressAction]
     let contactTitle: String
-    let photo: AppPressPhoto?
+    let photos: [AppPressPhoto]
 }
 
 struct AppPressPhoto {

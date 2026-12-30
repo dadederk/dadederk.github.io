@@ -120,18 +120,27 @@ extension AppPressKit {
                 AppPressAction(title: "Watch the Double Tap interview", target: "https://www.youtube.com/watch?v=3JMD70vf2yY")
             ],
             contactTitle: "Press contact",
-            photo: AppPressPhoto(
-                path: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge.jpg",
-                fullResolutionPath: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge-full-resolution.jpg",
-                filename: "dani-with-xarra-hammersmith-bridge-full-resolution.jpg",
-                alt: "Dani smiling while holding an iPhone showing Xarra, with Hammersmith Bridge behind him.",
-                caption: "Dani with Xarra near Hammersmith Bridge, London."
-            )
+            photos: [
+                AppPressPhoto(
+                    path: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge.jpg",
+                    fullResolutionPath: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge-full-resolution.jpg",
+                    filename: "dani-with-xarra-hammersmith-bridge-full-resolution.jpg",
+                    alt: "Dani smiling while holding an iPhone showing Xarra, with Hammersmith Bridge behind him.",
+                    caption: "Dani with Xarra near Hammersmith Bridge, London."
+                ),
+                AppPressPhoto(
+                    path: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-gaady-san-francisco.jpg",
+                    fullResolutionPath: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-gaady-san-francisco-full-resolution.jpg",
+                    filename: "dani-with-xarra-gaady-san-francisco-full-resolution.jpg",
+                    alt: "Dani smiles and holds up Xarra’s glass Gaady trophy with the Golden Gate Bridge behind him.",
+                    caption: "Dani with Xarra’s 2026 Gaady Award in San Francisco."
+                )
+            ]
         ),
         additionalMediaSections: [
             AppPressMediaSection(
                 title: "Product photos",
-                intro: [AppPressParagraph("Photographs by Dani Devesa Derksen-Staats on the Thames Path in Hammersmith, London.")],
+                intro: [],
                 root: "/Images/Site/Apps/Xarra/Press/",
                 kind: "photo",
                 items: [
@@ -169,7 +178,9 @@ extension AppPressKit {
                 AppPressParagraph(fragments: [
                     .text("En 2026, Xarra fue una de las cinco ganadoras de los "),
                     .link(title: "Premios Gaady", target: "https://gaad.foundation/what-we-do/gaadys/winners/xarra"),
-                    .text(" de la GAAD Foundation.")
+                    .text(" de la GAAD Foundation. En una "),
+                    .link(title: "entrevista con Jávea.com", target: PressArticle.xarraGaadyInterview.url),
+                    .text(", Dani cuenta cómo fue recoger el premio en San Francisco y qué ha supuesto para Xarra.")
                 ], language: "es"),
                 AppPressParagraph(fragments: [
                     .text("Para entrevistas o materiales de prensa: "),

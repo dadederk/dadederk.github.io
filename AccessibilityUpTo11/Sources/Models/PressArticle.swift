@@ -4,13 +4,15 @@ struct PressArticle {
     let date: String
     let url: String
 
+    static let xarraGaadyInterview = PressArticle(
+        title: "De Xàbia a San Francisco: el premio que impulsa a Dani Devesa a seguir eliminando barreras tecnológicas",
+        outlet: "Jávea.com",
+        date: "19 December 2026",
+        url: "https://www.javea.com/de-xabia-a-san-francisco-el-premio-que-impulsa-a-dani-devesa-a-seguir-eliminando-barreras-tecnologicas/"
+    )
+
     static let coverage = [
-        PressArticle(
-            title: "De Xàbia a San Francisco: el premio que impulsa a Dani Devesa a seguir eliminando barreras tecnológicas",
-            outlet: "Jávea.com",
-            date: "19 December 2026",
-            url: "https://www.javea.com/de-xabia-a-san-francisco-el-premio-que-impulsa-a-dani-devesa-a-seguir-eliminando-barreras-tecnologicas/"
-        ),
+        xarraGaadyInterview,
         PressArticle(
             title: "Dani Devesa, el talento de Xàbia que ha llevado ‘Xarra’ hasta los premios Gaadys",
             outlet: "Jávea.com",

@@ -108,7 +108,7 @@ extension AppPressKit {
                 AppPressAction(title: "Watch the Double Tap interview", target: "https://www.youtube.com/watch?v=3JMD70vf2yY")
             ],
             contactTitle: "Press contact",
-            photo: nil
+            photos: []
         ),
         additionalMediaSections: [
             AppPressMediaSection(

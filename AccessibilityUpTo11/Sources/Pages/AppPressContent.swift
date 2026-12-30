@@ -14,7 +14,7 @@ struct AppPressContent: HTML {
                     .font(.title2)
                     .fontWeight(.bold)
 
-                Grid(alignment: .topLeading, spacing: 24) {
+                Grid(alignment: .topLeading, spacing: 0) {
                     ForEach(kit.facts) { fact in
                         factItem(fact)
                             .width(6)
@@ -182,28 +182,32 @@ struct AppPressContent: HTML {
                 .font(.title2)
                 .fontWeight(.bold)
 
-            if let photo = developer.photo {
-                Grid(alignment: .topLeading, spacing: 24) {
-                    developerCopy(developer)
-                        .width(7)
-                    developerPhoto(photo)
-                        .width(5)
+            Grid(alignment: .topLeading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 14) {
+                    ForEach(developer.bio) { content in
+                        paragraph(content)
+                    }
                 }
-                .frame(width: .percent(100%))
-            } else {
-                developerCopy(developer)
+                .width(developer.photos.isEmpty ? 12 : 6)
+
+                developerLinks(developer)
+                    .width(developer.photos.isEmpty ? 12 : 6)
+
+                ForEach(developer.photos) { photo in
+                    developerPhoto(photo)
+                        .width(6)
+                }
             }
+            .frame(width: .percent(100%))
         }
     }
 
-    @MainActor private func developerCopy(_ developer: AppPressDeveloper) -> some HTML {
-        VStack(alignment: .leading, spacing: 14) {
-            ForEach(developer.bio) { content in
-                paragraph(content)
-            }
-
+    @MainActor private func developerLinks(_ developer: AppPressDeveloper) -> some HTML {
+        VStack(alignment: .leading, spacing: 8) {
             if !developer.links.isEmpty {
-                subsectionTitle(developer.linksTitle)
+                Text(developer.linksTitle)
+                    .font(.title3)
+                    .fontWeight(.semibold)
                 List {
                     ForEach(developer.links) { link in
                         ListItem {
@@ -215,18 +219,25 @@ struct AppPressContent: HTML {
 
             subsectionTitle(developer.contactTitle)
             Link("Dani Devesa Derksen-Staats: \(app.contactEmail)", target: "mailto:\(app.contactEmail)")
+                .style(.overflowWrap, "anywhere")
         }
     }
 
     @MainActor private func developerPhoto(_ photo: AppPressPhoto) -> some HTML {
         VStack(alignment: .leading, spacing: 6) {
-            Image(photo.path, description: photo.alt)
-                .resizable()
-                .frame(maxWidth: .percent(100%))
-                .cornerRadius(6)
+            Section {
+                Image(photo.path, description: photo.alt)
+                    .resizable()
+                    .class("object-fit-cover")
+                    // Keep the award in the portrait preview. Downloads retain the full frame.
+                    .style(.objectPosition, "50% 65%")
+                    .cornerRadius(6)
+            }
+            .aspectRatio(.r4x3)
             Text(photo.caption)
                 .foregroundStyle(.secondary)
             Link("Download full-resolution photo", target: photo.fullResolutionPath)
+                .attribute("aria-label", "Download full-resolution photo: \(photo.caption)")
                 .attribute("download", photo.filename)
         }
     }

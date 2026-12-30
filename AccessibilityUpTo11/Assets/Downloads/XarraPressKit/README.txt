@@ -43,8 +43,13 @@ of Xarra. The files are named by platform and subject. Icons are provided
 as 1024, 512, and 256 pixel PNGs. The app icon was designed by illustrator
 Raúl Gil: https://raul-gil.com/
 
-Four full-resolution, 6000 x 4000 pixel photographs show Xarra on iPhone.
-They were taken by Dani along the Thames Path in Hammersmith, London:
+Developer photos
+- dani-with-xarra-hammersmith-bridge-full-resolution.jpg
+  Dani with Xarra near Hammersmith Bridge, London (6000 x 4000 pixels).
+- dani-with-xarra-gaady-san-francisco-full-resolution.jpg
+  Dani with Xarra’s 2026 Gaady Award in San Francisco (4284 x 5712 pixels).
+
+Product photos (6000 x 4000 pixels)
 - xarra-thames-path-close-up.jpg: Xarra's reader beside the River Thames.
 - xarra-thames-path-airpods.jpg: Xarra and an AirPods case.
 - xarra-thames-path-dark-mode.jpg: Xarra's reader in Dark Mode.

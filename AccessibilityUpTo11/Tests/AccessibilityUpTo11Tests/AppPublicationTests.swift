@@ -63,6 +63,20 @@ final class AppPublicationTests: XCTestCase {
         XCTAssertTrue(offer.actionTarget.hasPrefix("mailto:hello@accessibilityUpTo11.com"))
     }
 
+    func testXarraPressArchiveIncludesOriginalsWithUniqueFilenames() throws {
+        let paths = XarraPressKitPublisher.files
+        let names = paths.map { URL(fileURLWithPath: $0).lastPathComponent }
+        XCTAssertEqual(Set(names).count, paths.count)
+        XCTAssertTrue(names.contains("README.txt"))
+        for photo in try XCTUnwrap(AppPressKit.xarra.developer).photos {
+            XCTAssertTrue(paths.contains(photo.fullResolutionPath))
+            XCTAssertFalse(paths.contains(photo.path))
+        }
+        for path in paths {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: "Assets" + path), path)
+        }
+    }
+
     @MainActor func testConfiguredAppsPublishPressPagesWithPressMetadata() throws {
         let pressPages = AccessibilityUpTo11Site().staticPages
             .compactMap { $0 as? UniversalAppPage }
@@ -86,13 +100,23 @@ final class AppPublicationTests: XCTestCase {
 
         let retroRapidKit = try XCTUnwrap(AppPressKits.kit(for: "retrorapid"))
         XCTAssertNil(retroRapidKit.demoVideo)
-        XCTAssertNil(retroRapidKit.developer?.photo)
+        XCTAssertTrue(try XCTUnwrap(retroRapidKit.developer).photos.isEmpty)
         XCTAssertEqual(retroRapidKit.screenshots?.items.count, 9)
         XCTAssertEqual(retroRapidKit.recognitionTitle, "Coverage")
         XCTAssertEqual(retroRapidKit.additionalMediaSections.count, 1)
         XCTAssertEqual(retroRapidKit.additionalMediaSections.first?.items.count, 2)
         XCTAssertTrue(retroRapidKit.facts.contains { $0.label == "Giving back" })
         XCTAssertFalse(retroRapidKit.facts.contains { $0.label == "Free play" })
+
+        let photos = try XCTUnwrap(AppPressKit.xarra.developer).photos
+        XCTAssertEqual(Set(photos.map(\.filename)).count, 2)
+        for photo in photos {
+            XCTAssertFalse(photo.alt.isEmpty)
+            XCTAssertTrue(photo.fullResolutionPath.hasSuffix("/" + photo.filename))
+            for path in [photo.path, photo.fullResolutionPath] {
+                XCTAssertTrue(FileManager.default.fileExists(atPath: "Assets" + path), path)
+            }
+        }
 
         let award = try XCTUnwrap(
             xarra.featuredIn.first {

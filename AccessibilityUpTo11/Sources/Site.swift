@@ -12,6 +12,7 @@ struct AccessibilityUpTo11Website {
                 BuildLogger.step(.build, "publishing Ignite site")
                 try await site.publish(sourceDirectory: projectDirectory, buildDirectory: buildDirectory)
                 BuildLogger.success(.build, "Ignite pages generated")
+                try XarraPressKitPublisher.publish(in: buildDirectory)
 
                 // Generate responsive image derivatives and rewrite image markup before
                 // the remaining publishers validate or deploy the generated HTML.

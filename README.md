@@ -27,7 +27,7 @@ While this is my personal blog, the repository is public to:
 
 ## Getting Started
 
-From the repository root, with Swift, ImageMagick and WebP tools installed, run
+From the repository root, with Swift, ImageMagick, WebP tools and `zip` installed, run
 
 ```bash
 cd AccessibilityUpTo11
@@ -36,6 +36,8 @@ swift run --force-resolved-versions AccessibilityUpTo11 build
 ```
 
 With the Ignite CLI installed, use `ignite run --preview` from the package directory for local preview. See [development checks](AccessibilityUpTo11/DEVELOPMENT_RULES.md) for visual and feed verification.
+
+The site build creates `Build/Downloads/xarra-press-kit.zip` from the press page’s original media, the extra close-up and `Assets/Downloads/XarraPressKit/README.txt`. Update the source files when changing the kit.
 
 ### Rebuilding during preview
 
