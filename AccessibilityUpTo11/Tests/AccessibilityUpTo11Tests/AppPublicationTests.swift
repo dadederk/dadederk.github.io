@@ -123,7 +123,7 @@ final class AppPublicationTests: XCTestCase {
                 $0.target == "https://gaad.foundation/what-we-do/gaadys/winners/xarra"
             }
         )
-        XCTAssertEqual(award.title, "One of five 2026 Gaady Award winners — GAAD Foundation")
+        XCTAssertEqual(award.title, "One of five 2026 Gaady Award winners (GAAD Foundation)")
         XCTAssertEqual(
             XarraRecognition.artworkPath,
             "/Images/Site/Apps/Xarra/Press/xarra-gaady-award-2026.png"

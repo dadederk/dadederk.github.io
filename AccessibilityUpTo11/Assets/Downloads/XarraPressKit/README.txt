@@ -13,10 +13,10 @@ Xarra (pronounced "CHA-rra") comes from a Valencian/Catalan word meaning
 "to chat" or "to talk". Dani is from Xàbia in the Marina Alta and is based
 in London.
 
-Xarra turns articles, books, and documents into audio with synchronized line
-highlighting, so people can read, listen, or do both. It imports PDF, EPUB,
-Markdown, DAISY, plain text, web pages, and other documents, and includes a
-Project Gutenberg browser.
+Listen to an article, book or document just like an audiobook. Xarra
+highlights each line as it reads aloud. It imports PDF, EPUB, Markdown,
+DAISY, plain text, web pages and other documents, and includes a Project
+Gutenberg browser.
 
 Xarra is available for iPhone (including iPhone Duo), iPad, Mac, Apple
 Vision Pro, CarPlay, and HomeView. CarPlay and HomeView are for

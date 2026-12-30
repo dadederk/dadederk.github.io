@@ -1,56 +1,67 @@
 extension AppPressKit {
+    private static let xarraPage = "/apps/xarra/"
+    private static let xarraStoreURL = "https://apps.apple.com/us/app/xarra/id6759402266"
+
     static let xarra = AppPressKit(
         appSlug: "xarra",
-        tagline: "Xarra turns text into audio with synchronized line highlighting, so people can read, listen, or do both.",
-        productURL: "https://accessibilityupto11.com/apps/xarra/",
-        storeURL: "https://apps.apple.com/us/app/xarra/id6759402266",
+        tagline: "Listen to an article, book or document just like an audiobook. Xarra highlights each line as it reads aloud.",
+        productURL: xarraPage,
+        storeURL: xarraStoreURL,
         headerIconPath: "/Images/Site/Apps/Xarra/Press/xarra-icon-1024.png",
         archive: AppPressDownload(
             title: "Download press kit (ZIP)",
             path: "/Downloads/xarra-press-kit.zip",
             filename: "xarra-press-kit.zip"
         ),
+        contactActionTitle: "Contact Dani",
         actions: [
             AppPressAction(title: "Resumen en español", target: "#resumen-es")
         ],
         facts: [
-            AppPressFact("Price", "Free download. Premium: US $1.99/month, $9.99/year, or $29.99 lifetime. Regional pricing aims to reflect local purchasing power."),
-            AppPressFact("Platforms", "iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and HomeView. OS version 26.0 or later. CarPlay and HomeView follow the paired iPhone."),
-            AppPressFact("Availability", "Available now on the App Store; first released March 2026"),
-            AppPressFact("Developer", "Dani Devesa Derksen-Staats, independent developer behind Accessibility up to 11!, from Xàbia and based in London"),
+            AppPressFact("Price", "Free to download. Premium costs US $1.99/month, $9.99/year or $29.99 for lifetime access. Regional pricing applies."),
+            AppPressFact("Platforms", "iPhone (including iPhone Duo), iPad, Mac, Apple Vision Pro, CarPlay and HomeView. OS 26.0 or later."),
             AppPressFact(
-                "Website",
+                "Availability",
                 value: AppPressParagraph(fragments: [
-                    .link(title: "https://accessibilityupto11.com/apps/xarra/", target: "https://accessibilityupto11.com/apps/xarra/")
+                    .text("Available on the "),
+                    .link(title: "App Store", target: xarraStoreURL),
+                    .text(" since March 2026.")
                 ])
             ),
             AppPressFact(
-                "App Store",
+                "Developer",
                 value: AppPressParagraph(fragments: [
-                    .link(title: "https://apps.apple.com/us/app/xarra/id6759402266", target: "https://apps.apple.com/us/app/xarra/id6759402266")
+                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+                    .text(", independent developer and accessibility specialist.")
                 ])
             ),
-            AppPressFact("Privacy", "No account, ads, analytics, or tracking. Documents stay on device and can sync through the user's private iCloud account."),
+            AppPressFact("Privacy", "No account, ads, analytics or tracking. Optional private iCloud sync."),
             AppPressFact(
                 "Giving back",
                 value: AppPressParagraph(fragments: [
-                    .text("10% of subscription proceeds are donated to "),
+                    .text("10% of subscription proceeds go to "),
                     .link(title: "AMMEC", target: "https://www.ammec.org/"),
-                    .text(", a Valencia-based nonprofit supporting people with physical disabilities and their families.")
+                    .text(", a Valencian nonprofit supporting people with physical disabilities and their families.")
                 ])
             )
         ],
         recognitionTitle: "Awards & coverage",
         recognitionBanner: XarraRecognition.bannerImage,
         about: AppPressAbout(
-            oneSentence: AppPressParagraph("Xarra turns articles, books, and documents into audio while highlighting the text in sync, so people can read, listen, or do both."),
+            oneSentence: nil,
             inBrief: [
-                AppPressParagraph("Import an article, PDF, EPUB, Markdown file, DAISY text publication, URL, or your own writing. Read on screen, listen with Apple voices, or combine both. Xarra highlights the current line as it reads; spoken words can also be underlined or highlighted with a background, or left unmarked. Chapters and iCloud progress sync help you pick up where you left off. Widgets, CarPlay, and HomeView keep playback close, while Siri, Spotlight, and Shortcuts make the library easy to find and control on supported systems.")
+                AppPressParagraph(fragments: [
+                    .link(title: "Xarra", target: xarraPage),
+                    .text(" lets you read along, listen hands-free or switch between the two without losing your place.")
+                ]),
+                AppPressParagraph("Import a PDF, EPUB, Markdown file, DAISY publication, web article or your own writing. Choose from Apple’s voices, adjust the reading speed and follow the text with synchronised line and word highlighting. Your library and reading progress can sync across devices through iCloud.")
             ],
-            storyLead: "Dani, in his own words:",
+            storyTitle: "Why I built Xarra",
+            storyAttribution: "Dani Devesa Derksen-Staats, creator of Xarra",
             story: [
-                AppPressParagraph("I built Xarra because I was finding it harder to get through long pieces of text, especially on a screen. Listening while reading helped me stay with it; seeing the current line and each spoken word highlighted helped even more. I read more, understand better, and go back less often — and I can keep going on a walk or while doing chores. Xarra grew out of wanting one place to read, listen, or do both, without losing my place."),
-                AppPressParagraph("From the start, accessibility and a native Apple experience were at the heart of it: meet people where they are, rather than asking them to adapt. I hope it helps more people get through their reading in whatever way works for them.")
+                AppPressParagraph("I built Xarra because I was finding it harder to get through long pieces of text, especially on a screen. Listening while reading helped me stay with it. Seeing the current line and each spoken word highlighted helped even more."),
+                AppPressParagraph("I read more, understand better and go back less often. And I can keep going on a walk or while doing chores."),
+                AppPressParagraph("From the start, accessibility was at the heart of Xarra. I wanted to build something that would let people read in whatever way works best for them.")
             ]
         ),
         demoVideo: AppPressVideo(
@@ -61,8 +72,8 @@ extension AppPressKit {
         ),
         features: [
             AppPressFeature(title: "Import content", description: "Import PDF, EPUB, Markdown, DAISY, plain text, and other documents; share from another app, paste text, add a URL, or browse Project Gutenberg."),
-            AppPressFeature(title: "Follow the text", description: "Synchronized line highlighting keeps audio and text together. Spoken words can be underlined, highlighted with a background, or left unmarked."),
-            AppPressFeature(title: "Made for Apple devices", description: "A native experience on iPhone — including iPhone Duo — iPad, Mac, Apple Vision Pro, CarPlay, and HomeView. CarPlay and HomeView are for listening."),
+            AppPressFeature(title: "Follow the text", description: "Synchronised line highlighting keeps audio and text together. Spoken words can be underlined, highlighted with a background, or left unmarked."),
+            AppPressFeature(title: "Made for Apple devices", description: "Read and listen on iPhone (including iPhone Duo), iPad, Mac and Apple Vision Pro. Listen through CarPlay and HomeView using your paired iPhone."),
             AppPressFeature(title: "Widgets and system integration", description: "See, resume, or start documents from widgets. On supported systems, search with Siri, discover documents in Spotlight, or use Shortcuts to control playback."),
             AppPressFeature(title: "Continue across devices", description: "Your library and listening position can sync through your private iCloud account."),
             AppPressFeature(title: "Lightweight and private", description: "A small app download using Apple's on-device voices. No Xarra account, ads, analytics, or trackers; downloaded content works offline."),
@@ -111,15 +122,18 @@ extension AppPressKit {
         ),
         developer: AppPressDeveloper(
             bio: [
-                AppPressParagraph("Dani Devesa Derksen-Staats is an accessibility specialist and independent developer from Xàbia in the Marina Alta region of the Valencian Community, Spain, and is based in London. He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify, and the BBC. He writes Accessibility up to 11! and is the author of the book Developing Accessible iOS Apps.")
+                AppPressParagraph(fragments: [
+                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+                    .text(" is an accessibility specialist and independent developer from Xàbia, Spain, based in London.")
+                ]),
+                AppPressParagraph(fragments: [
+                    .text("He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify and the BBC. He writes Accessibility up to 11! and is the author of "),
+                    .link(title: "Developing Accessible iOS Apps", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),
+                    .text(".")
+                ])
             ],
-            linksTitle: "More information",
-            links: [
-                AppPressAction(title: "More about Dani", target: "/about/"),
-                AppPressAction(title: "Developing Accessible iOS Apps (book)", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),
-                AppPressAction(title: "Watch the Double Tap interview", target: "https://www.youtube.com/watch?v=3JMD70vf2yY")
-            ],
-            contactTitle: "Press contact",
+            links: [],
+            contactTitle: nil,
             photos: [
                 AppPressPhoto(
                     path: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge.jpg",
@@ -167,7 +181,12 @@ extension AppPressKit {
             title: "Resumen para medios en español",
             language: "es",
             paragraphs: [
-                AppPressParagraph("Xarra es una app para iPhone, iPad, Mac, Apple Vision Pro, CarPlay y HomeView. CarPlay y HomeView son para escuchar. La ha creado Dani Devesa Derksen-Staats, desarrollador independiente de Xàbia afincado en Londres. Su nombre viene de una palabra valenciana/catalana que significa «charlar» o «hablar». Convierte texto en audio, desde artículos y entradas de blog hasta libros y documentos.", language: "es"),
+                AppPressParagraph(fragments: [
+                    .link(title: "Xarra", target: xarraPage),
+                    .text(" te permite escuchar artículos, libros y documentos como si fueran audiolibros. Está disponible para iPhone, iPad, Mac y Apple Vision Pro. También puedes escuchar tus textos con CarPlay y HomeView. La ha creado "),
+                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+                    .text(", desarrollador independiente de Xàbia, en la Marina Alta, afincado en Londres. El nombre de la app viene de una palabra valenciana/catalana que significa «charlar» o «hablar».")
+                ], language: "es"),
                 AppPressParagraph("Puedes leer, escuchar o combinar ambas cosas, con resaltado sincronizado de líneas y, si lo prefieres, de palabras para seguir mejor el texto. Permite importar PDF, EPUB, Markdown, publicaciones DAISY, enlaces y texto; navegar por capítulos; y continuar en otros dispositivos mediante iCloud.", language: "es"),
                 AppPressParagraph("Los widgets permiten ver, reanudar o empezar documentos de un vistazo. En iPhone Duo, la interfaz se adapta al espacio disponible. En sistemas compatibles, también puedes buscar en tu biblioteca con Siri, encontrar documentos con Spotlight y usar Atajos para controlar la reproducción.", language: "es"),
                 AppPressParagraph(fragments: [

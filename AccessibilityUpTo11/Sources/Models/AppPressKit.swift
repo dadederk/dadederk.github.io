@@ -5,6 +5,7 @@ struct AppPressKit {
     let storeURL: String
     let headerIconPath: String?
     let archive: AppPressDownload?
+    let contactActionTitle: String
     let actions: [AppPressAction]
     let facts: [AppPressFact]
     let recognitionTitle: String
@@ -46,9 +47,10 @@ struct AppPressFact {
 }
 
 struct AppPressAbout {
-    let oneSentence: AppPressParagraph
+    let oneSentence: AppPressParagraph?
     let inBrief: [AppPressParagraph]
-    let storyLead: String?
+    let storyTitle: String
+    let storyAttribution: String?
     let story: [AppPressParagraph]
 }
 
@@ -87,9 +89,8 @@ struct AppPressIconSection {
 
 struct AppPressDeveloper {
     let bio: [AppPressParagraph]
-    let linksTitle: String
     let links: [AppPressAction]
-    let contactTitle: String
+    let contactTitle: String?
     let photos: [AppPressPhoto]
 }
 

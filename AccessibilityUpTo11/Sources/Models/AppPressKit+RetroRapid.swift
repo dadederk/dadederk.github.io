@@ -10,6 +10,7 @@ extension AppPressKit {
             path: "/Downloads/retrorapid-press-kit.zip",
             filename: "retrorapid-press-kit.zip"
         ),
+        contactActionTitle: "Email Dani",
         actions: [],
         facts: [
             AppPressFact("Price", "Free download. Nine solo plays on the first day, then three per day. Unlimited Plays: US $2.99 one-time purchase for unlimited solo runs, the other platforms' Styles on iPhone, iPad, and Mac, and alternate App Icons on iPhone and iPad. Regional pricing varies. No subscription. Each platform includes its own Style, and all four Styles stay free on Apple Watch. SharePlay friend races and Apple Watch play are always free."),
@@ -47,7 +48,8 @@ extension AppPressKit {
                 AppPressParagraph("Play solo on iPhone, iPad, Mac, or Apple Watch, or start a live two-player SharePlay race on iPhone, iPad, or Mac. Both players face the same traffic and can follow each other's score and remaining lives before jumping into a rematch."),
                 AppPressParagraph("Pocket, LCD, Cartridge, and CRT are the four visual Styles, and each platform includes its own. Unlimited Plays unlocks the other platforms' Styles on iPhone, iPad, and Mac; all four stay free on Apple Watch. On iPhone and iPad, that purchase also unlocks alternate App Icons in a seven-icon gallery, including three Special Editions with custom Dark artwork.")
             ],
-            storyLead: nil,
+            storyTitle: "The story",
+            storyAttribution: nil,
             story: [
                 AppPressParagraph("RetroRapid! spent more than seven years in a drawer. From the beginning, the goals were to build a game that worked on Apple Watch and make it as accessible as possible. It was unexpectedly released from the ARCtic conference in Oulu, Finland, after attendees played it and encouraged Dani to ship it."),
                 AppPressParagraph("The original left-or-right score chase has grown to include four visual Styles, a seven-icon gallery on iPhone and iPad, Game Center leaderboards and achievements, live SharePlay races, more control methods, and additional accessibility options.")
@@ -101,7 +103,6 @@ extension AppPressKit {
             bio: [
                 AppPressParagraph("Dani Devesa Derksen-Staats is an accessibility specialist and independent developer from Xàbia in the Marina Alta region of the Valencian Community, Spain, and is based in London. He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify, and the BBC. He writes Accessibility up to 11! and is the author of the book Developing Accessible iOS Apps.")
             ],
-            linksTitle: "More information",
             links: [
                 AppPressAction(title: "More about Dani", target: "/about/"),
                 AppPressAction(title: "Developing Accessible iOS Apps (book)", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),

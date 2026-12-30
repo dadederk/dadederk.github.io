@@ -9,20 +9,7 @@ struct AppPressContent: HTML {
             header
             actions
 
-            pressSection(divider: app.featuredIn.isEmpty) {
-                Text("At a glance")
-                    .font(.title2)
-                    .fontWeight(.bold)
-
-                Grid(alignment: .topLeading, spacing: 0) {
-                    ForEach(kit.facts) { fact in
-                        factItem(fact)
-                            .width(6)
-                    }
-                }
-                .class("glance-facts")
-                .frame(width: .percent(100%))
-            }
+            detailSection("At a glance", items: kit.facts)
 
             if !app.featuredIn.isEmpty {
                 pressSection(divider: false) {
@@ -43,27 +30,37 @@ struct AppPressContent: HTML {
                     .font(.title2)
                     .fontWeight(.bold)
 
-                if !app.nameOrigin.isEmpty {
-                    Text(app.nameOrigin)
-                        .foregroundStyle(.secondary)
+                if let oneSentence = kit.about.oneSentence {
+                    subsectionTitle("One sentence")
+                    paragraph(oneSentence)
+                    subsectionTitle("In brief")
                 }
-
-                subsectionTitle("One sentence")
-                paragraph(kit.about.oneSentence)
-
-                subsectionTitle("In brief")
                 ForEach(kit.about.inBrief) { content in
                     paragraph(content)
                 }
 
+                if !app.nameOrigin.isEmpty {
+                    Text { Emphasis(app.nameOrigin) }
+                        .foregroundStyle(.secondary)
+                }
+
                 if !kit.about.story.isEmpty {
-                    subsectionTitle("The story")
-                    if let storyLead = kit.about.storyLead {
-                        Text(storyLead)
-                            .fontWeight(.semibold)
-                    }
-                    ForEach(kit.about.story) { content in
-                        paragraph(content)
+                    subsectionTitle(kit.about.storyTitle)
+                    if let attribution = kit.about.storyAttribution {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Quote {
+                                ForEach(kit.about.story) { content in
+                                    paragraph(content)
+                                }
+                            }
+                            .class("mt-0")
+                            Text { Emphasis(attribution) }
+                        }
+                        .class("markdown-content")
+                    } else {
+                        ForEach(kit.about.story) { content in
+                            paragraph(content)
+                        }
                     }
                 }
             }
@@ -91,18 +88,7 @@ struct AppPressContent: HTML {
             }
 
             if !kit.features.isEmpty {
-                pressSection {
-                    Text("Key features")
-                        .font(.title2)
-                        .fontWeight(.bold)
-                    Grid(alignment: .topLeading, spacing: 8) {
-                        ForEach(kit.features) { feature in
-                            featureItem(feature)
-                                .width(6)
-                        }
-                    }
-                    .frame(width: .percent(100%))
-                }
+                detailSection("Key features", items: kit.features.map { AppPressFact($0.title, $0.description) })
             }
 
             if let screenshots = kit.screenshots, !screenshots.items.isEmpty {
@@ -161,7 +147,7 @@ struct AppPressContent: HTML {
             }
 
             PillLink(title: "Product page", target: kit.productURL)
-            PillLink(title: "Email Dani", target: "mailto:\(app.contactEmail)")
+            PillLink(title: kit.contactActionTitle, target: "mailto:\(app.contactEmail)")
 
             ForEach(kit.actions) { action in
                 PillLink(title: action.title, target: action.target)
@@ -182,32 +168,12 @@ struct AppPressContent: HTML {
                 .font(.title2)
                 .fontWeight(.bold)
 
-            Grid(alignment: .topLeading, spacing: 14) {
-                VStack(alignment: .leading, spacing: 14) {
-                    ForEach(developer.bio) { content in
-                        paragraph(content)
-                    }
-                }
-                .width(developer.photos.isEmpty ? 12 : 6)
-
-                developerLinks(developer)
-                    .width(developer.photos.isEmpty ? 12 : 6)
-
-                ForEach(developer.photos) { photo in
-                    developerPhoto(photo)
-                        .width(6)
-                }
+            ForEach(developer.bio) { content in
+                paragraph(content)
             }
-            .frame(width: .percent(100%))
-        }
-    }
 
-    @MainActor private func developerLinks(_ developer: AppPressDeveloper) -> some HTML {
-        VStack(alignment: .leading, spacing: 8) {
             if !developer.links.isEmpty {
-                Text(developer.linksTitle)
-                    .font(.title3)
-                    .fontWeight(.semibold)
+                subsectionTitle("More information")
                 List {
                     ForEach(developer.links) { link in
                         ListItem {
@@ -217,9 +183,21 @@ struct AppPressContent: HTML {
                 }
             }
 
-            subsectionTitle(developer.contactTitle)
-            Link("Dani Devesa Derksen-Staats: \(app.contactEmail)", target: "mailto:\(app.contactEmail)")
-                .style(.overflowWrap, "anywhere")
+            if let contactTitle = developer.contactTitle {
+                subsectionTitle(contactTitle)
+                Link(app.contactEmail, target: "mailto:\(app.contactEmail)")
+                    .style(.overflowWrap, "anywhere")
+            }
+
+            if !developer.photos.isEmpty {
+                Grid(alignment: .topLeading, spacing: 14) {
+                    ForEach(developer.photos) { photo in
+                        developerPhoto(photo)
+                            .width(6)
+                    }
+                }
+                .frame(width: .percent(100%))
+            }
         }
     }
 
@@ -317,24 +295,28 @@ struct AppPressContent: HTML {
             .padding(.top, 8)
     }
 
-    @MainActor private func factItem(_ fact: AppPressFact) -> some HTML {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(fact.label)
+    @MainActor private func detailSection(_ title: String, items: [AppPressFact]) -> some HTML {
+        pressSection(divider: false) {
+            Text(title)
+                .font(.title2)
                 .fontWeight(.bold)
-            paragraph(fact.value)
-        }
-        .padding(.vertical, 12)
-        .style(.overflowWrap, "anywhere")
-        .style(.borderBottom, "1px solid var(--bs-border-color)")
-    }
 
-    @MainActor private func featureItem(_ feature: AppPressFeature) -> some HTML {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(feature.title)
-                .fontWeight(.semibold)
-            Text(feature.description)
+            Grid(alignment: .topLeading, spacing: 0) {
+                ForEach(items) { item in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(item.label)
+                            .fontWeight(.bold)
+                        paragraph(item.value)
+                    }
+                    .padding(.vertical, 12)
+                    .style(.overflowWrap, "anywhere")
+                    .style(.borderBottom, "1px solid var(--bs-border-color)")
+                    .width(6)
+                }
+            }
+            .class("glance-facts")
+            .frame(width: .percent(100%))
         }
-        .padding(.vertical, 8)
     }
 
     @MainActor private func mediaGrid(_ section: AppPressMediaSection) -> some HTML {
