@@ -134,6 +134,37 @@ body[data-current-page="/more-content"] .navbar .nav-item.dropdown .dropdown-tog
     transition: none !important;
 }
 
+/* Keep the larger type local to the topic directory. The stack owns the gaps. */
+.topic-cloud > a {
+    display: flex;
+    text-decoration: none;
+    max-width: 100%;
+    border-radius: var(--bs-border-radius-pill);
+}
+
+.topic-cloud > a:focus-visible {
+    outline: 2px solid var(--bs-body-color);
+    outline-offset: 2px;
+}
+
+.topic-cloud > a .badge {
+    --bs-badge-font-size: 0.875em;
+    --bs-badge-font-weight: 600;
+    --bs-badge-padding-y: 0.25em;
+    line-height: 1.25;
+    color: var(--bs-primary) !important;
+    background-color: var(--bs-body-bg) !important;
+    background-color: color-mix(in srgb, var(--bs-primary) 8%, var(--bs-body-bg)) !important;
+    outline: 1px solid currentColor;
+    outline-color: color-mix(in srgb, currentColor 50%, transparent);
+    outline-offset: -1px;
+}
+
+.topic-cloud > a:is(:hover, :focus-visible) .badge {
+    text-decoration: underline;
+    text-underline-offset: 0.125em;
+}
+
 /* Dark mode styling for tags and buttons */
 [data-bs-theme="accessibility-up-to11-dark-dark"] .badge {
     color: var(--site-dark-control-text) !important;

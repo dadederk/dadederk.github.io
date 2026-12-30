@@ -13,17 +13,16 @@ struct Days365AllTagsSection: HTML {
                     .fontWeight(.semibold)
                     .padding(.bottom)
 
-                HStack {
+                HStack(spacing: .small) {
                     ForEach(allTags) { tagName in
                         Link(target: path(forTag: tagName)) {
                             Badge(tagName)
                                 .role(.primary)
                         }
                         .relationship(.tag)
-                        .margin(.trailing, 8)
-                        .margin(.bottom, 8)
                     }
                 }
+                .class("topic-cloud")
                 .style(.flexWrap, "wrap")
             }
             .padding(.top)
