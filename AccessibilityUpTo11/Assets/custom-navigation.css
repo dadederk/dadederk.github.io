@@ -153,8 +153,7 @@ a[rel~="tag"] .badge {
     --bs-badge-padding-y: 0.25em;
     line-height: 1.25;
     color: var(--bs-primary) !important;
-    background-color: var(--bs-body-bg) !important;
-    background-color: color-mix(in srgb, var(--bs-primary) 8%, var(--bs-body-bg)) !important;
+    background-color: var(--bs-secondary-bg) !important;
     outline: 1px solid currentColor;
     outline-color: color-mix(in srgb, currentColor 50%, transparent);
     outline-offset: -1px;
