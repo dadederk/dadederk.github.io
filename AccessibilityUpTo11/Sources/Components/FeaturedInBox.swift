@@ -111,24 +111,11 @@ struct FeaturedInBox: HTML {
                                     subjectLabel(subject, target: quote.subjectTarget)
                                 }
 
-                                Text("\"\(quote.text)\"")
+                                quoteText(quote)
                                     .font(.body)
                                     .horizontalAlignment(.leading)
                                     .foregroundStyle(.primary)
-
-                                if let sourceTitle = quote.sourceTitle {
-                                    if let sourceTarget = quote.sourceTarget {
-                                        Link("- \(sourceTitle)", target: sourceTarget)
-                                            .font(.body)
-                                            .horizontalAlignment(.leading)
-                                            .foregroundStyle(.primary)
-                                    } else {
-                                        Text("- \(sourceTitle)")
-                                            .font(.body)
-                                            .horizontalAlignment(.leading)
-                                            .foregroundStyle(.primary)
-                                    }
-                                }
+                                    .class("text-break")
                             }
                         }
                     }
@@ -141,6 +128,25 @@ struct FeaturedInBox: HTML {
                     }
                 }
                 .margin(.bottom, .none)
+            }
+        }
+    }
+
+    @MainActor private func quoteText(_ quote: FeaturedQuoteItem) -> Text {
+        Text {
+            "\"\(quote.text)\""
+            if let title = quote.sourceTitle {
+                " "
+                // Move the whole credit to the next line before wrapping within it.
+                Span {
+                    "—\u{00A0}"
+                    if let target = quote.sourceTarget {
+                        AnyInlineElement(Link(title, target: target).foregroundStyle(.primary))
+                    } else {
+                        AnyInlineElement(title)
+                    }
+                }
+                .class("d-inline-block", "mw-100", "align-top")
             }
         }
     }
