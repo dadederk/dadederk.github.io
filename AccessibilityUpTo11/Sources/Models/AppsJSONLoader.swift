@@ -149,7 +149,8 @@ private struct AppItemJSON: Codable {
             featuredIn: (featuredIn ?? []).map { mention in
                 FeaturedMention(
                     title: mention.title,
-                    target: mention.target
+                    target: mention.target,
+                    quote: mention.quote
                 )
             },
             featuredQuote: featuredQuote,
@@ -178,6 +179,7 @@ private struct AppItemJSON: Codable {
 private struct FeaturedMentionJSON: Codable {
     let title: String
     let target: String
+    let quote: String?
 }
 
 private struct CustomerQuoteJSON: Codable {

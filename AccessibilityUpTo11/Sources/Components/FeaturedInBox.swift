@@ -42,6 +42,14 @@ struct FeaturedInBox: HTML {
                 )
             )
         }
+        // A quote attached to a mention stays in the banner selected for that mention.
+        for mention in mentions {
+            guard let text = mention.quote,
+                  !resolvedQuotes.contains(where: { $0.sourceTarget == mention.target }) else { continue }
+            resolvedQuotes.append(
+                FeaturedQuoteItem(text: text, sourceTitle: mention.title, sourceTarget: mention.target)
+            )
+        }
         self.quotes = resolvedQuotes
     }
 

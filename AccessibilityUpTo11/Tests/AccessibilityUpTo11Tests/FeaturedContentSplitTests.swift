@@ -2,6 +2,25 @@ import XCTest
 @testable import AccessibilityUpTo11
 
 final class FeaturedContentSplitTests: XCTestCase {
+    @MainActor
+    func testQuotedMentionKeepsItsBannerAndAppearsOnceInFullCoverage() throws {
+        let target = "https://example.com/roundup"
+        let mentions = [
+            FeaturedMention(title: "Award", target: "https://example.com/award"),
+            FeaturedMention(title: "Roundup", target: target, quote: "A gem")
+        ]
+        let lead = FeaturedQuoteItem(text: "First", sourceTitle: "Newsletter", sourceTarget: "https://example.com/news")
+        let split = FeaturedContentSplit.split(mentions: mentions, quotes: [lead])
+        XCTAssertEqual(split.primary.mentions.map(\.title), ["Award"])
+        let extra = FeaturedInBox(title: "More", mentions: split.additional.mentions)
+        let quote = try XCTUnwrap(extra.quotes.first)
+        XCTAssertEqual(quote.text, "A gem")
+        XCTAssertEqual(quote.sourceTitle, "Roundup")
+        XCTAssertEqual(quote.sourceTarget, target)
+        let full = FeaturedInBox(title: "All", mentions: mentions, quotes: [lead, quote])
+        XCTAssertEqual(full.quotes.map(\.text), ["First", "A gem"])
+    }
+
     func testCodeReviewQuotesMatchTheOriginalDailyTips() throws {
         let posts = Days365Loader.loadPosts()
         let issues = [

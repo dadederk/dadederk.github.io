@@ -120,11 +120,13 @@ struct FeaturedMention: Identifiable, Codable {
     let id: UUID
     let title: String
     let target: String
+    let quote: String?
 
-    init(id: UUID = UUID(), title: String, target: String) {
+    init(id: UUID = UUID(), title: String, target: String, quote: String? = nil) {
         self.id = id
         self.title = title
         self.target = target
+        self.quote = quote
     }
 }
 
