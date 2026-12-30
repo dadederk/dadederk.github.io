@@ -1,69 +1,79 @@
 extension AppPressKit {
+    private static let retroRapidPage = "/apps/retrorapid/"
+    private static let retroRapidStoreURL = "https://apps.apple.com/app/id6758641625"
+    private static let accessibleGamesPost = "/post/2026-02-22-01/"
+
     static let retroRapid = AppPressKit(
         appSlug: "retrorapid",
-        tagline: "A three-lane retro arcade racer with four visual Styles, quick score chases, live SharePlay friend races, and accessible play.",
-        productURL: "https://accessibilityupto11.com/apps/retrorapid/",
-        storeURL: "https://apps.apple.com/app/id6758641625",
+        tagline: "Dodge traffic and chase high scores in a retro arcade racer. Turn on audio cues in Settings to hear which lanes are safe.",
+        productURL: retroRapidPage,
+        storeURL: retroRapidStoreURL,
         headerIconPath: "/Images/Site/Apps/RetroRapid/Press/retrorapid-icon-1024.png",
         archive: AppPressDownload(
             title: "Download press kit (ZIP)",
             path: "/Downloads/retrorapid-press-kit.zip",
             filename: "retrorapid-press-kit.zip"
         ),
-        contactActionTitle: "Email Dani",
-        actions: [],
+        archiveExtras: ["/Downloads/RetroRapidPressKit/README.txt"],
         facts: [
-            AppPressFact("Price", "Free download. Nine solo plays on the first day, then three per day. Unlimited Plays: US $2.99 one-time purchase for unlimited solo runs, the other platforms' Styles on iPhone, iPad, and Mac, and alternate App Icons on iPhone and iPad. Regional pricing varies. No subscription. Each platform includes its own Style, and all four Styles stay free on Apple Watch. SharePlay friend races and Apple Watch play are always free."),
-            AppPressFact("Platforms", "iPhone — including iPhone Duo — iPad, Mac, and Apple Watch; OS version 26.0 or later on each platform"),
-            AppPressFact("Availability", "Available now on the App Store; first released February 2026"),
-            AppPressFact("Developer", "Dani Devesa Derksen-Staats, independent developer behind Accessibility up to 11!, from Xàbia and based in London"),
+            AppPressFact("Price", "Free to download. Unlimited Plays (and some extra perks like icons and game skins) is a one-time purchase of US $2.99. Regional pricing applies."),
+            AppPressFact("Platforms", "iPhone (including iPhone Duo), iPad, Mac and Apple Watch. OS 26.0 or later."),
             AppPressFact(
-                "Website",
+                "Availability",
                 value: AppPressParagraph(fragments: [
-                    .link(title: "https://accessibilityupto11.com/apps/retrorapid/", target: "https://accessibilityupto11.com/apps/retrorapid/")
+                    .text("Available on the "),
+                    .link(title: "App Store", target: retroRapidStoreURL),
+                    .text(" since February 2026.")
                 ])
             ),
             AppPressFact(
-                "App Store",
+                "Developer",
                 value: AppPressParagraph(fragments: [
-                    .link(title: "https://apps.apple.com/app/id6758641625", target: "https://apps.apple.com/app/id6758641625")
+                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+                    .text(", independent developer and accessibility specialist.")
                 ])
             ),
-            AppPressFact("Privacy", "No data collection, ads, analytics, or tracking. Solo racing works offline."),
+            AppPressFact("Privacy", "No data collection, ads, analytics or tracking. Solo racing works offline."),
             AppPressFact(
                 "Giving back",
                 value: AppPressParagraph(fragments: [
-                    .text("10% of proceeds are donated to "),
-                    .link(title: "AMMEC", target: "https://ammec.org/"),
-                    .text(", a Valencia-based nonprofit supporting people with physical disabilities and their families.")
+                    .text("10% of proceeds go to "),
+                    .link(title: "AMMEC", target: "https://www.ammec.org/"),
+                    .text(", a Valencian nonprofit supporting people with physical disabilities and their families.")
                 ])
             )
         ],
         recognitionTitle: "Coverage",
         recognitionBanner: nil,
         about: AppPressAbout(
-            oneSentence: AppPressParagraph("RetroRapid! is a fast three-lane arcade racer where players dodge traffic, chase high scores, and race friends live with SharePlay."),
+            showNameOrigin: false,
             inBrief: [
-                AppPressParagraph("Steer left or right, weave through traffic, and keep going as the road gets faster. Every overtake adds to the score, and three lives stand between a new run and a new record."),
-                AppPressParagraph("Play solo on iPhone, iPad, Mac, or Apple Watch, or start a live two-player SharePlay race on iPhone, iPad, or Mac. Both players face the same traffic and can follow each other's score and remaining lives before jumping into a rematch."),
-                AppPressParagraph("Pocket, LCD, Cartridge, and CRT are the four visual Styles, and each platform includes its own. Unlimited Plays unlocks the other platforms' Styles on iPhone, iPad, and Mac; all four stay free on Apple Watch. On iPhone and iPad, that purchase also unlocks alternate App Icons in a seven-icon gallery, including three Special Editions with custom Dark artwork.")
+                AppPressParagraph(fragments: [
+                    .link(title: "RetroRapid!", target: retroRapidPage),
+                    .text(" gives you three lanes and three lives. Steer left or right to overtake as many cars as you can before the traffic gets too fast. Race a friend over SharePlay and you’ll both face exactly the same traffic.")
+                ]),
+                AppPressParagraph(fragments: [
+                    .text("With audio cues switched on, each lane has its own musical note. You can listen to the notes for the clear lanes one at a time or together as a chord. Dani explains how feedback from the AppleVis community shaped the tutorial in "),
+                    .link(title: "Learning to develop more accessible iOS games", target: accessibleGamesPost),
+                    .text(".")
+                ])
             ],
-            storyTitle: "The story",
-            storyAttribution: nil,
+            storyTitle: "Why I built RetroRapid!",
+            storyAttribution: "Dani Devesa Derksen-Staats, creator of RetroRapid!",
             story: [
-                AppPressParagraph("RetroRapid! spent more than seven years in a drawer. From the beginning, the goals were to build a game that worked on Apple Watch and make it as accessible as possible. It was unexpectedly released from the ARCtic conference in Oulu, Finland, after attendees played it and encouraged Dani to ship it."),
-                AppPressParagraph("The original left-or-right score chase has grown to include four visual Styles, a seven-icon gallery on iPhone and iPad, Game Center leaderboards and achievements, live SharePlay races, more control methods, and additional accessibility options.")
+                AppPressParagraph("I had a little LCD racing game when I was a kid. You could only move left or right. Years later, when I wanted to make a game for Apple Watch, I thought of that little handheld. Could I make a racing game you could play by ear?"),
+                AppPressParagraph("The prototype spent more than seven years in a drawer. Then I showed it to someone at the ARCtic conference in Oulu, Finland. A few minutes later, people were playing it, comparing scores and teasing me about releasing it."),
+                AppPressParagraph("I thought it would be fun to release it before the end of the conference. So I did!")
             ]
         ),
         demoVideo: nil,
         features: [
-            AppPressFeature(title: "Core gameplay", description: "Three-lane endless racing with left-or-right steering, three lives, increasing speed, score tracking, and immediate restarts."),
-            AppPressFeature(title: "SharePlay multiplayer", description: "Real-time two-player races on iPhone, iPad, and Mac. Both players receive the same traffic sequence and can see the other player's score, remaining lives, and avatar during the race."),
-            AppPressFeature(title: "Game Center", description: "Leaderboards, 22 achievements, and in-road markers showing friends' best scores."),
-            AppPressFeature(title: "Visual Styles and App Icons", description: "Pocket, LCD, Cartridge, and CRT. Each platform includes its own Style. Unlimited Plays unlocks the other platforms' Styles on iPhone, iPad, and Mac; all four stay free on Apple Watch. On iPhone and iPad it also unlocks alternate App Icons, including three Special Editions with custom Dark artwork."),
-            AppPressFeature(title: "Platform-specific controls", description: "Tap and swipe controls on iPhone and iPad, keyboard input on Mac, the Digital Crown on Apple Watch, supported game controllers, and an iPhone Duo tabletop layout."),
-            AppPressFeature(title: "Accessibility", description: "VoiceOver with Direct Touch, configurable audio cues and haptics, Larger Text, high contrast, Reduce Motion, Big Cars, and adjustable road feedback."),
-            AppPressFeature(title: "Local-first design", description: "Solo racing works offline without an account. Game Center and SharePlay are optional system integrations; the app has no ads, analytics, or trackers.")
+            AppPressFeature(title: "Audio cues and accessibility", description: "Optional audio cues use C for the left lane, E for the middle and G for the right. Players can also use VoiceOver with Direct Touch, haptics, Larger Text, high contrast, Reduce Motion and Big Cars."),
+            AppPressFeature(title: "SharePlay races", description: "Race a friend live on iPhone, iPad or Mac. Follow each other’s score and remaining lives, then jump straight into a rematch."),
+            AppPressFeature(title: "Controls", description: "Tap or swipe on iPhone and iPad, use the keyboard on Mac or turn the Digital Crown on Apple Watch. The game also supports game controllers and a tabletop layout on iPhone Duo."),
+            AppPressFeature(title: "Game Center", description: "Chase friends’ best scores marked on the road, climb the leaderboards and unlock 22 achievements."),
+            AppPressFeature(title: "Free play", description: "On iPhone, iPad and Mac, play nine solo runs on the first day and three each day after that. SharePlay races never count towards the daily limit. Apple Watch has no limit."),
+            AppPressFeature(title: "Visual styles", description: "Each platform comes with its own look. Unlimited Plays unlocks all four styles (Pocket, LCD, Cartridge and CRT) on iPhone, iPad and Mac, plus alternate icons on iPhone and iPad. All four styles are free on Apple Watch.")
         ],
         screenshots: AppPressMediaSection(
             title: "Screenshots",
@@ -91,7 +101,7 @@ extension AppPressKit {
         ),
         icons: AppPressIconSection(
             intro: [
-                AppPressParagraph("RetroRapid includes a seven-icon gallery on iPhone and iPad, with an icon for each visual Style plus three Special Editions. Unlimited Plays unlocks the alternate icons. The primary Classic icon provided here pairs RetroRapid's pink brand colour with the game's monochrome pixel racer.")
+                AppPressParagraph("The Classic app icon pairs a monochrome pixel racer with RetroRapid’s signature pink.")
             ],
             downloads: [
                 AppPressDownload(title: "Download 1024 × 1024 PNG", path: "/Images/Site/Apps/RetroRapid/Press/retrorapid-icon-1024.png", filename: "retrorapid-icon-1024.png"),
@@ -99,18 +109,7 @@ extension AppPressKit {
                 AppPressDownload(title: "Download 256 × 256 PNG", path: "/Images/Site/Apps/RetroRapid/Press/retrorapid-icon-256.png", filename: "retrorapid-icon-256.png")
             ]
         ),
-        developer: AppPressDeveloper(
-            bio: [
-                AppPressParagraph("Dani Devesa Derksen-Staats is an accessibility specialist and independent developer from Xàbia in the Marina Alta region of the Valencian Community, Spain, and is based in London. He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify, and the BBC. He writes Accessibility up to 11! and is the author of the book Developing Accessible iOS Apps.")
-            ],
-            links: [
-                AppPressAction(title: "More about Dani", target: "/about/"),
-                AppPressAction(title: "Developing Accessible iOS Apps (book)", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),
-                AppPressAction(title: "Watch the Double Tap interview", target: "https://www.youtube.com/watch?v=3JMD70vf2yY")
-            ],
-            contactTitle: "Press contact",
-            photos: []
-        ),
+        developer: AppPressDeveloper(photos: []),
         additionalMediaSections: [
             AppPressMediaSection(
                 title: "RetroRapid! artwork",
@@ -126,6 +125,30 @@ extension AppPressKit {
                 columnWidth: 6
             )
         ],
-        localizedSummary: nil
+        localizedSummary: AppPressLocalizedSummary(
+            id: "resumen-es",
+            actionTitle: "Resumen en español",
+            title: "Resumen para medios en español",
+            language: "es",
+            contactLabel: "Para entrevistas o materiales de prensa",
+            paragraphs: [
+                AppPressParagraph(fragments: [
+                    .link(title: "RetroRapid!", target: retroRapidPage),
+                    .text(" es un juego de carreras inspirado en las maquinitas de los años 90. Tienes tres carriles y tres vidas para adelantar a tantos coches como puedas. Si activas las señales sonoras en los ajustes del juego, puedes oír qué carriles están libres. A cada carril le corresponde una nota musical.")
+                ]),
+                AppPressParagraph(fragments: [
+                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+                    .text(", desarrollador de Xàbia afincado en Londres, creó el primer prototipo para el Apple Watch. Tras más de siete años en un cajón, el juego vio la luz en la conferencia ARCtic de Oulu (Finlandia), donde los asistentes le animaron a publicarlo.")
+                ]),
+                AppPressParagraph(fragments: [
+                    .text("El juego se puede descargar gratis en el "),
+                    .link(title: "App Store", target: retroRapidStoreURL),
+                    .text(". En iPhone, iPad y Mac incluye nueve partidas en solitario el primer día y tres al día a partir de entonces. Un pago único permite jugar sin límite. Las carreras con amigos por SharePlay y las partidas en el Apple Watch son siempre gratuitas. El 10 % de los ingresos se destina a "),
+                    .link(title: "AMMEC", target: "https://www.ammec.org/"),
+                    .text(".")
+                ])
+            ],
+            links: []
+        )
     )
 }

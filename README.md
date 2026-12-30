@@ -37,7 +37,7 @@ swift run --force-resolved-versions AccessibilityUpTo11 build
 
 With the Ignite CLI installed, use `ignite run --preview` from the package directory for local preview. See [development checks](AccessibilityUpTo11/DEVELOPMENT_RULES.md) for visual and feed verification.
 
-The site build creates `Build/Downloads/xarra-press-kit.zip` from the press page’s original media, the extra close-up and `Assets/Downloads/XarraPressKit/README.txt`. Update the source files when changing the kit.
+The site build creates `Build/Downloads/xarra-press-kit.zip` and `Build/Downloads/retrorapid-press-kit.zip` from each press page’s original media and the extra files listed in `archiveExtras`. Update the source media and the relevant README in `Assets/Downloads/XarraPressKit/` or `Assets/Downloads/RetroRapidPressKit/`. Keep the ZIPs out of `Assets`.
 
 ### Rebuilding during preview
 

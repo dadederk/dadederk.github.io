@@ -63,18 +63,33 @@ final class AppPublicationTests: XCTestCase {
         XCTAssertTrue(offer.actionTarget.hasPrefix("mailto:hello@accessibilityUpTo11.com"))
     }
 
-    func testXarraPressArchiveIncludesOriginalsWithUniqueFilenames() throws {
-        let paths = XarraPressKitPublisher.files
-        let names = paths.map { URL(fileURLWithPath: $0).lastPathComponent }
-        XCTAssertEqual(Set(names).count, paths.count)
-        XCTAssertTrue(names.contains("README.txt"))
-        for photo in try XCTUnwrap(AppPressKit.xarra.developer).photos {
-            XCTAssertTrue(paths.contains(photo.fullResolutionPath))
-            XCTAssertFalse(paths.contains(photo.path))
+    func testPressArchivesIncludeOriginalsWithUniqueFilenames() throws {
+        for kit in AppPressKits.all {
+            let paths = AppPressKitPublisher.files(for: kit)
+            let names = paths.map { URL(fileURLWithPath: $0).lastPathComponent }
+            XCTAssertEqual(Set(names).count, paths.count, kit.appSlug)
+            XCTAssertTrue(names.contains("README.txt"), kit.appSlug)
+            for photo in try XCTUnwrap(kit.developer).photos {
+                XCTAssertTrue(paths.contains(photo.fullResolutionPath))
+                XCTAssertFalse(paths.contains(photo.path))
+            }
+            for path in paths {
+                XCTAssertTrue(FileManager.default.fileExists(atPath: "Assets" + path), path)
+            }
         }
-        for path in paths {
-            XCTAssertTrue(FileManager.default.fileExists(atPath: "Assets" + path), path)
-        }
+        XCTAssertEqual(AppPressKitPublisher.files(for: .retroRapid).count, 15)
+        XCTAssertEqual(AppPressKitPublisher.files(for: .xarra).count, 21)
+    }
+
+    func testRetroRapidExplainsHowToEnableAudioCues() throws {
+        let kit = AppPressKit.retroRapid
+        XCTAssertTrue(kit.tagline.contains("Turn on audio cues in Settings"))
+        let summary = try XCTUnwrap(kit.localizedSummary)
+        XCTAssertEqual(summary.language, "es")
+        XCTAssertTrue(summary.paragraphs.flatMap(\.fragments).contains {
+            guard case .text(let text) = $0 else { return false }
+            return text.contains("Si activas las señales sonoras en los ajustes")
+        })
     }
 
     @MainActor func testConfiguredAppsPublishPressPagesWithPressMetadata() throws {

@@ -7,9 +7,18 @@ Product page: https://accessibilityupto11.com/apps/retrorapid/
 Press page: https://accessibilityupto11.com/apps/retrorapid/press/
 App Store: https://apps.apple.com/app/id6758641625
 
-RetroRapid! is a fast three-lane arcade racer where players dodge traffic,
-chase high scores, and race friends live with SharePlay. It is available on
-iPhone, iPad, Mac, and Apple Watch.
+Dodge traffic and chase high scores in a retro arcade racer. Turn on audio
+cues in Settings to hear which lanes are safe. Each lane has its own note,
+C on the left, E in the middle and G on the right.
+The game also supports VoiceOver with Direct Touch and configurable haptics.
+
+Play solo on iPhone, iPad, Mac or Apple Watch. Race a friend over SharePlay
+on iPhone, iPad or Mac and you’ll both face exactly the same traffic.
+
+How Dani made the game accessible:
+https://accessibilityupto11.com/post/2026-02-22-01/
+Double Tap interview:
+https://www.youtube.com/watch?v=3JMD70vf2yY
 
 Each platform includes its own visual Style: Pocket, LCD, Cartridge, or CRT.
 Unlimited Plays unlocks the Styles from the other platforms on iPhone, iPad,

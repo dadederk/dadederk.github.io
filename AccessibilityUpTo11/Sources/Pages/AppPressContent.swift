@@ -30,38 +30,26 @@ struct AppPressContent: HTML {
                     .font(.title2)
                     .fontWeight(.bold)
 
-                if let oneSentence = kit.about.oneSentence {
-                    subsectionTitle("One sentence")
-                    paragraph(oneSentence)
-                    subsectionTitle("In brief")
-                }
                 ForEach(kit.about.inBrief) { content in
                     paragraph(content)
                 }
 
-                if !app.nameOrigin.isEmpty {
+                if kit.about.showNameOrigin, !app.nameOrigin.isEmpty {
                     Text { Emphasis(app.nameOrigin) }
                         .foregroundStyle(.secondary)
                 }
 
                 if !kit.about.story.isEmpty {
                     subsectionTitle(kit.about.storyTitle)
-                    if let attribution = kit.about.storyAttribution {
-                        VStack(alignment: .leading, spacing: 8) {
-                            Quote {
-                                ForEach(kit.about.story) { content in
-                                    paragraph(content)
-                                }
+                    VStack(alignment: .leading, spacing: 8) {
+                        Quote {
+                            ForEach(kit.about.story) { content in
+                                paragraph(content)
                             }
-                            .class("mt-0")
-                            Text { Emphasis(attribution) }
                         }
-                        .class("markdown-content")
-                    } else {
-                        ForEach(kit.about.story) { content in
-                            paragraph(content)
-                        }
+                        Text { Emphasis(kit.about.storyAttribution) }
                     }
+                    .class("markdown-content")
                 }
             }
 
@@ -128,7 +116,8 @@ struct AppPressContent: HTML {
                 Text(kit.tagline)
                     .font(.body)
             }
-            .style(.flex, "1 1 auto")
+            // Wrap the title below the icon only when the text column gets narrow.
+            .style(.flex, "1 1 24rem")
             .style(.minWidth, "0")
         }
         .style(.flexWrap, "wrap")
@@ -147,10 +136,11 @@ struct AppPressContent: HTML {
             }
 
             PillLink(title: "Product page", target: kit.productURL)
-            PillLink(title: kit.contactActionTitle, target: "mailto:\(app.contactEmail)")
+            PillLink(title: "Contact Dani", target: "mailto:\(app.contactEmail)")
 
-            ForEach(kit.actions) { action in
-                PillLink(title: action.title, target: action.target)
+            if let summary = kit.localizedSummary {
+                PillLink(title: summary.actionTitle, target: "#\(summary.id)")
+                    .attribute("lang", summary.language)
             }
         }
         .class("action-row")
@@ -170,23 +160,6 @@ struct AppPressContent: HTML {
 
             ForEach(developer.bio) { content in
                 paragraph(content)
-            }
-
-            if !developer.links.isEmpty {
-                subsectionTitle("More information")
-                List {
-                    ForEach(developer.links) { link in
-                        ListItem {
-                            Link(link.title, target: link.target)
-                        }
-                    }
-                }
-            }
-
-            if let contactTitle = developer.contactTitle {
-                subsectionTitle(contactTitle)
-                Link(app.contactEmail, target: "mailto:\(app.contactEmail)")
-                    .style(.overflowWrap, "anywhere")
             }
 
             if !developer.photos.isEmpty {
@@ -264,6 +237,13 @@ struct AppPressContent: HTML {
             ForEach(summary.paragraphs) { content in
                 paragraph(content, language: summary.language)
             }
+
+            Text {
+                Span(summary.contactLabel + ": ")
+                Link(app.contactEmail, target: "mailto:\(app.contactEmail)")
+                Span(".")
+            }
+            .style(.overflowWrap, "anywhere")
 
             ForEach(summary.links) { link in
                 Link(link.title, target: link.target)

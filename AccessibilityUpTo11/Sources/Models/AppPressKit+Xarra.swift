@@ -13,9 +13,9 @@ extension AppPressKit {
             path: "/Downloads/xarra-press-kit.zip",
             filename: "xarra-press-kit.zip"
         ),
-        contactActionTitle: "Contact Dani",
-        actions: [
-            AppPressAction(title: "Resumen en español", target: "#resumen-es")
+        archiveExtras: [
+            "/Downloads/XarraPressKit/README.txt",
+            "/Images/Site/Apps/Xarra/Press/xarra-thames-path-close-up.jpg"
         ],
         facts: [
             AppPressFact("Price", "Free to download. Premium costs US $1.99/month, $9.99/year or $29.99 for lifetime access. Regional pricing applies."),
@@ -48,7 +48,7 @@ extension AppPressKit {
         recognitionTitle: "Awards & coverage",
         recognitionBanner: XarraRecognition.bannerImage,
         about: AppPressAbout(
-            oneSentence: nil,
+            showNameOrigin: true,
             inBrief: [
                 AppPressParagraph(fragments: [
                     .link(title: "Xarra", target: xarraPage),
@@ -121,19 +121,6 @@ extension AppPressKit {
             ]
         ),
         developer: AppPressDeveloper(
-            bio: [
-                AppPressParagraph(fragments: [
-                    .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
-                    .text(" is an accessibility specialist and independent developer from Xàbia, Spain, based in London.")
-                ]),
-                AppPressParagraph(fragments: [
-                    .text("He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify and the BBC. He writes Accessibility up to 11! and is the author of "),
-                    .link(title: "Developing Accessible iOS Apps", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),
-                    .text(".")
-                ])
-            ],
-            links: [],
-            contactTitle: nil,
             photos: [
                 AppPressPhoto(
                     path: "/Images/Site/Apps/Xarra/Press/dani-with-xarra-hammersmith-bridge.jpg",
@@ -178,8 +165,10 @@ extension AppPressKit {
         ],
         localizedSummary: AppPressLocalizedSummary(
             id: "resumen-es",
+            actionTitle: "Resumen en español",
             title: "Resumen para medios en español",
             language: "es",
+            contactLabel: "Para entrevistas o materiales de prensa",
             paragraphs: [
                 AppPressParagraph(fragments: [
                     .link(title: "Xarra", target: xarraPage),
@@ -200,11 +189,6 @@ extension AppPressKit {
                     .text(" de la GAAD Foundation. En una "),
                     .link(title: "entrevista con Jávea.com", target: PressArticle.xarraGaadyInterview.url),
                     .text(", Dani cuenta cómo fue recoger el premio en San Francisco y qué ha supuesto para Xarra.")
-                ], language: "es"),
-                AppPressParagraph(fragments: [
-                    .text("Para entrevistas o materiales de prensa: "),
-                    .link(title: "hello@accessibilityUpTo11.com", target: "mailto:hello@accessibilityUpTo11.com"),
-                    .text(".")
                 ], language: "es")
             ],
             links: [

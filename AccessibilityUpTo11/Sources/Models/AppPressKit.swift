@@ -5,8 +5,7 @@ struct AppPressKit {
     let storeURL: String
     let headerIconPath: String?
     let archive: AppPressDownload?
-    let contactActionTitle: String
-    let actions: [AppPressAction]
+    let archiveExtras: [String]
     let facts: [AppPressFact]
     let recognitionTitle: String
     let recognitionBanner: FeaturedBannerImage?
@@ -47,10 +46,10 @@ struct AppPressFact {
 }
 
 struct AppPressAbout {
-    let oneSentence: AppPressParagraph?
+    let showNameOrigin: Bool
     let inBrief: [AppPressParagraph]
     let storyTitle: String
-    let storyAttribution: String?
+    let storyAttribution: String
     let story: [AppPressParagraph]
 }
 
@@ -88,9 +87,17 @@ struct AppPressIconSection {
 }
 
 struct AppPressDeveloper {
-    let bio: [AppPressParagraph]
-    let links: [AppPressAction]
-    let contactTitle: String?
+    let bio = [
+        AppPressParagraph(fragments: [
+            .link(title: "Dani Devesa Derksen-Staats", target: "/about/"),
+            .text(" is an accessibility specialist and independent developer from Xàbia, Spain, based in London.")
+        ]),
+        AppPressParagraph(fragments: [
+            .text("He currently works at Yoto and has previously worked at Apple (as a contractor), Spotify and the BBC. He writes Accessibility up to 11! and is the author of "),
+            .link(title: "Developing Accessible iOS Apps", target: "https://www.springerprofessional.de/en/developing-accessible-ios-apps/17490934"),
+            .text(".")
+        ])
+    ]
     let photos: [AppPressPhoto]
 }
 
@@ -104,8 +111,10 @@ struct AppPressPhoto {
 
 struct AppPressLocalizedSummary {
     let id: String
+    let actionTitle: String
     let title: String
     let language: String
+    let contactLabel: String
     let paragraphs: [AppPressParagraph]
     let links: [AppPressAction]
 }
