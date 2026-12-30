@@ -8,14 +8,12 @@ struct About: StaticPage {
 
     // These fragments are public links. Keep them independent of the visible headings.
     private enum Topic: String, CaseIterable {
-        case indies = "community-projects"
         case offTopic = "off-topic"
         case publications, talks, podcasts
         case press = "in-the-press"
 
         var title: String {
             switch self {
-            case .indies: "Sponsored by Indies"
             case .offTopic: "Off Topic"
             case .publications: "Publications"
             case .talks: "Talks"
@@ -44,6 +42,10 @@ struct About: StaticPage {
             Section { AuthorInfoPanel() }
                 .class("author-profile-container")
                 .frame(width: .percent(100%))
+                .padding(.bottom, DesignTokens.Spacing.sectionVertical)
+
+            SponsoredByIndiesBanner()
+                .frame(width: .percent(100%))
 
             ForEach(Topic.allCases) { topic in
                 Divider()
@@ -62,8 +64,6 @@ struct About: StaticPage {
 
     @MainActor @HTMLBuilder private func content(for topic: Topic, data: MoreContentData) -> some HTML {
         switch topic {
-        case .indies:
-            CommunityProjectsSection(title: topic.title)
         case .offTopic:
             sectionHeading(topic, seeAll: "/off-topic")
             Text(OffTopicPage.pageDescription)

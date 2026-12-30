@@ -54,22 +54,14 @@ struct FeaturedInBox: HTML {
     }
 
     @MainActor var body: some HTML {
-        banner
-            .padding()
-            .frame(width: .percent(100%))
-            .background("var(--bs-secondary-bg)")
-            .style(.border, "1px solid var(--bs-border-color)")
-            .cornerRadius(8)
+        banner.featuredBannerStyle()
     }
 
     @HTMLBuilder @MainActor private var banner: some HTML {
         if let trailingImage {
-            HStack(alignment: .center, spacing: 24) {
+            featuredBanner {
                 quoteContent(showTitle: true)
-                    .class("featured-banner-copy")
-                    .style(.flex, "1 1 16rem")
-                    .style(.minWidth, "0")
-
+            } artwork: {
                 Image(trailingImage.path, description: trailingImage.description)
                     .class(
                         trailingImage.invertsInDarkMode
@@ -77,9 +69,6 @@ struct FeaturedInBox: HTML {
                             : "featured-banner-image"
                     )
             }
-            .class("featured-banner")
-            .style(.flexWrap, "wrap")
-            .style(.width, "100%")
         } else {
             quoteContent(showTitle: true)
         }

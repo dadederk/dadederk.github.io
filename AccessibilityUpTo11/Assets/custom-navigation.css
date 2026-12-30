@@ -678,6 +678,10 @@ picture.responsive-picture > img {
     display: block;
 }
 
+#community-projects {
+    --featured-artwork-width: 7rem;
+}
+
 [data-app="xarra"] .featured-banner {
     --featured-artwork-width: 17rem;
 }
