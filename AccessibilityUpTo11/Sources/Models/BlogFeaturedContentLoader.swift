@@ -7,6 +7,13 @@ struct BlogFeaturedContent {
 }
 
 struct BlogFeaturedContentLoader {
+    private static let source = RequiredContent {
+        try ContentFiles.decode(BlogFeaturedContentJSON.self, at: URL(fileURLWithPath: "ContentData/featured-posts.json"))
+    }
+
+    static func validate() throws { try source.validate() }
+
+    private static let publicationsByTitle = loadPublicationsByTitle()
     private static let contentByPath = loadContentByPath()
 
     static func featuredContent(for path: String) -> BlogFeaturedContent? {
@@ -14,11 +21,11 @@ struct BlogFeaturedContentLoader {
     }
 
     static func featuredPublicationContent(matching title: String) -> BlogFeaturedContent? {
-        loadPublicationsByTitle()[title]
+        publicationsByTitle[title]
     }
 
     private static func loadContentByPath() -> [String: BlogFeaturedContent] {
-        guard let decoded = loadDecoded() else { return [:] }
+        let decoded = source.value
 
         var contentByPath: [String: BlogFeaturedContent] = [:]
         for entry in decoded.posts {
@@ -32,7 +39,7 @@ struct BlogFeaturedContentLoader {
     }
 
     private static func loadPublicationsByTitle() -> [String: BlogFeaturedContent] {
-        guard let decoded = loadDecoded() else { return [:] }
+        let decoded = source.value
 
         var contentByTitle: [String: BlogFeaturedContent] = [:]
         for entry in decoded.publications ?? [] {
@@ -66,41 +73,6 @@ struct BlogFeaturedContentLoader {
                 )
             }
         )
-    }
-
-    private static func loadDecoded() -> BlogFeaturedContentJSON? {
-        guard let url = getFeaturedContentURL() else {
-            return nil
-        }
-
-        do {
-            let data = try Data(contentsOf: url)
-            return try JSONDecoder().decode(BlogFeaturedContentJSON.self, from: data)
-        } catch {
-            print("Error loading featured post content from \(url.path): \(error)")
-            return nil
-        }
-    }
-
-    private static func getFeaturedContentURL() -> URL? {
-        let currentPath = FileManager.default.currentDirectoryPath
-
-        let possiblePaths = [
-            "\(currentPath)/ContentData/featured-posts.json",
-            "\(currentPath)/AccessibilityUpTo11/ContentData/featured-posts.json",
-            "ContentData/featured-posts.json",
-            "AccessibilityUpTo11/ContentData/featured-posts.json"
-        ]
-
-        for path in possiblePaths {
-            let url = URL(fileURLWithPath: path)
-            if FileManager.default.fileExists(atPath: url.path) {
-                return url
-            }
-        }
-
-        print("Warning: Could not find featured-posts.json. Tried paths: \(possiblePaths)")
-        return nil
     }
 }
 

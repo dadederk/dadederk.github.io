@@ -20,10 +20,7 @@ struct ContentCard: HTML {
         publisher = item.publisher
         description = item.preview ?? item.description
         imagePath = item.imagePath
-        actions = (item.actions ?? []).compactMap { action in
-            guard let title = action["title"], let target = action["target"] else { return nil }
-            return ActionButton(title: title, target: target, style: action["style"] == "primary" ? .primary : .secondary)
-        }
+        actions = item.actions.map(ActionButton.init(action:))
         context = .preview
     }
 

@@ -21,16 +21,6 @@ enum AgentDiscoveryPublisher {
         let markdownUrl: String
     }
 
-    struct BlogPostSource {
-        let slug: String
-        let title: String
-        let date: Date
-        let tags: [String]
-        let excerpt: String
-        let path: String
-        let sourceURL: URL
-    }
-
     static func publish(in buildDirectory: URL) throws {
         BuildLogger.step(.agentDiscovery, "generating agent discovery artifacts")
 
@@ -39,7 +29,7 @@ enum AgentDiscoveryPublisher {
 
         let days365Posts = Days365Loader.loadPosts()
         let offTopicPosts = OffTopicLoader.loadPosts()
-        let blogPosts = loadBlogPosts(projectDirectory: projectDirectory)
+        let blogPosts = BlogSitemapEntry.loadAll()
         let generatedAt = ISO8601DateFormatter().string(from: Date())
 
         do {
@@ -134,7 +124,7 @@ enum AgentDiscoveryPublisher {
     private static func contentIndexEntries(
         days365Posts: [Days365Data],
         offTopicPosts: [OffTopicPost],
-        blogPosts: [BlogPostSource]
+        blogPosts: [BlogSitemapEntry]
     ) -> [PostEntry] {
         let dateFormatter = ISO8601DateFormatter()
 
@@ -159,7 +149,7 @@ enum AgentDiscoveryPublisher {
                 type: "365",
                 title: post.topicTitle,
                 seriesLabel: post.title,
-                seoTitle: post.seoTitle,
+                seoTitle: post.seriesTitle,
                 url: SiteMeta.absolutePageURL(for: post.path),
                 date: dateFormatter.string(from: post.date),
                 tags: post.tags,
@@ -189,7 +179,7 @@ enum AgentDiscoveryPublisher {
     private static func publishMarkdownMirrors(
         days365Posts: [Days365Data],
         offTopicPosts: [OffTopicPost],
-        blogPosts: [BlogPostSource],
+        blogPosts: [BlogSitemapEntry],
         buildDirectory: URL,
         projectDirectory: URL,
         fileManager: FileManager
@@ -249,7 +239,7 @@ enum AgentDiscoveryPublisher {
     private static func generateLLMSFull(
         days365Posts: [Days365Data],
         offTopicPosts: [OffTopicPost],
-        blogPosts: [BlogPostSource],
+        blogPosts: [BlogSitemapEntry],
         generatedAt: String
     ) -> String {
         var output = """
@@ -302,8 +292,8 @@ enum AgentDiscoveryPublisher {
 
         let tagCounts = tagPostCounts(for: days365Posts)
         for (tag, count) in tagCounts.prefix(15) {
-            let slug = Days365Loader.tagSlug(for: tag)
-            output += "- \(tag) (\(count) posts): \(SiteMeta.absolutePageURL(for: "/365-days-ios-accessibility/tag/\(slug)"))\n"
+            let path = Days365Loader.tagPath(for: tag)
+            output += "- \(tag) (\(count) posts): \(SiteMeta.absolutePageURL(for: path))\n"
         }
 
         output += """
@@ -316,7 +306,7 @@ enum AgentDiscoveryPublisher {
             let url = SiteMeta.absolutePageURL(for: post.path)
             let markdownURL = SiteMeta.absoluteAssetURL(for: post.path + ".md")
             let summary = post.excerpt.isEmpty ? post.topicTitle : post.excerpt
-            output += "- \(post.seoTitle) — \(summary): \(url)\n"
+            output += "- \(post.seriesTitle) — \(summary): \(url)\n"
             output += "  Markdown: \(markdownURL)\n"
         }
 
@@ -351,113 +341,5 @@ enum AgentDiscoveryPublisher {
             }
             return lhs.value > rhs.value
         }
-    }
-
-    private static func loadBlogPosts(projectDirectory: URL) -> [BlogPostSource] {
-        let postsDirectory = projectDirectory.appendingPathComponent("Content/post")
-        guard let fileURLs = try? FileManager.default.contentsOfDirectory(
-            at: postsDirectory,
-            includingPropertiesForKeys: nil
-        ) else {
-            return []
-        }
-
-        return fileURLs
-            .filter { $0.pathExtension == "md" }
-            .compactMap { parseBlogPost(at: $0) }
-            .sorted { $0.date > $1.date }
-    }
-
-    private static func parseBlogPost(at url: URL) -> BlogPostSource? {
-        guard let content = try? String(contentsOf: url, encoding: .utf8) else {
-            return nil
-        }
-
-        let components = content.components(separatedBy: "---")
-        guard components.count >= 3 else { return nil }
-
-        let frontmatter = components[1].trimmingCharacters(in: .whitespacesAndNewlines)
-        let body = components[2...].joined(separator: "---").trimmingCharacters(in: .whitespacesAndNewlines)
-
-        var title = url.deletingPathExtension().lastPathComponent
-        var date = Date()
-        var tags: [String] = []
-
-        for line in frontmatter.components(separatedBy: .newlines) {
-            let parts = line.components(separatedBy: ": ")
-            guard parts.count >= 2 else { continue }
-            let key = parts[0].trimmingCharacters(in: .whitespaces)
-            let value = parts[1...].joined(separator: ": ").trimmingCharacters(in: .whitespaces)
-
-            switch key {
-            case "title":
-                title = value
-            case "date":
-                date = parseBlogDate(value) ?? date
-            case "tags":
-                tags = value
-                    .split(separator: ",")
-                    .map { $0.trimmingCharacters(in: .whitespaces) }
-                    .filter { !$0.isEmpty }
-            default:
-                break
-            }
-        }
-
-        let slug = url.deletingPathExtension().lastPathComponent
-        return BlogPostSource(
-            slug: slug,
-            title: title,
-            date: date,
-            tags: tags,
-            excerpt: excerpt(from: body),
-            path: "/post/\(slug)",
-            sourceURL: url
-        )
-    }
-
-    private static func excerpt(from body: String) -> String {
-        let paragraph = body
-            .components(separatedBy: .newlines)
-            .map { $0.trimmingCharacters(in: .whitespaces) }
-            .first { line in
-                !line.isEmpty && !line.hasPrefix("#") && !line.hasPrefix("!") && !line.hasPrefix("```")
-            } ?? ""
-
-        let cleaned = paragraph
-            .replacingOccurrences(of: #"\[([^\]]*)\]\([^\)]*\)"#, with: "$1", options: .regularExpression)
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-
-        if cleaned.count <= 200 {
-            return cleaned
-        }
-
-        let truncated = String(cleaned.prefix(200))
-        if let lastSpace = truncated.lastIndex(of: " ") {
-            return String(truncated[..<lastSpace]) + "…"
-        }
-        return truncated + "…"
-    }
-
-    private static func parseBlogDate(_ value: String) -> Date? {
-        let iso8601 = ISO8601DateFormatter()
-        iso8601.formatOptions = [.withInternetDateTime]
-        if let parsed = iso8601.date(from: value) {
-            return parsed
-        }
-
-        let withTime = DateFormatter()
-        withTime.dateFormat = "yyyy-MM-dd HH:mm"
-        withTime.locale = Locale(identifier: "en_US_POSIX")
-        withTime.timeZone = TimeZone(identifier: "UTC")
-        if let parsed = withTime.date(from: value) {
-            return parsed
-        }
-
-        let dateOnly = DateFormatter()
-        dateOnly.dateFormat = "yyyy-MM-dd"
-        dateOnly.locale = Locale(identifier: "en_US_POSIX")
-        dateOnly.timeZone = TimeZone(identifier: "UTC")
-        return dateOnly.date(from: value)
     }
 }

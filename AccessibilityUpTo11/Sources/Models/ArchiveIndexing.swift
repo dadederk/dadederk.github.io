@@ -31,6 +31,6 @@ enum ArchiveIndexing {
 
     private static let tipPaths: Set<String> = Set(Days365Loader.allTags().compactMap { tag in
         guard Days365Loader.posts(withTag: tag).count > 1 else { return nil }
-        return "/365-days-ios-accessibility/tag/" + Days365Loader.tagSlug(for: tag)
+        return Days365Loader.tagPath(for: tag)
     })
 }

@@ -384,7 +384,7 @@ struct UniversalAppPage: StaticPage {
                 
                 // Legal content
                 Section {
-                    if let content = loadLegalContent() {
+                    if let content = AppsJSONLoader.legalDocuments.value[app.slug]?[pageType.fileName] {
                         MarkdownRenderer(content: content)
                     } else {
                         Text(pageType.notFoundMessage)
@@ -496,25 +496,6 @@ struct UniversalAppPage: StaticPage {
         }
     }
     
-    private func loadLegalContent() -> String? {
-        guard let app = findApp() else { return nil }
-        let folderName = app.legalContentDirectory
-            ?? app.title.replacingOccurrences(of: "!", with: "")
-        let contentPath = "AppsData/\(folderName)/\(pageType.fileName)"
-        
-        let url = URL(fileURLWithPath: contentPath)
-        guard FileManager.default.fileExists(atPath: url.path) else {
-            return nil
-        }
-        
-        do {
-            return try String(contentsOf: url)
-        } catch {
-            print("Error loading \(pageType.fileName) content: \(error)")
-            return nil
-        }
-    }
-
     private func isAppStoreLink(_ target: String) -> Bool {
         target.contains("apps.apple.com")
     }

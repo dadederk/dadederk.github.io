@@ -118,8 +118,7 @@ enum SitemapPublisher {
         var tagPageCount = 0
         BuildLogger.detail("Adding 365 Days tag URLs")
         for tag in allTags {
-            let tagSlug = Days365Loader.tagSlug(for: tag)
-            let baseTagPath = "/365-days-ios-accessibility/tag/\(tagSlug)"
+            let baseTagPath = Days365Loader.tagPath(for: tag)
             guard ArchiveIndexing.shouldIndex(path: baseTagPath) else { continue }
             let tagDate = Days365Loader.posts(withTag: tag)
                 .map { $0.modifiedDate ?? $0.date }

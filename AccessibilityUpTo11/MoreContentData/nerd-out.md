@@ -2,7 +2,7 @@
 title: NerdOut@Spotify
 type: podcast
 subtitle: "Episode 19: Engineering for Accessibility"
-imagePath: /Images/Site/More Content/Podcasts/NerdOut.jpeg
+imagePath: /Images/Site/MoreContent/Podcasts/NerdOut.jpeg
 imageDescription: Cover art for the 'NerdOut@Spotify' podcast episode. Icosahedron reflecting the blue color of the background and the pink floor, which has the number of the episod, 19. It says NerdOut and @Spotify, and the Spotify logo is on the top-left corner.
 preview: Dani joins Dave Zolotusky to discuss how designers and developers at Spotify can make accessibility part of their everyday work.
 actions:

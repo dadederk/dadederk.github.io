@@ -17,6 +17,9 @@ struct MoreContentData {
     
     // Helper struct for parsing markdown content
     struct ContentItem {
+        enum Kind: String { case publication, talk, podcast }
+
+        let type: Kind
         let title: String
         let subtitle: String?
         let description: String
@@ -24,7 +27,7 @@ struct MoreContentData {
         let publisher: String?
         let imagePath: String?
         let imageDescription: String?
-        let actions: [[String: String]]?
+        let actions: [ActionItem]
         let date: Date
         let appendToArchive: Bool
 

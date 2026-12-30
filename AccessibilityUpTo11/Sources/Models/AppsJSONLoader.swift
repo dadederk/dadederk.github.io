@@ -14,60 +14,36 @@ struct AppsJSONLoader {
         let includesUnpublishedApps = environment[
             includeUnpublishedAppsEnvironmentKey
         ] == "1"
-        let apps = loadApps().filter { app in
+        let apps = Self.apps.value.filter { app in
             app.isPublished || includesUnpublishedApps
         }
         return AppsData(apps: apps)
     }
     
-    private static func loadApps() -> [AppItem] {
-        guard let appsURL = getAppsURL() else { return [] }
-        
-        do {
-            let fileManager = FileManager.default
-            let files = try fileManager.contentsOfDirectory(at: appsURL, includingPropertiesForKeys: nil)
-            
-            var apps: [AppItem] = []
-            
-            for file in files where file.pathExtension == "json" {
-                do {
-                    let data = try Data(contentsOf: file)
-                    let decoder = JSONDecoder()
-                    let appData = try decoder.decode(AppItemJSON.self, from: data)
-                    apps.append(appData.toAppItem())
-                } catch {
-                    print("Error loading app content from \(file): \(error)")
-                }
-            }
-            
-            return apps.sorted { $0.order < $1.order }
-        } catch {
-            print("Error loading apps content from \(appsURL): \(error)")
-            return []
+    static let apps = RequiredContent {
+        let items: [AppItem] = try ContentFiles.load("AppsData", extension: "json") { url in
+            try ContentFiles.decode(AppItemJSON.self, at: url).toAppItem()
         }
+        guard Set(items.map(\.slug)).count == items.count else {
+            throw ContentError(URL(fileURLWithPath: "AppsData"), "Duplicate app slug")
+        }
+        return items.sorted { $0.order < $1.order }
     }
-    
-    private static func getAppsURL() -> URL? {
-        let currentPath = FileManager.default.currentDirectoryPath
-        
-        let possiblePaths = [
-            "\(currentPath)/AppsData",
-            "\(currentPath)/AccessibilityUpTo11/AppsData",
-            "AppsData",
-            "AccessibilityUpTo11/AppsData"
-        ]
-        
-        var isDirectory: ObjCBool = false
-        
-        for path in possiblePaths {
-            let url = URL(fileURLWithPath: path)
-            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue {
-                return url
+
+    static let legalDocuments = RequiredContent {
+        var documents: [String: [String: String]] = [:]
+        for app in loadAppsContent().apps {
+            let folder = app.legalContentDirectory ?? app.title.replacingOccurrences(of: "!", with: "")
+            for name in ["terms.md", "privacy.md"] {
+                let file = URL(fileURLWithPath: "AppsData/\(folder)/\(name)")
+                let body = try String(contentsOf: file, encoding: .utf8)
+                guard !body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                    throw ContentError(file, "Empty app document")
+                }
+                documents[app.slug, default: [:]][name] = body
             }
         }
-        
-        print("Warning: Could not find AppsData directory. Tried paths: \(possiblePaths)")
-        return nil
+        return documents
     }
 }
 

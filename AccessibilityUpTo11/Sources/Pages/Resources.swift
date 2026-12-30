@@ -13,7 +13,7 @@ struct Resources: StaticPage {
                 .padding(.bottom, DesignTokens.Spacing.introductionBottom)
                 .class("text-break")
 
-            ForEach(ResourcesMarkdownLoader.loadResources().sections) { section in
+            ForEach(ResourcesMarkdownLoader.resources.value.sections) { section in
                 ResourceSection(section: section)
             }
         }

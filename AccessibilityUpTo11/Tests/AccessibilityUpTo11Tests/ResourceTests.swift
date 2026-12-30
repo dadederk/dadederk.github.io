@@ -3,7 +3,7 @@ import XCTest
 
 final class ResourceTests: XCTestCase {
     func testCardsKeepPrimaryLinkSeparateFromCreditsAndDetails() throws {
-        let sections = ResourcesMarkdownLoader.parse("""
+        let sections = try ResourcesMarkdownLoader.parse("""
         # Apple
         ## Podcast
         * ![](/show.jpg) [Episode 1](https://show.test/1?a=b&c=d) [Show](https://show.test)
@@ -27,8 +27,8 @@ final class ResourceTests: XCTestCase {
         XCTAssertNil(groups.first?.items.last?.imagePath)
     }
 
-    func testSubsectionsStayUnderTheirOwnPlatform() {
-        let sections = ResourcesMarkdownLoader.parse("""
+    func testSubsectionsStayUnderTheirOwnPlatform() throws {
+        let sections = try ResourcesMarkdownLoader.parse("""
         # Apple Platforms
         ## Books
         * [First](https://first.test)
@@ -45,7 +45,7 @@ final class ResourceTests: XCTestCase {
 
     func testEveryPublishedBulletHasAResourceAndLocalArtwork() throws {
         let content = try String(contentsOfFile: "Resources/resources.md", encoding: .utf8)
-        let items = ResourcesMarkdownLoader.loadResources().sections.flatMap(\.subsections).flatMap(\.items)
+        let items = ResourcesMarkdownLoader.resources.value.sections.flatMap(\.subsections).flatMap(\.items)
         XCTAssertFalse(items.isEmpty)
         XCTAssertEqual(items.count, content.split(separator: "\n").filter { $0.hasPrefix("* ") }.count)
         for item in items {

@@ -5,7 +5,7 @@ import Ignite
 struct Days365Data: Identifiable {
     var id: String { fileName }
     let title: String
-    /// Search, sharing and feed title. The on-page heading keeps the curated topic.
+    /// Search and sharing title. The on-page heading keeps the curated topic.
     let seoTitle: String
     let author: String
     let date: Date
@@ -27,22 +27,15 @@ struct Days365Data: Identifiable {
     
     @MainActor func tagLinks() -> [Link] {
         tags.filter(Days365Loader.isNavigationTag).map { tag in
-            Link(target: path(forTag: tag)) {
+            Link(target: Days365Loader.tagPath(for: tag)) {
                 Badge(tag).role(.primary)
             }
             .relationship(.tag)
         }
     }
 
-    /// Absolute path for a given tag on the 365 Days section.
-    func path(forTag tag: String) -> String {
-        let slug = tag
-            .lowercased()
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: " ", with: "-")
-            .replacingOccurrences(of: "#", with: "")
-        return "/365-days-ios-accessibility/tag/\(slug)"
-    }
+    /// Keep the series number in feeds and discovery, even with an editorial search title.
+    var seriesTitle: String { "\(title): \(topicTitle)" }
 
     /// Curated topic for the on-page H1 (without the `Day N` prefix).
     var topicTitle: String {
@@ -61,58 +54,21 @@ struct Days365Data: Identifiable {
 
 /// Loader for 365 Days iOS Accessibility markdown content
 struct Days365Loader {
-    private static var cachedPosts: [Days365Data]?
-    
-    /// Load all 365 days posts from markdown files
-    static func loadPosts() -> [Days365Data] {
-        if let cached = cachedPosts {
-            return cached
-        }
-        
-        let postsDirectory = "Days365Content/Posts"
-        var posts: [Days365Data] = []
-        
-        do {
-            let fileManager = FileManager.default
-            let currentDirectory = URL(fileURLWithPath: fileManager.currentDirectoryPath)
-            let postsURL = currentDirectory.appendingPathComponent(postsDirectory)
-            
-            let fileURLs = try fileManager.contentsOfDirectory(at: postsURL, includingPropertiesForKeys: nil)
-                .filter { $0.pathExtension == "md" }
-                .sorted { $0.lastPathComponent < $1.lastPathComponent }
-            
-            for fileURL in fileURLs {
-                if let post = Self.parseMarkdownFile(at: fileURL) {
-                    posts.append(post)
-                }
-            }
-        } catch {
-            print("Error loading 365 days posts: \(error)")
-        }
-        
-        // Sort by day number (descending - newest first)
-        posts.sort { $0.dayNumber > $1.dayNumber }
-        
-        cachedPosts = posts
-        return posts
+    static let posts = RequiredContent {
+        try ContentFiles.load("Days365Content/Posts", parse: parseMarkdownFile(at:))
+            .sorted { $0.dayNumber > $1.dayNumber }
     }
-    
+
+    static func loadPosts() -> [Days365Data] { posts.value }
+
     /// Parse a single markdown file into Days365Data
-    private static func parseMarkdownFile(at url: URL) -> Days365Data? {
-        guard let content = try? String(contentsOf: url) else {
-            return nil
-        }
-        
+    static func parseMarkdownFile(at url: URL) throws -> Days365Data? {
+        let content = try String(contentsOf: url, encoding: .utf8)
         let fileName = url.lastPathComponent
-        
-        // Extract day number from filename (e.g., "day-001.md" -> 1)
-        let dayNumber = Self.extractDayNumber(from: fileName)
-        
-        // Split frontmatter and content
+        guard let match = fileName.wholeMatch(of: #/day-([0-9]{3})\.md/#),
+              let dayNumber = Int(match.1) else { return nil }
         let components = content.components(separatedBy: "---")
-        guard components.count >= 3 else {
-            return nil
-        }
+        guard components.count >= 3, components[0].isEmpty else { return nil }
         
         let frontmatter = components[1].trimmingCharacters(in: .whitespacesAndNewlines)
         let markdownContent = components[2...].joined(separator: "---").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -121,7 +77,7 @@ struct Days365Loader {
         var title = ""
         var seoTitleOverride: String?
         var author = ""
-        var date = Date()
+        var date: Date?
         var modifiedDate: Date?
         var tags: [String] = []
         var categories: [String] = []
@@ -145,9 +101,10 @@ struct Days365Loader {
             case "author":
                 author = value
             case "date":
-                date = Self.parseDate(value) ?? Date()
+                date = ContentFiles.parseDate(value)
             case "modified", "lastModified":
-                modifiedDate = Self.parseDate(value)
+                guard let parsed = ContentFiles.parseDate(value) else { return nil }
+                modifiedDate = parsed
             case "tags":
                 tags = Self.parseArrayValue(value)
             case "categories":
@@ -163,6 +120,8 @@ struct Days365Loader {
             }
         }
         
+        guard let date, title == "Day \(dayNumber)", !markdownContent.isEmpty else { return nil }
+
         // Keep worked examples and fenced code out of feed summaries.
         let excerpt = preview == nil
             ? Self.cleanMarkdownText(markdownContent)
@@ -196,43 +155,7 @@ struct Days365Loader {
         )
     }
 
-    private static func parseDate(_ value: String) -> Date? {
-        let iso8601Formatter = ISO8601DateFormatter()
-        iso8601Formatter.formatOptions = [.withInternetDateTime]
-        if let parsed = iso8601Formatter.date(from: value) {
-            return parsed
-        }
 
-        let customFormatter = DateFormatter()
-        customFormatter.dateFormat = "yyyy-MM-dd HH:mm"
-        customFormatter.locale = Locale(identifier: "en_US_POSIX")
-        customFormatter.timeZone = TimeZone(identifier: "UTC")
-        if let parsed = customFormatter.date(from: value) {
-            return parsed
-        }
-
-        let dateOnlyFormatter = DateFormatter()
-        dateOnlyFormatter.dateFormat = "yyyy-MM-dd"
-        dateOnlyFormatter.locale = Locale(identifier: "en_US_POSIX")
-        dateOnlyFormatter.timeZone = TimeZone(identifier: "UTC")
-        return dateOnlyFormatter.date(from: value)
-    }
-    
-    /// Extract day number from filename
-    private static func extractDayNumber(from fileName: String) -> Int {
-        let pattern = "day-(\\d+)\\.md"
-        let regex = try? NSRegularExpression(pattern: pattern)
-        let range = NSRange(location: 0, length: fileName.count)
-        
-        if let match = regex?.firstMatch(in: fileName, options: [], range: range),
-           let dayRange = Range(match.range(at: 1), in: fileName) {
-            let dayString = String(fileName[dayRange])
-            return Int(dayString) ?? 0
-        }
-        
-        return 0
-    }
-    
     /// Parse array values from YAML (handles both comma-separated and bracket format)
     private static func parseArrayValue(_ value: String) -> [String] {
         let trimmedValue = value.trimmingCharacters(in: .whitespaces)
@@ -341,21 +264,16 @@ struct Days365Loader {
         return truncated.trimmingCharacters(in: .whitespacesAndNewlines) + "…"
     }
     
-    /// Get posts by tag (searches both frontmatter tags and content hashtags)
-    static func posts(withTag tag: String) -> [Days365Data] {
-        let name = (legacyTagNames[tagSlug(for: tag)] ?? tag).lowercased()
-        return loadPosts().filter { post in
-            // Check frontmatter tags
-            let hasFrontmatterTag = post.tags.contains { $0.lowercased() == name }
-            
-            // Check content hashtags
-            let contentHashtags = extractHashtags(from: post.content)
-            let hasContentHashtag = contentHashtags.contains { $0.lowercased() == name }
-            
-            return hasFrontmatterTag || hasContentHashtag
-        }
+    static func tagPath(for tag: String) -> String {
+        "/365-days-ios-accessibility/tag/\(tagSlug(for: tag))"
     }
-    
+
+    static func posts(withTag tag: String) -> [Days365Data] {
+        let slug = tagSlug(for: tag)
+        let key = legacyTagNames[slug].map { tagSlug(for: $0) } ?? slug
+        return index.postsBySlug[key] ?? []
+    }
+
     /// Normalized slug for a tag name (used for URLs and deduplication).
     static func tagSlug(for tag: String) -> String {
         tag
@@ -379,62 +297,42 @@ struct Days365Loader {
         legacyTagNames[tagSlug(for: tag)] == nil
     }
 
-    /// Get all unique tags (from frontmatter and content hashtags), deduplicated by URL slug.
-    static func allTags() -> [String] {
-        let allPosts = loadPosts()
-        var tagCounts: [String: Int] = [:]
+    static func allTags() -> [String] { index.labels }
 
-        func record(_ tag: String) {
-            let trimmed = tag.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !trimmed.isEmpty else { return }
-            tagCounts[trimmed, default: 0] += 1
-        }
+    // Extract hashtags once. A post may mention a front-matter tag again in its body.
+    private static let index = TagIndex(posts: loadPosts())
 
-        for post in allPosts {
-            post.tags.forEach(record)
-            extractHashtags(from: post.content).forEach(record)
-        }
+    private struct TagIndex {
+        var postsBySlug: [String: [Days365Data]] = [:]
+        var slugsByPost: [String: Set<String>] = [:]
+        let labels: [String]
 
-        var canonicalBySlug: [String: String] = [:]
-        var countBySlug: [String: Int] = [:]
-
-        for (tag, count) in tagCounts {
-            let slug = tagSlug(for: tag)
-            let existingCount = countBySlug[slug, default: 0]
-            if count > existingCount {
-                canonicalBySlug[slug] = tag
-                countBySlug[slug] = count
-            } else if count == existingCount,
-                      let existing = canonicalBySlug[slug],
-                      tag.localizedCaseInsensitiveCompare(existing) == .orderedAscending {
-                canonicalBySlug[slug] = tag
+        init(posts: [Days365Data]) {
+            var counts: [String: [String: Int]] = [:]
+            for post in posts {
+                var slugs = Set<String>()
+                for tag in post.tags + extractHashtags(from: post.content) {
+                    let slug = tagSlug(for: tag)
+                    guard !slug.isEmpty else { continue }
+                    counts[slug, default: [:]][tag, default: 0] += 1
+                    if slugs.insert(slug).inserted {
+                        postsBySlug[slug, default: []].append(post)
+                    }
+                }
+                slugsByPost[post.id] = slugs
             }
-        }
-
-        return canonicalBySlug.values.sorted {
-            $0.localizedCaseInsensitiveCompare($1) == .orderedAscending
+            labels = counts.values.compactMap { spellings in
+                spellings.sorted {
+                    $0.value == $1.value ? $0.key < $1.key : $0.value > $1.value
+                }.first?.key
+            }.sorted { $0.localizedCaseInsensitiveCompare($1) == .orderedAscending }
         }
     }
-    
-    /// Extract hashtags from markdown content
+
     static func extractHashtags(from content: String) -> [String] {
-        let hashtagPattern = #"#([a-zA-Z0-9_-]+)"#
-        
-        guard let regex = try? NSRegularExpression(pattern: hashtagPattern, options: []) else {
-            return []
-        }
-        
-        let range = NSRange(content.startIndex..., in: content)
-        let matches = regex.matches(in: content, options: [], range: range)
-        
-        return matches.compactMap { match in
-            if let hashtagRange = Range(match.range(at: 1), in: content) {
-                return String(content[hashtagRange])
-            }
-            return nil
-        }
+        content.matches(of: #/#([a-zA-Z0-9_-]+)/#).map { String($0.1) }
     }
-    
+
     /// Find post by filename (without extension)
     static func post(withFileName fileName: String) -> Days365Data? {
         return loadPosts().first { post in
@@ -452,11 +350,7 @@ struct Days365Loader {
         let generalTagNames = ["accessibility", "a11y", "ios"]
         let generalTags = Set(generalTagNames.map { $0.lowercased() })
         
-        // Get all tags from the current post (both frontmatter and content hashtags)
-        let currentPostTags = Set(
-            (post.tags + extractHashtags(from: post.content)).map { $0.lowercased() }
-        )
-        
+        let currentPostTags = index.slugsByPost[post.id] ?? []
         // Separate specific tags from general tags
         let specificTags = currentPostTags.filter { !generalTags.contains($0) }
         
@@ -475,17 +369,13 @@ struct Days365Loader {
         // First, fill as many slots as possible from posts sharing specific tags
         if !specificTags.isEmpty {
             let specificMatches = allPosts.filter { candidate in
-                guard !usedPostIds.contains(candidate.id) else { return false }
-                let candidateTags = Set(
-                    (candidate.tags + extractHashtags(from: candidate.content)).map { $0.lowercased() }
-                )
-                return !specificTags.isDisjoint(with: candidateTags)
+                candidate.id != post.id && !specificTags.isDisjoint(with: index.slugsByPost[candidate.id] ?? [])
             }
-            
+
             let byScore = Dictionary(grouping: specificMatches) { candidate in
-                Self.sharedTagCount(between: specificTags, and: candidate)
+                specificTags.intersection(index.slugsByPost[candidate.id] ?? []).count
             }
-            
+
             for score in byScore.keys.sorted(by: >) {
                 if relatedPosts.count >= limit { break }
                 appendFromCandidates(byScore[score] ?? [])
@@ -513,11 +403,6 @@ struct Days365Loader {
         }
         
         return relatedPosts
-    }
-    
-    private static func sharedTagCount(between specificTags: Set<String>, and post: Days365Data) -> Int {
-        let postTags = Set((post.tags + extractHashtags(from: post.content)).map { $0.lowercased() })
-        return specificTags.intersection(postTags).count
     }
     
     /// Prefer posts with images, with light shuffling within each group.

@@ -585,6 +585,27 @@ func runChecks(for check: PageCheck, buildDirectory: URL) -> PageResult {
     return PageResult(label: check.label, relativePath: check.relativePath, failures: failures)
 }
 
+/// Numbered 365 Days archives need a route back and controls that wrap on narrow screens.
+/// Retired routes are redirects and have no navigation of their own.
+func archivePaginationFailure(in html: String, path: String) -> String? {
+    guard let route = path.wholeMatch(of: #/(365-days-ios-accessibility(?:/tag/[^/]+)?)/page-([0-9]+)/index\.html/#),
+          let page = Int(route.2), !html.contains(#"http-equiv="refresh""#) else { return nil }
+
+    guard let navigation = html.firstMatch(of: #/(?s)<nav\b[^>]*aria-label="Post pages"[^>]*>(.*?)</nav>/#)?.1 else {
+        return "Missing labelled post navigation"
+    }
+    guard navigation.contains(#/flex-wrap:\s*wrap\b/#) else {
+        return "Post navigation must allow links to wrap"
+    }
+    let previous = page == 2 ? "/\(route.1)/" : "/\(route.1)/page-\(page - 1)/"
+    guard navigation.matches(of: #/<a\b[^>]*>/#).contains(where: {
+        $0.0.contains(#"rel="prev""#) && $0.0.contains(#"href="\#(previous)""#)
+    }) else {
+        return "Missing previous page link to \(previous)"
+    }
+    return nil
+}
+
 func runSiteWideChecks(buildDirectory: URL) -> PageResult {
     var failures: [String] = []
     guard let enumerator = FileManager.default.enumerator(
@@ -602,20 +623,20 @@ func runSiteWideChecks(buildDirectory: URL) -> PageResult {
     for case let file as URL in enumerator where file.pathExtension.lowercased() == "html" {
         do {
             let html = try loadHTML(at: file)
+            let relative = file.path.replacingOccurrences(of: buildDirectory.path + "/", with: "")
+            if let failure = archivePaginationFailure(in: html, path: relative) {
+                failures.append("\(relative): \(failure)")
+            }
             if let failure = assertMetaTagsAreWellFormed(in: html) {
-                let relative = file.path.replacingOccurrences(of: buildDirectory.path + "/", with: "")
                 failures.append("\(relative): \(failure)")
             }
             if let failure = assertSingleCanonical(in: html) {
-                let relative = file.path.replacingOccurrences(of: buildDirectory.path + "/", with: "")
                 failures.append("\(relative): \(failure)")
             }
             if let failure = assertIndexablePageHasOneH1(in: html) {
-                let relative = file.path.replacingOccurrences(of: buildDirectory.path + "/", with: "")
                 failures.append("\(relative): \(failure)")
             }
             if let failure = brokenInternalLink(in: html, buildDirectory: buildDirectory) {
-                let relative = file.path.replacingOccurrences(of: buildDirectory.path + "/", with: "")
                 failures.append("\(relative): \(failure)")
             }
             if failures.count >= 20 { break }

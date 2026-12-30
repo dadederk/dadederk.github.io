@@ -2,7 +2,7 @@
 title: Swift Over Coffee
 type: podcast
 subtitle: "S4E7: Progress over perfection"
-imagePath: /Images/Site/More Content/Podcasts/SwiftOverCoffee.jpeg
+imagePath: /Images/Site/MoreContent/Podcasts/SwiftOverCoffee.jpeg
 imageDescription: Logo for the 'Swift over Coffee' podcast, showing a stylized blue bird shaped like the Swift logo, with its body forming a top-down view of a coffee cup. The text 'Swift Over Coffee' appears below.
 preview: Where do you start with accessibility? At ARCtic, Mikaela and Paul ask Dani, Rob Whitaker and Klemens Strasser how to take that first step.
 actions:

@@ -15,7 +15,7 @@ struct Days365AllTagsSection: HTML {
 
                 HStack(spacing: .small) {
                     ForEach(allTags) { tagName in
-                        Link(target: path(forTag: tagName)) {
+                        Link(target: Days365Loader.tagPath(for: tagName)) {
                             Badge(tagName)
                                 .role(.primary)
                         }
@@ -29,15 +29,5 @@ struct Days365AllTagsSection: HTML {
             .border(.gray, edges: .top)
             .margin(.top, 8)
         }
-    }
-
-    private func path(forTag tag: String) -> String {
-        let slug = tag
-            .lowercased()
-            .trimmingCharacters(in: .whitespacesAndNewlines)
-            .replacingOccurrences(of: " ", with: "-")
-            .replacingOccurrences(of: "#", with: "")
-
-        return "/365-days-ios-accessibility/tag/\(slug)"
     }
 }

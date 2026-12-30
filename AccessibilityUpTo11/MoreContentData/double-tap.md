@@ -3,7 +3,7 @@ preview: Shaun Preece and Dani explore how people play RetroRapid and how Xarra 
 title: Double Tap
 type: podcast
 subtitle: "Weekend: Building Accessible Games and Reading Tools"
-imagePath: /Images/Site/More Content/Podcasts/DoubleTap.png
+imagePath: /Images/Site/MoreContent/Podcasts/DoubleTap.png
 imageDescription: Double Tap wordmark in black outline lettering on a white background.
 actions:
   - title: Watch on YouTube

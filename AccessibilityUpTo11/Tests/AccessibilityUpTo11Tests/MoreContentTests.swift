@@ -29,10 +29,10 @@ final class MoreContentTests: XCTestCase {
         for item in MarkdownContentLoader.loadAllContentItems() where item.appendToArchive {
             let path = try XCTUnwrap(item.imagePath)
             XCTAssertTrue(FileManager.default.fileExists(atPath: "Assets" + path), path)
-            let actions = try XCTUnwrap(item.actions)
+            let actions = item.actions
             XCTAssertFalse(actions.isEmpty)
             for action in actions {
-                let target = try XCTUnwrap(action["target"])
+                let target = action.target
                 XCTAssertEqual(URL(string: target)?.scheme, "https", target)
             }
         }

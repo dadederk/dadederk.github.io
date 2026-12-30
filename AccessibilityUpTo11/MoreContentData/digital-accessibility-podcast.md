@@ -2,7 +2,7 @@
 title: The Digital Accessibility Podcast, with Joe James
 type: podcast
 subtitle: "Episode 8: Dani Devesa Derksen-Staats - Ex-Spotify"
-imagePath: /Images/Site/More Content/Podcasts/DigitalAccessibilityPodcast.png
+imagePath: /Images/Site/MoreContent/Podcasts/DigitalAccessibilityPodcast.png
 imageDescription: Logo for the 'The Digital Accessibility Podcast'. Green circle with grey background containing the PCR Digital logo, name of the podcast, the text 'Hosted by Joe James', and three icons: a radio microphone, the universal accessibility logo, and a wheelchair logo.
 preview: Dani tells Joe what he learned at Spotify and how small changes in everyday iOS development can improve accessibility.
 actions:

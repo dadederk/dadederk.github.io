@@ -4,7 +4,7 @@ title: Fostering An Accessibility Culture
 type: publication
 subtitle: ""
 publisher: Smashing Magazine
-imagePath: /Images/Site/More Content/Publications/FosteringAnAccessibilityCulture.png
+imagePath: /Images/Site/MoreContent/Publications/FosteringAnAccessibilityCulture.png
 imageDescription: Smashing Magazine's logo consisting of an S in a tilted glossy red square.
 actions:
   - title: Smashing Magazine

@@ -110,6 +110,8 @@ To skip it for a local-only run:
 SKIP_SOCIAL_META_CHECK=1 swift run
 ```
 
+The HTML checks cover numbered 365 Days archives, including previous-page links and wrapping controls. To check reflow in a browser, open the second page of the series and the VoiceOver tag archive at 320 and 1280 CSS pixels. Try light and dark appearances with normal and 200% text. Check that the page count stays above the links, both links receive visible keyboard focus and the document has no horizontal scrolling.
+
 ## RSS Feed Generation
 
 The regular build generates all three feeds and validates their XML before installing the site. Ignite writes `feed.rss`. `RSSPublisher` writes `365-days-feed.rss` and `off-topic-feed.rss` from their respective collections.

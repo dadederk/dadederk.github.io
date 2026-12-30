@@ -4,7 +4,7 @@ title: Developing Accessible iOS Apps
 type: publication
 subtitle: ""
 publisher: Published by Apress
-imagePath: /Images/Site/More Content/Publications/DevelopingAccessibleIOSAppsBook.jpeg
+imagePath: /Images/Site/MoreContent/Publications/DevelopingAccessibleIOSAppsBook.jpeg
 imageDescription: Book titled Developing Accessible iOS Apps by Daniel Devesa Derksen-Staats, published by Apress. The cover features red and yellow apple on a black background with yellow text.
 actions:
   - title: Springer

@@ -6,6 +6,7 @@ struct AccessibilityUpTo11Website {
     static func main() async {
         let projectDirectory = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
         do {
+            try ContentFiles.validate()
             try ImageOptimizationPublisher.preflight()
             try await BuildOutput.publish(in: projectDirectory) { buildDirectory in
                 var site = AccessibilityUpTo11Site()
@@ -17,6 +18,7 @@ struct AccessibilityUpTo11Website {
                 // Generate responsive image derivatives and rewrite image markup before
                 // the remaining publishers validate or deploy the generated HTML.
                 try ImageOptimizationPublisher.publish(in: buildDirectory)
+                try LegacyArtworkPublisher.publish(in: buildDirectory)
 
                 try RSSPublisher.publish(in: buildDirectory)
                 try SitemapPublisher.publish(in: buildDirectory)
@@ -165,7 +167,6 @@ struct AccessibilityUpTo11Site: Site {
     var staticPages: [any StaticPage] {
         var pages: [any StaticPage] = [
             Blog(),
-            // Days365(), // Removed - now handled by Days365StaticPages.generateAllPages()
             About(),
             PublicationsPage(),
             TalksPage(),

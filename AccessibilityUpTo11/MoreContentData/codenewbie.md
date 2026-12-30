@@ -3,7 +3,7 @@ title: CodeNewbie
 type: podcast
 subtitle: "S24E3: Building Products for Everyone"
 appendToArchive: true
-imagePath: /Images/Site/More Content/Podcasts/CodeNewbie.png
+imagePath: /Images/Site/MoreContent/Podcasts/CodeNewbie.png
 imageDescription: CodeNewbie Podcast in white on purple with a hashtag in a speech bubble.
 actions:
   - title: Audio and transcript

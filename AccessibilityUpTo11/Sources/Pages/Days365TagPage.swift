@@ -9,13 +9,7 @@ struct Days365TagPage: StaticPage {
         Days365Loader.tagSlug(for: tag)
     }
 
-    private var basePath: String {
-        "/365-days-ios-accessibility/tag/\(tagSlug)"
-    }
-
-    private func path(forPage page: Int) -> String {
-        page == 1 ? basePath : "\(basePath)/page-\(page)"
-    }
+    private var basePath: String { Days365Loader.tagPath(for: tag) }
 
     private var heading: String {
         switch tagSlug {
@@ -34,7 +28,7 @@ struct Days365TagPage: StaticPage {
         pageNumber == 1 ? heading : "\(heading) - Page \(pageNumber)"
     }
 
-    var path: String { path(forPage: pageNumber) }
+    var path: String { ArchivePagination.path(basePath, page: pageNumber) }
 
     var description: String {
         let count = Days365Loader.posts(withTag: tag).count
@@ -118,59 +112,10 @@ struct Days365TagPage: StaticPage {
                         }
                     }
 
-                    if totalPages > 1 {
-                        Section {
-                            VStack(spacing: 16) {
-                                Text("Showing \(startIndex + 1)-\(endIndex) of \(allPosts.count) posts")
-                                    .font(.body)
-                                    .foregroundStyle(.secondary)
-
-                                HStack(spacing: 12) {
-                                    if pageNumber > 1 {
-                                        Link("← Previous", target: path(forPage: pageNumber - 1))
-                                            .padding(.vertical, .small)
-                                            .padding(.horizontal)
-                                            .border(.gray)
-                                            .cornerRadius(6)
-                                    } else {
-                                        Text("← Previous")
-                                            .padding(.vertical, .small)
-                                            .padding(.horizontal)
-                                            .border(.gray)
-                                            .cornerRadius(6)
-                                            .foregroundStyle(.secondary)
-                                            .style(.opacity, "0.6")
-                                    }
-
-                                    Spacer()
-
-                                    Text("Page \(pageNumber) of \(totalPages)")
-                                        .font(.body)
-                                        .foregroundStyle(.secondary)
-
-                                    Spacer()
-
-                                    if pageNumber < totalPages {
-                                        Link("Next →", target: path(forPage: pageNumber + 1))
-                                            .padding(.vertical, .small)
-                                            .padding(.horizontal)
-                                            .border(.gray)
-                                            .cornerRadius(6)
-                                    } else {
-                                        Text("Next →")
-                                            .padding(.vertical, .small)
-                                            .padding(.horizontal)
-                                            .border(.gray)
-                                            .cornerRadius(6)
-                                            .foregroundStyle(.secondary)
-                                            .style(.opacity, "0.6")
-                                    }
-                                }
-                            }
-                        }
-                        .padding(.top)
-                        .padding(.horizontal)
-                    }
+                    ArchivePagination(
+                        basePath: basePath, page: pageNumber, pageCount: totalPages,
+                        range: startIndex..<endIndex, total: allPosts.count
+                    )
                 } else {
                     Text("No posts found with the tag \"\(tag)\".")
                         .font(.body)
@@ -178,11 +123,13 @@ struct Days365TagPage: StaticPage {
                         .padding(.vertical)
                 }
             }
+            .class("w-100")
             .padding(.bottom)
 
             Days365AllTagsSection()
         }
         .horizontalAlignment(.leading)
+        .style(.overflowWrap, "anywhere")
     }
 }
 
