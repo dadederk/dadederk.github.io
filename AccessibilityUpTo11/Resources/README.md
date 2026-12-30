@@ -22,7 +22,7 @@ and use a small local image in `Assets/Images/Site/Resources`.
 Third-party artwork belongs to its respective owners and is excluded from
 the site's content licence.
 
-- Springer Nature supplied the covers for [Developing Inclusive Mobile Apps](https://media.springernature.com/w153/springer-static/cover/book/978-1-4842-5814-9.jpg) and [Beyond Accessibility Compliance](https://media.springernature.com/w153/springer-static/cover/book/978-1-4842-7948-9.jpg).
+- Springer Nature supplied the covers for [Developing Inclusive Mobile Apps (2nd edition)](https://media.springernature.com/w153/springer-static/cover/book/979-8-8688-2809-6.jpg) and [Beyond Accessibility Compliance](https://media.springernature.com/w153/springer-static/cover/book/978-1-4842-7948-9.jpg).
 - [Create with Swift](https://www.createwithswift.com/make-it-accessible/), [Mobile A11y](https://mobilea11y.com/apple-touch-icon.png), [Appt News](https://www.appt.news) and [Appt](https://appt.org/en/apple-touch-icon.png) use their site icons.
 - [Swift TO](https://www.youtube.com/@swiftconfto) and [CVS Health](https://github.com/cvs-health) use their channel and organisation logos.
 - [AppleVis](https://podcasts.apple.com/gb/podcast/id478403062?i=1000717782590) and [Parallel](https://www.relay.fm/parallel/81) use their podcast covers.

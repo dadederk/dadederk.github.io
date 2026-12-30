@@ -1,7 +1,7 @@
 # Apple Platforms
 
 ## Books
-* ![](/Images/Site/Resources/DevelopingInclusiveMobileApps.jpg) [Developing Inclusive Mobile Apps](https://link.springer.com/book/10.1007/978-1-4842-5814-9) [Rob Whitaker](https://mastodon.social/@Rwapp) (Apress)
+* ![](/Images/Site/Resources/DevelopingInclusiveMobileApps.jpg) [Developing Inclusive Mobile Apps (2nd edition)](https://link.springer.com/book/10.1007/979-8-8688-2809-6) [Rob Whitaker](https://mastodon.social/@Rwapp) (Apress)
   Building Accessible Apps for iOS and Android
 
 ## Articles
