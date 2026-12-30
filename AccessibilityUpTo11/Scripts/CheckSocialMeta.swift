@@ -663,8 +663,8 @@ func pageChecks() -> [PageCheck] {
             expectedImageSubstring: "imageDay233.jpeg",
             expectedDescriptionSubstring: nil,
             expectedTitleSubstring: "Day 233:",
-            expectedJSONLDHeadlineSubstring: "Multiple inputs for accessible spatial experiences",
-            expectedPageHeadingSubstring: "Multiple inputs for accessible spatial experiences",
+            expectedJSONLDHeadlineSubstring: "Different ways to interact with apps in visionOS",
+            expectedPageHeadingSubstring: "Different ways to interact with apps in visionOS",
             requiresAbsoluteImageURLs: true,
             maxDescriptionLength: 160
         ),

@@ -6,7 +6,9 @@ struct Days365AsArticlePreview: HTML {
 
     @MainActor var body: some HTML {
         ArticleCard(
-            path: post.path, image: post.image, title: post.topicTitle,
+            path: post.path,
+            image: post.image ?? "/Images/Site/More Content/Talks/365DaysIOSAccessibility.webp",
+            title: post.topicTitle,
             seriesLabel: post.title, summary: post.preview ?? post.excerpt,
             tags: post.tagLinks(), isSubsection: isSubsection
         )
