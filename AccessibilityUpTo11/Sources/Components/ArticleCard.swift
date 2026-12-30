@@ -4,6 +4,7 @@ import Ignite
 struct ArticleCard: HTML {
     let path: String
     let image: String?
+    var imageOpacity: Double = 1
     let title: String
     var seriesLabel: String? = nil
     let summary: String
@@ -15,7 +16,9 @@ struct ArticleCard: HTML {
         Section {
             LinkGroup(target: path) {
                 if let image {
-                    Image(decorative: image).class("card-img-top")
+                    Image(decorative: image)
+                        .class("card-img-top")
+                        .opacity(imageOpacity)
                 }
                 Section {
                     if let seriesLabel {
