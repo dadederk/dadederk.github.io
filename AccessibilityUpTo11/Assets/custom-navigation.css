@@ -134,20 +134,20 @@ body[data-current-page="/more-content"] .navbar .nav-item.dropdown .dropdown-tog
     transition: none !important;
 }
 
-/* Keep the larger type local to the topic directory. The stack owns the gaps. */
-.topic-cloud > a {
+/* Shared by the topic directory, post headers and cards. Each stack owns its gaps. */
+a[rel~="tag"] {
     display: flex;
     text-decoration: none;
     max-width: 100%;
     border-radius: var(--bs-border-radius-pill);
 }
 
-.topic-cloud > a:focus-visible {
+a[rel~="tag"]:focus-visible {
     outline: 2px solid var(--bs-body-color);
     outline-offset: 2px;
 }
 
-.topic-cloud > a .badge {
+a[rel~="tag"] .badge {
     --bs-badge-font-size: 0.875em;
     --bs-badge-font-weight: 600;
     --bs-badge-padding-y: 0.25em;
@@ -160,7 +160,7 @@ body[data-current-page="/more-content"] .navbar .nav-item.dropdown .dropdown-tog
     outline-offset: -1px;
 }
 
-.topic-cloud > a:is(:hover, :focus-visible) .badge {
+a[rel~="tag"]:is(:hover, :focus-visible) .badge {
     text-decoration: underline;
     text-underline-offset: 0.125em;
 }
