@@ -476,7 +476,7 @@ picture.responsive-picture > img {
 }
 
 .article-card-link:hover .article-card-title,
-:is(.app-card, .press-card) .stretched-link:hover { text-decoration-thickness: .14em; }
+:is(.app-card, .press-card, .resource-card) .stretched-link:hover { text-decoration-thickness: .14em; }
 .article-card-link .card-header { border-radius: 0; }
 .article-card-link .responsive-picture { width: 100%; }
 
@@ -486,10 +486,63 @@ picture.responsive-picture > img {
     flex-direction: column;
 }
 
-/* The stretched link draws one focus ring around the entire press card. */
-.press-card .stretched-link:focus-visible { outline: none; }
-.press-card .stretched-link:focus-visible::after {
+/* The stretched link draws one focus ring around the entire card. */
+:is(.press-card, .resource-card) .stretched-link:focus-visible { outline: none; }
+:is(.press-card, .resource-card) .stretched-link:focus-visible::after {
     border-radius: var(--bs-card-inner-border-radius);
+}
+
+.resource-groups,
+.resource-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+    width: 100%;
+}
+
+.resource-card {
+    container-type: inline-size;
+    overflow-wrap: anywhere;
+}
+
+.resource-card > .card-body {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.resource-card h4 { font-size: 1.25rem; }
+
+/* Keep the same leading space for book covers and square icons, including
+   the picture wrappers added by the production build. */
+.resource-card :is(img, picture) {
+    display: block;
+    flex: none;
+    width: 4.5rem;
+}
+
+.resource-card img {
+    height: auto;
+    border-radius: .5rem;
+    background: var(--site-paper);
+}
+
+/* Author and publisher links need their own targets above the title link. */
+.resource-card p a {
+    position: relative;
+    z-index: 2;
+}
+
+@container (max-width: 24rem) {
+    .resource-card > .card-body { padding: .75rem; }
+    .resource-card h4 { font-size: 1.125rem; }
+    .resource-card :is(img, picture) { width: min(3.25rem, 64px); }
+}
+
+@container (max-width: 15rem) {
+    .resource-card > .card-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
 /* Limit Bootstrap's stretched app link to the header, clear of the action row. */
@@ -514,7 +567,7 @@ picture.responsive-picture > img {
     padding-top: var(--bs-card-cap-padding-y);
 }
 .article-card-link:focus-visible,
-:is(.app-card, .press-card) .stretched-link:focus-visible::after {
+:is(.app-card, .press-card, .resource-card) .stretched-link:focus-visible::after {
     outline: 3px solid var(--bs-body-color);
     outline-offset: -3px;
 }

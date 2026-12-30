@@ -1,29 +1,20 @@
-import Foundation
 import Ignite
 
 struct Resources: StaticPage {
     var title = "iOS Accessibility Resources"
     var description = "A curated collection of iOS accessibility books, articles, talks, tools, and guidance for building inclusive mobile apps."
-    
+
     @MainActor var body: some HTML {
         VStack(alignment: .leading) {
-            // Page heading - proper H1
-            Text("I've Found All These Resources Incredibly Useful")
-                .pageHeading()
-            
-            // Description
-            Text("A curated collection of accessibility resources, books, articles, talks, and more to help you build inclusive mobile applications.")
-                .font(.body)
-                .horizontalAlignment(.leading)
+            Text("Resources")
+                .pageHeading(breakLongWords: true)
+
+            Text("Books, talks and tools I’ve found useful for building accessible apps.")
                 .padding(.bottom, DesignTokens.Spacing.introductionBottom)
-            
-            // Main resources content with proper semantic structure
-            let resourcesData = ResourcesData.loadContent()
-            
-            Section {
-                ForEach(resourcesData.sections) { section in
-                    ResourceSection(section: section)
-                }
+                .class("text-break")
+
+            ForEach(ResourcesMarkdownLoader.loadResources().sections) { section in
+                ResourceSection(section: section)
             }
         }
     }

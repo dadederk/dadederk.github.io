@@ -1,64 +1,78 @@
-import Foundation
 import Ignite
 
-/// Parse markdown text to HTML for simple inline formatting
-private func parseMarkdownToHTML(_ text: String) -> String {
-    var result = text
-    
-    // Parse links [text](url)
-    result = result.replacingOccurrences(of: #"\[([^\]]+)\]\(([^)]+)\)"#, with: "<a href=\"$2\">$1</a>", options: .regularExpression)
-    
-    // Parse bold text **text** or __text__
-    result = result.replacingOccurrences(of: #"\*\*(.*?)\*\*"#, with: "<strong>$1</strong>", options: .regularExpression)
-    result = result.replacingOccurrences(of: #"__(.*?)__"#, with: "<strong>$1</strong>", options: .regularExpression)
-    
-    // Parse italic text *text* or _text_
-    result = result.replacingOccurrences(of: #"\*(.*?)\*"#, with: "<em>$1</em>", options: .regularExpression)
-    result = result.replacingOccurrences(of: #"_(.*?)_"#, with: "<em>$1</em>", options: .regularExpression)
-    
-    return result
-}
-
-/// A reusable component for displaying a resource section with title and subsections
 struct ResourceSection: HTML {
     let section: ResourceSectionData
-    
+
     @MainActor var body: some HTML {
         Section {
-            // Section heading - proper H2
             Text(section.title)
                 .font(.title2)
                 .fontWeight(.bold)
-                .horizontalAlignment(.leading)
+                .class("text-break")
+                .margin(.bottom, .none)
                 .padding(.bottom, DesignTokens.Spacing.sectionHeadingBottom)
-            
-            ForEach(section.subsections) { subsection in
-                ResourceSubsection(subsection: subsection)
+
+            Section {
+                ForEach(section.subsections) { subsection in
+                    ResourceSubsection(subsection: subsection)
+                }
             }
+            .class("resource-groups", "gap-3")
         }
         .padding(.bottom, DesignTokens.Spacing.sectionVertical)
     }
 }
 
-/// A reusable component for displaying a resource subsection with title and items
-struct ResourceSubsection: HTML {
+private struct ResourceSubsection: HTML {
     let subsection: ResourceSubsectionData
-    
+
     @MainActor var body: some HTML {
-        VStack(alignment: .leading, spacing: 12) {
-            // Subsection heading - proper H3
+        Section {
             Text(subsection.title)
                 .font(.title3)
                 .fontWeight(.semibold)
-                .horizontalAlignment(.leading)
-                .padding(.bottom, 4)
-            
-            // Resources list
+                .class("text-break", "mb-2")
+
             List(subsection.items) { item in
-                Text(parseMarkdownToHTML(item.markdownText))
-                    .font(.body)
+                ResourceCard(item: item)
+            }
+            // Preserve list semantics in Safari when removing the bullets.
+            .attribute("role", "list")
+            .class("resource-list", "list-unstyled", "mb-0", "gap-2", "gap-md-3", "flex-grow-1")
+        }
+        .class("d-flex", "flex-column")
+        .style(.gridColumn, subsection.items.count > 1 ? "1 / -1" : "auto")
+    }
+}
+
+private struct ResourceCard: HTML {
+    let item: ResourceItem
+
+    @MainActor var body: some HTML {
+        Card {
+            if let path = item.imagePath {
+                Image(decorative: path)
+            }
+            Section {
+                Text {
+                    Link(item.title, target: item.url)
+                        .class("stretched-link")
+                        .foregroundStyle(.body)
+                }
+                .font(.title4)
+                .class("mb-1")
+
+                if !item.credit.isEmpty {
+                    Text(markdown: item.credit)
+                        .foregroundStyle(.secondary)
+                        .margin(.bottom, .none)
+                }
+                if !item.detail.isEmpty {
+                    Text(markdown: item.detail)
+                        .class("mt-1", "mb-0")
+                }
             }
         }
-        .padding(.bottom, DesignTokens.Spacing.sectionVertical)
+        .class("resource-card", "h-100")
     }
 }
