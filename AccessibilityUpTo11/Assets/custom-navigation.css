@@ -678,8 +678,46 @@ picture.responsive-picture > img {
     display: block;
 }
 
-#community-projects {
-    --featured-artwork-width: 7rem;
+/* Match the Sponsored by Indies wordmark and scale it as a single unit. */
+.indies-wordmark {
+    container-type: inline-size;
+    width: 16rem;
+    max-width: 100%;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4%;
+    color: #245BC7;
+    --indies-accent: #B9470D;
+}
+
+.indies-wordmark img {
+    width: 26%;
+    height: auto;
+    border: none;
+}
+
+.indies-wordmark > span {
+    font-size: 7cqi;
+    line-height: 1.05;
+    letter-spacing: -.035em;
+    white-space: nowrap;
+}
+
+.indies-signature {
+    font-size: 2.12em;
+}
+
+.indies-name {
+    font: italic bold 1em Georgia, "Times New Roman", serif;
+    letter-spacing: -.025em;
+    color: var(--indies-accent);
+}
+
+[data-bs-theme="accessibility-up-to11-dark-dark"] .indies-wordmark {
+    color: #F7F9FD;
+    --indies-accent: #FFAD6B;
 }
 
 [data-app="xarra"] .featured-banner {

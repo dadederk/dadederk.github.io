@@ -4,13 +4,6 @@ struct SponsoredByIndiesBanner: HTML {
     @MainActor var body: some HTML {
         featuredBanner {
             VStack(alignment: .leading, spacing: DesignTokens.Spacing.sectionHeadingBottom) {
-                Text {
-                    Link("Sponsored by Indies", target: "https://sponsored.byindies.com/")
-                }
-                .font(.title2)
-                .fontWeight(.bold)
-                .class("fs-4")
-
                 Text("Dani started Sponsored by Indies to help indie creators support community conferences. Attendees get free or discounted apps, games, books and tools with their tickets.")
 
                 Tag("figure") {
@@ -33,12 +26,25 @@ struct SponsoredByIndiesBanner: HTML {
                     }
                     .class("mt-1")
                 }
+
+                PillLink(title: "Visit Sponsored by Indies", target: "https://sponsored.byindies.com/")
             }
         } artwork: {
-            Image(decorative: "/badges/sponsored-by-indies.svg")
-                .class("featured-banner-image", "logo-light")
-            Image(decorative: "/badges/sponsored-by-indies-dark.svg")
-                .class("featured-banner-image", "logo-dark")
+            Section {
+                Image(decorative: "/badges/sponsored-by-indies.svg")
+                    .class("logo-light")
+                Image(decorative: "/badges/sponsored-by-indies-dark.svg")
+                    .class("logo-dark")
+                Span {
+                    Span("Sponsored").class("d-block", "fw-bold")
+                    Span {
+                        "by "
+                        Span("indies.").class("indies-name")
+                    }.class("indies-signature")
+                }
+            }
+            .class("indies-wordmark")
+            .attribute("aria-hidden", "true")
         }
         .featuredBannerStyle()
         .id("community-projects")
