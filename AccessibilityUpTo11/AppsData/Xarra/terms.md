@@ -1,6 +1,6 @@
 # Terms & Conditions for Xarra
 
-_Last updated: 28 November 2026_
+_Last updated: 2 January 2027_
 
 These terms apply to your use of Xarra and supplement the terms that apply to downloads and purchases made through Apple's App Store.
 
@@ -24,7 +24,11 @@ Features such as iCloud, Siri, Shortcuts, Spotlight, StoreKit, and system media 
 On supported devices, Xarra uses Apple's on-device intelligence features for tasks such as summarisation, suggested tags and categories, and audio-friendly explanations of code. These features are optional enhancements; importing, reading, and listening continue to work when the models are unavailable. We do not receive the content processed by these features.
 
 ## 6. Free Use and Premium Access
-On iPhone, iPad, Mac, and Apple Vision Pro, four Audio Documents remain available without Premium. A subscription or Lifetime Access unlocks unlimited Audio Documents.
+From Xarra 2.4, your three oldest personal Audio Documents are free on iPhone, iPad, Mac and Apple Vision Pro. The built-in Welcome document is also free and does not count towards this limit. Deleting Welcome does not give you another free place. If you have multiple built-in Welcome documents, only the oldest is exempt.
+
+This change applies to existing libraries when you update. In Xarra 2.3, the four oldest Audio Documents are free, including Welcome if present among those four. If you have four free personal documents, the fourth will require Premium after the update. Your documents and listening progress stay saved.
+
+Deleting one of your three free personal documents unlocks the next oldest. A subscription or Lifetime Access unlocks unlimited Audio Documents.
 
 CarPlay and HomeView follow the paired iPhone's access status. They provide listening only. Purchases and changes to access remain in Xarra on iPhone.
 

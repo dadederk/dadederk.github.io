@@ -24,7 +24,10 @@ listening with the paired iPhone. Widgets let people see, resume, or start
 documents at a glance. On supported systems, Siri can search the Xarra
 library, Spotlight can surface documents, and Shortcuts can control playback.
 
-The app is free to download. Four Audio Documents are always free; Premium
+The app is free to download. From version 2.4, your three oldest personal
+audio documents and the built-in Welcome document are free on iPhone,
+iPad, Mac and Apple Vision Pro. On Apple Watch, you can listen to all
+supported documents synced through iCloud for free. Premium
 unlocks unlimited documents through monthly, yearly, or lifetime options,
 with Family Sharing. Eligible public-sector organisations and nonprofits can
 request free lifetime access for the people they support by emailing the

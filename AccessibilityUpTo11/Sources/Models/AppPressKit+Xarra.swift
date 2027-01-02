@@ -18,7 +18,7 @@ extension AppPressKit {
             "/Images/Site/Apps/Xarra/Press/xarra-thames-path-close-up.jpg"
         ],
         facts: [
-            AppPressFact("Price", "Free to download. Premium costs US $1.99/month, $9.99/year or $29.99 for lifetime access. Regional pricing applies."),
+            AppPressFact("Price", "Free to download. From version 2.4, the three oldest personal documents and Welcome are free. All supported synced documents are free to listen to on Apple Watch. Premium costs US $1.99/month, $9.99/year or $29.99 for lifetime access. Regional pricing applies."),
             AppPressFact("Platforms", "iPhone (including iPhone Duo), iPad, Mac, Apple Vision Pro, CarPlay and HomeView. OS 26.0 or later."),
             AppPressFact(
                 "Availability",
@@ -179,7 +179,7 @@ extension AppPressKit {
                 AppPressParagraph("Puedes leer, escuchar o combinar ambas cosas, con resaltado sincronizado de líneas y, si lo prefieres, de palabras para seguir mejor el texto. Permite importar PDF, EPUB, Markdown, publicaciones DAISY, enlaces y texto; navegar por capítulos; y continuar en otros dispositivos mediante iCloud.", language: "es"),
                 AppPressParagraph("Los widgets permiten ver, reanudar o empezar documentos de un vistazo. En iPhone Duo, la interfaz se adapta al espacio disponible. En sistemas compatibles, también puedes buscar en tu biblioteca con Siri, encontrar documentos con Spotlight y usar Atajos para controlar la reproducción.", language: "es"),
                 AppPressParagraph(fragments: [
-                    .text("Está disponible en el App Store y se puede descargar gratis, con opciones Premium. El 10% de los ingresos de las suscripciones se dona a "),
+                    .text("Está disponible en el App Store y se puede descargar gratis. Desde la versión 2.4, los tres documentos personales más antiguos y el de bienvenida son gratuitos. En el Apple Watch puedes escuchar gratis todos los documentos compatibles sincronizados con iCloud. El 10% de los ingresos de las suscripciones se dona a "),
                     .link(title: "AMMEC", target: "https://www.ammec.org/"),
                     .text(", una asociación valenciana que apoya a personas con discapacidades físicas y a sus familias.")
                 ], language: "es"),
